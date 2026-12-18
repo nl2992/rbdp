@@ -10,6 +10,7 @@ Usage: python scripts/paper4_continuation/rbdp/phase15/scaling.py --cells=T:B:al
 """
 from __future__ import annotations
 
+import concurrent.futures as cf
 import json
 import multiprocessing as mp
 import sys
@@ -45,12 +46,22 @@ if __name__ == "__main__":
     recs = [r for r in p11.census_ok() if r["id"] in ids and (not only or r["id"] in only)]
     tasks = [(r, c, deadline) for c in cells for r in recs if (r["id"],) + c not in done]
     R.log("phase15:", len(tasks), "tasks; cells", cells, "; deadline in", hours, "h")
-    with mp.Pool(w, maxtasksperchild=1) as pool, open(out, "a") as fh:
-        for r in pool.imap_unordered(S4.one, tasks):
-            if r is None:
-                continue
-            fh.write(json.dumps(r) + "\n")
-            fh.flush()
-            R.log("phase15", r["id"], r["T"], r["B"], r["alpha"], r.get("status"), "windows", r["n_windows"],
-                  "p7_s", round(r.get("p7_solve_s", 0), 1), "cmp_s", round(r.get("comparators_s", 0), 1),
-                  "rss_mb", round(r.get("peak_rss_mb", 0)))
+    # A worker killed for memory must fail the run (the driver then retries with fewer workers), never hang it.
+    ctx = mp.get_context("spawn")
+    with cf.ProcessPoolExecutor(w, mp_context=ctx, max_tasks_per_child=1) as ex, open(out, "a") as fh:
+        futs = [ex.submit(S4.one, t) for t in tasks]
+        try:
+            for f in cf.as_completed(futs):
+                r = f.result()
+                if r is None:
+                    continue
+                fh.write(json.dumps(r) + "\n")
+                fh.flush()
+                R.log("phase15", r["id"], r["T"], r["B"], r["alpha"], r.get("status"), "windows", r["n_windows"],
+                      "p7_s", round(r.get("p7_solve_s", 0), 1), "cmp_s", round(r.get("comparators_s", 0), 1),
+                      "rss_mb", round(r.get("peak_rss_mb", 0)))
+        except cf.process.BrokenProcessPool:
+            R.log("phase15: a worker died (likely out of memory); exiting for a retry with fewer workers")
+            for f in futs:
+                f.cancel()
+            sys.exit(3)
