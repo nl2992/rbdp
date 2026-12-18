@@ -2,10 +2,104 @@
  "frozen": "2026-12-18 17:57 EST, after two timing pilots on one dataset (results not inspected beyond run time and memory) and before any other real-data cell was run",
  "arm": "real: held-out replay on the promotion inventory, protocol of Phase 13 Stage 4 (stage4.one) unchanged",
  "alpha": 0.1,
- "grid": [[32, 2], [32, 4], [32, 6], [32, 8], [32, 12], [32, 16],
-          [64, 2], [64, 4], [64, 6], [64, 8], [64, 12], [64, 16],
-          [128, 2], [128, 4], [128, 6], [128, 8], [128, 12], [128, 16],
-          [256, 2], [256, 4], [256, 6], [256, 8], [256, 12], [256, 16]],
+ "grid": [
+  [
+   32,
+   2
+  ],
+  [
+   32,
+   4
+  ],
+  [
+   32,
+   6
+  ],
+  [
+   32,
+   8
+  ],
+  [
+   32,
+   12
+  ],
+  [
+   32,
+   16
+  ],
+  [
+   64,
+   2
+  ],
+  [
+   64,
+   4
+  ],
+  [
+   64,
+   6
+  ],
+  [
+   64,
+   8
+  ],
+  [
+   64,
+   12
+  ],
+  [
+   64,
+   16
+  ],
+  [
+   128,
+   2
+  ],
+  [
+   128,
+   4
+  ],
+  [
+   128,
+   6
+  ],
+  [
+   128,
+   8
+  ],
+  [
+   128,
+   12
+  ],
+  [
+   128,
+   16
+  ],
+  [
+   256,
+   2
+  ],
+  [
+   256,
+   4
+  ],
+  [
+   256,
+   6
+  ],
+  [
+   256,
+   8
+  ],
+  [
+   256,
+   12
+  ],
+  [
+   256,
+   16
+  ]
+ ],
  "grid_note": "pairs (T, B); cells are run cheapest first; a cell that cannot finish on the available machine (memory or time) is reported as not run, and the analysis is repeated on the largest completed sub-grid with the same inventory",
  "costs": "c = 0.01, k = 0, d = 1",
  "inventory": "the datasets with at least one held-out window of every horizon in the grid and a completed replay in every analysed cell (fixed before the analysis; at T = 256, 81 of 100 datasets have a window)",
@@ -16,5 +110,46 @@
  "report": "every cell and estimand, whatever its sign; no cell or dataset is dropped after its result is seen",
  "n_boot": 10000,
  "seed": 20261218,
- "code": "scripts/paper4_continuation/rbdp/phase15/scaling.py, analyze.py"
+ "code": "scripts/paper4_continuation/rbdp/phase15/scaling.py, analyze.py",
+ "amended": "2026-12-18 18:08 EST, before any B >= 12 real-data cell was run: large-B subsample added for the $20 cloud budget",
+ "primary_grid": "cells with B <= 8 (all four T) on the full common inventory: the primary analysis",
+ "large_B_subsample": {
+  "seed": 20261218,
+  "pool": "the 81 datasets with a held-out window at every T in the grid",
+  "n": 30,
+  "rule": "numpy.random.default_rng(20261218).choice(sorted(pool), 30, replace=False)",
+  "ids": [
+   "screen100/BitcoinHeist_Ransomware",
+   "screen100/FOREX_audchf-hour-Close",
+   "screen100/FOREX_chfjpy-hour-Close",
+   "screen100/FOREX_euraud-hour-Close",
+   "screen100/FOREX_eurcad-hour-Close",
+   "screen100/FOREX_eurchf-hour-Close",
+   "screen100/FOREX_eurdkk-hour-Close",
+   "screen100/FOREX_eurgbp-hour-Close",
+   "screen100/FOREX_eurnzd-hour-Close",
+   "screen100/FOREX_usdcad-hour-Close",
+   "screen100/air_Changping",
+   "screen100/elec_MT_001",
+   "screen100/elec_MT_004",
+   "screen100/elec_MT_005",
+   "screen100/elec_MT_009",
+   "screen100/elec_MT_010",
+   "screen100/elec_MT_013",
+   "screen100/elec_MT_022",
+   "screen100/elec_MT_024",
+   "screen100/elec_MT_025",
+   "screen100/elec_MT_032",
+   "screen100/elec_MT_035",
+   "screen100/elec_MT_037",
+   "screen100/pm_Chengdu",
+   "screen100/tetouan_z2",
+   "screen100/tetouan_z3",
+   "sprint_fresh/beijing_pm25",
+   "sprint_fresh/bike_hour",
+   "sprint_fresh/household_power",
+   "sprint_fresh/metro"
+  ],
+  "use": "B = 12 and 16 cells are run on these datasets only; the full 24-cell analysis is repeated on this subsample (paired across all cells), reported as secondary"
+ }
 }

@@ -32,36 +32,31 @@ CFG = json.load(open(RES / "config.json"))
 ALPHA, N_BOOT, SEED = CFG["alpha"], CFG["n_boot"], CFG["seed"]
 GRID = [tuple(c) for c in CFG["grid"]]  # (T, B)
 
+FULL = GRID
+PRIMARY = [c for c in GRID if c[1] <= 8]
+SUB = CFG.get("large_B_subsample", {}).get("ids", [])
+
 rows = {}
-for f in (RES / "scaling.jsonl", S4.R.RES / "stage4.jsonl"):
+for f in (RES / "scaling.jsonl", RES / "azure_scaling.jsonl", S4.R.RES / "stage4.jsonl"):
     if f.exists():
         for line in open(f):
             r = json.loads(line)
-            if r.get("status") == "replayed" and r["alpha"] == ALPHA and (r["T"], r["B"]) in GRID:
-                rows.setdefault((r["id"], r["T"], r["B"]), r)  # phase15 first
-ids = sorted({i for i, _, _ in rows})
-inv = [i for i in ids if all((i, T, B) in rows for T, B in GRID)]
+            if r.get("status") == "replayed" and r["alpha"] == ALPHA and (r["T"], r["B"]) in FULL:
+                rows.setdefault((r["id"], r["T"], r["B"]), r)
 par = {r["id"]: r["solver_params"] for r in S4.p11.census_ok()}
-dep = {i: abs(1 - par[i]["t01"] - par[i]["t10"]) for i in inv}
-cuts = np.quantile([dep[i] for i in inv], [1 / 3, 2 / 3]) if inv else [0, 0]
-stratum = {i: int(np.searchsorted(cuts, dep[i], side="right")) for i in inv}
-
-# per dataset and cell: sums over windows of best-comparator cost, RB-DP cost, never cost
 D = {}
-for i in inv:
-    for T, B in GRID:
-        r = rows[(i, T, B)]
-        nm = pick(r["exact"], GROUPS["ALL"], ALPHA)
-        cb, cp, cn = (float(np.sum(r["cost"][k])) for k in (nm, "P7", "never"))
-        D[(i, T, B)] = (cb, cp, cn)
-
-Ts, Bs = sorted({T for T, _ in GRID}), sorted({B for _, B in GRID})
+for (i, T, B), r in rows.items():
+    nm = pick(r["exact"], GROUPS["ALL"], ALPHA)
+    D[(i, T, B)] = tuple(float(np.sum(r["cost"][k])) for k in (nm, "P7", "never"))
 
 
-def cell_stats(sel):
-    """rel and extra-savings per cell for a list of dataset ids (with repetition)."""
+def complete(ids, grid):
+    return sorted(i for i in ids if all((i, T, B) in D for T, B in grid))
+
+
+def cell_stats(sel, grid):
     out = {}
-    for T, B in GRID:
+    for T, B in grid:
         a = np.array([D[(i, T, B)] for i in sel])
         cb, cp, cn = a.sum(0)
         out[(T, B)] = ((cb - cp) / cb, (cn - cp) / (cn - cb) - 1 if cn > cb else np.nan)
@@ -73,7 +68,8 @@ def slope(xs, ys):
     return float(np.polyfit(xs, ys, 1)[0]) if len(xs) > 1 else np.nan
 
 
-def estimands(cs):
+def estimands(cs, grid):
+    Ts, Bs = sorted({T for T, _ in grid}), sorted({B for _, B in grid})
     e = {}
     for T in Ts:
         bb = [B for B in Bs if (T, B) in cs]
@@ -83,25 +79,22 @@ def estimands(cs):
         tt = [T for T in Ts if (T, B) in cs]
         if len(tt) > 1:
             e[f"horizon_contrast_B{B}"] = cs[(tt[-1], B)][0] - cs[(tt[0], B)][0]
-    bs = [slope([B for B in Bs if (T, B) in cs], [cs[(T, B)][0] for B in Bs if (T, B) in cs]) for T in Ts]
-    ts = [slope([T for T in Ts if (T, B) in cs], [cs[(T, B)][0] for T in Ts if (T, B) in cs]) for B in Bs]
-    e["budget_slope_per_doubling"] = float(np.nanmean(bs))
-    e["horizon_slope_per_doubling"] = float(np.nanmean(ts))
+    e["budget_slope_per_doubling"] = float(np.nanmean([slope([B for B in Bs if (T, B) in cs], [cs[(T, B)][0] for B in Bs if (T, B) in cs]) for T in Ts]))
+    e["horizon_slope_per_doubling"] = float(np.nanmean([slope([T for T in Ts if (T, B) in cs], [cs[(T, B)][0] for T in Ts if (T, B) in cs]) for B in Bs]))
     return e
 
 
-def analyse(sel):
+def analyse(sel, grid):
     rng = np.random.default_rng(SEED)
-    cs = cell_stats(sel)
-    est = estimands(cs)
+    cs = cell_stats(sel, grid)
+    est = estimands(cs, grid)
     boots = defaultdict(list)
-    sel = np.array(sel)
+    arr = np.array(sel)
     for _ in range(N_BOOT):
-        b = estimands(cell_stats(list(sel[rng.integers(0, len(sel), len(sel))])))
-        for k, v in b.items():
+        for k, v in estimands(cell_stats(list(arr[rng.integers(0, len(arr), len(arr))]), grid), grid).items():
             boots[k].append(v)
     res = {"n_datasets": len(sel),
-           "cells": {f"T{T}_B{B}": {"rel": float(cs[(T, B)][0]), "extra_savings": float(cs[(T, B)][1])} for T, B in GRID},
+           "cells": {f"T{T}_B{B}": {"rel": float(cs[(T, B)][0]), "extra_savings": float(cs[(T, B)][1])} for T, B in grid},
            "estimands": {}}
     for k, v in est.items():
         bv = np.array(boots[k])
@@ -110,20 +103,41 @@ def analyse(sel):
     return res
 
 
-if __name__ == "__main__":
-    out = {"alpha": ALPHA, "grid": GRID, "inventory": inv, "dependence_cuts": list(map(float, cuts)),
-           "all": analyse(inv),
-           "strata": {f"dependence_tercile_{s}": analyse([i for i in inv if stratum[i] == s]) for s in range(3)}}
-    json.dump(out, open(RES / "summary.json", "w"), indent=1)
-    L = [f"# Phase 15 scaling factorial (alpha = {ALPHA}); common inventory {len(inv)} datasets", ""]
-    for name, blk in [("all", out["all"])] + list(out["strata"].items()):
-        L += [f"## {name} ({blk['n_datasets']} datasets)", "", "| T \\ B | " + " | ".join(map(str, Bs)) + " |",
-              "|---|" + "---|" * len(Bs)]
+def block(sel, grid):
+    if len(sel) < 3:
+        return {"n_datasets": len(sel), "note": "too few complete datasets"}
+    dep = {i: abs(1 - par[i]["t01"] - par[i]["t10"]) for i in sel}
+    cuts = np.quantile(list(dep.values()), [1 / 3, 2 / 3])
+    st = {i: int(np.searchsorted(cuts, dep[i], side="right")) for i in sel}
+    return {"grid": grid, "inventory": sel, "dependence_cuts": list(map(float, cuts)), "all": analyse(sel, grid),
+            "strata": {f"dependence_tercile_{k}": analyse([i for i in sel if st[i] == k], grid) for k in range(3)}}
+
+
+def md(name, b, L):
+    if "all" not in b:
+        L += [f"# {name}: {b['note']} ({b['n_datasets']})", ""]
+        return
+    grid = b["grid"]
+    Ts, Bs = sorted({T for T, _ in grid}), sorted({B for _, B in grid})
+    L += [f"# {name}: {len(b['inventory'])} datasets", ""]
+    for nm, blk in [("all", b["all"])] + list(b["strata"].items()):
+        L += [f"## {nm} ({blk['n_datasets']} datasets)", "", "| T \\ B | " + " | ".join(map(str, Bs)) + " |", "|---|" + "---|" * len(Bs)]
         for T in Ts:
-            L.append(f"| {T} | " + " | ".join(f"{100 * blk['cells'][f'T{T}_B{B}']['rel']:+.2f}%" if (T, B) in GRID else "" for B in Bs) + " |")
+            L.append(f"| {T} | " + " | ".join(f"{100 * blk['cells'][f'T{T}_B{B}']['rel']:+.2f}%" if (T, B) in grid else "" for B in Bs) + " |")
         L += ["", "| estimand | estimate | 95% CI | p |", "|---|---|---|---|"]
         for k, v in blk["estimands"].items():
             L.append(f"| {k} | {100 * v['est']:+.3f} pp | [{100 * v['ci'][0]:+.3f}, {100 * v['ci'][1]:+.3f}] | {v['p']:.4f} |")
         L.append("")
+
+
+if __name__ == "__main__":
+    ids = sorted({i for i, _, _ in D})
+    out = {"alpha": ALPHA,
+           "primary_B_le_8_full_inventory": block(complete(ids, PRIMARY), PRIMARY),
+           "secondary_full_grid_subsample": block(complete(SUB, FULL), FULL)}
+    json.dump(out, open(RES / "summary.json", "w"), indent=1)
+    L = []
+    md("Primary: B <= 8, full common inventory", out["primary_B_le_8_full_inventory"], L)
+    md("Secondary: full grid, seeded 30-dataset subsample", out["secondary_full_grid_subsample"], L)
     (RES / "summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
