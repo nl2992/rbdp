@@ -1,0 +1,70 @@
+{
+ "n_settings": 528,
+ "n_voi_positive": 528,
+ "price_of_safety": {
+  "median": 0.01830721287262982,
+  "max": 0.3790746216189689,
+  "n_zero": 180,
+  "rel_voi_median": 0.09863918190842988,
+  "rel_voi_max": 0.47141981225242635
+ },
+ "price_of_restriction": {
+  "median": 1.4654943925052066e-14,
+  "max": 0.09616953208433543,
+  "n_strict": 134,
+  "n_tied": 394,
+  "rel_voi_median": 6.618878151210096e-14,
+  "rel_voi_max": 0.07970238946168938
+ },
+ "normalised_gap_VG": {
+  "median": 8.177479625238539e-14,
+  "max": 0.08944506969155176,
+  "note": "(V_G - V_A)/(C0 - V_A): share of RB-DP's achievable saving the best calibrated comparator leaves unrealised"
+ },
+ "restriction_exceeds_safety": 19,
+ "restriction_greater_among_strict": 19,
+ "by_B_T": {
+  "B=2,T=16": {
+   "n": 88,
+   "strict": 2,
+   "mean_safety": 0.013566531752769813,
+   "mean_restriction": 1.5063179159229884e-05,
+   "restriction_gt_safety": 0
+  },
+  "B=2,T=32": {
+   "n": 88,
+   "strict": 4,
+   "mean_safety": 0.01290688501762436,
+   "mean_restriction": 1.8663879467130005e-05,
+   "restriction_gt_safety": 0
+  },
+  "B=3,T=16": {
+   "n": 88,
+   "strict": 18,
+   "mean_safety": 0.03512019340045314,
+   "mean_restriction": 0.0012027958044150738,
+   "restriction_gt_safety": 0
+  },
+  "B=3,T=32": {
+   "n": 88,
+   "strict": 18,
+   "mean_safety": 0.052834968584154506,
+   "mean_restriction": 0.0005970491186555863,
+   "restriction_gt_safety": 2
+  },
+  "B=4,T=16": {
+   "n": 88,
+   "strict": 43,
+   "mean_safety": 0.06005056889165043,
+   "mean_restriction": 0.006568243199800811,
+   "restriction_gt_safety": 8
+  },
+  "B=4,T=32": {
+   "n": 88,
+   "strict": 49,
+   "mean_safety": 0.08766883405659245,
+   "mean_restriction": 0.013859096935345856,
+   "restriction_gt_safety": 9
+  }
+ }
+}

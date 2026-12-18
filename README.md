@@ -1,4 +1,4 @@
-# Safe Model Promotion against Adaptive Nulls: Exact Risk-Budget Dynamic Programming
+# The Price of Adaptive Safety: Cost-Optimal Model Promotion with Risk-Budget Dynamic Programming
 
 Code, proofs, results and manuscript for **RB-DP**, an exact solver for deciding when to replace a deployed model with a challenger under a small label budget.
 
@@ -18,12 +18,13 @@ The usual i.i.d. null treats each disagreement as a fair coin. Under drift, the 
 
 ## Main results
 
+- **Two prices.** With V_I, V_A and V_G the optimal costs under the i.i.d. constraint, the adaptive constraint, and the adaptive constraint with decisions restricted to calibrated test-based gates, V_I <= V_A <= V_G. The price of safety is V_A - V_I and the price of restriction is V_G - V_A.
 - **Exact reduction.** For one-round label delay and a hidden-Markov alternative with finitely many regimes, the problem is a dynamic programme on time, belief, remaining labels and a risk budget. It differs from the i.i.d. programme by one constraint.
-- **Finite risk lattice.** The value is piecewise linear in the risk budget, with breakpoints on a finite lattice. A finite risk grid is exact, and belief interpolation has certified bounds.
-- **I.i.d. calibration is unsafe.** Worst-case adaptive risk reaches 4α on synthetic chains and 8α on real sequences.
-- **The price of safety persists.** The premium settles at 0.05 to 0.40 of the value of information at long horizons.
-- **Real sequences.** On models fitted to 44 sequences from four domains (528 settings), RB-DP stays within the adaptive budget and costs no more than any of seven causal-safe baselines. I.i.d.-calibrated policies break the budget on 40 of them.
-- **Held-out replay.** On 100 promotion datasets at 32 rounds, RB-DP matches the best safe baseline. At 128 rounds and six labels its mean cost is 1.09% below the best fit-selected contemporary anytime-valid test (95% CI 0.13% to 2.20%). Pooled over the seven longer-horizon configurations, one dataset-clustered test gives 0.48% lower cost (95% CI 0.15% to 0.87%, p = 0.003), and RB-DP is cheaper in all seven.
+- **Finite risk lattice.** The value is piecewise linear in the risk budget with breakpoints in a finite lattice fixed by the null's cap and the labels left. A finite risk grid is exact, and belief interpolation has certified bounds. Budget-as-state and piecewise linearity in a budget are established; the fixed-in-advance breakpoint set is the new part, and the literature audit is not exhaustive.
+- **I.i.d. calibration is unsafe.** Worst-case adaptive risk reaches 4 alpha on synthetic chains, 8 alpha on the 44-sequence panel and 20 alpha on held-out promotion data.
+- **Safety is cheap on promotion data.** On 102 promotion datasets, restoring the adaptive budget costs at most 0.013 of one round's loss per window. The premium settles at 0.05 to 0.40 of the value of information on anti-persistent synthetic chains, so the relative premium can be large when the value of information is small.
+- **Matched-risk comparison.** Against calibrated contemporary sequential tests (528 cross-domain settings), RB-DP is strictly cheaper in 134, tied in 394 and costlier in none, in fitted-model cost. In held-out replay its mean cost is lower in all seven longer-horizon configurations (0.48% pooled, 95% CI 0.15% to 0.87%; retrospective analysis, two of seven configurations individually exclude zero). At T = 128, B = 6, alpha = 0.1 it realises 3.3% more of the savings over never promoting than the best fit-selected comparator.
+- **Caveat on the two prices.** The price of restriction is zero at B = 2 and grows with B and T. At the primary held-out configuration the realised safety price (0.023 per window) has a 95% interval that includes zero, so the comparison with the 0.587 gain over the best comparator is illustrative and not significant. `results/phase13/two_price.md` and `heldout_two_price.json` hold the numbers.
 - **Evidence before promotion.** Requiring one label before any promotion keeps the programme exact and changes held-out cost by at most 0.04%.
 
 The exact results are for label delay 1. For delay 2 there is an upper-bound solver only.
@@ -102,6 +103,7 @@ Result records are committed, and `% Source:` comments in `paper/p4_tmlr/main.te
 | Real sequences and held-out replay (Section 6) | `real_data/`, `iid_failure/` | `real_data/REAL_CHAINS.md`, `real_data/results/` |
 | Contemporary anytime-valid tests | `phase13/` | `results/phase13/` |
 | Primary comparison, per-configuration contrasts, pooled test | `phase13/primary_stats.py` | `results/phase13/primary_stats.md` |
+| Two prices: fitted-model decomposition and held-out safety price | `phase13/two_price.py`, `phase13/heldout_two_price.py`, `paper/p4_tmlr/figures/fig_two_prices.py` | `results/phase13/two_price.md`, `results/phase13/heldout_two_price.json` |
 | Repaired i.i.d. planner at longer horizons; belief-grid convergence | `phase14/` | `results/phase14/summary.md` |
 | Evidence-constrained promotion | `evidence_ablation/`, `evidence_gap_v2/` | `results/evidence_ablation/`, `EVIDENCE_LATTICE_THEOREM.md` |
 | Proof stress tests | `proof_stress.py`, `review/` | `PROOFS.md`, `results/proof_stress_v1.json` |

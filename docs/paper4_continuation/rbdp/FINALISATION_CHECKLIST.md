@@ -64,7 +64,7 @@ Status: `[ ]` open, `[x]` pass, `[~]` pass with stated limitation, `[!]` blocked
 
 (Each loop iteration appends: date, item, outcome, commit.)
 
-- 2026-12-11 · 1.1-1.4 · Codex rate-limited until 05:01; fresh-context Claude referee launched instead (results pending).
+- 2026-12-11 · 1.1-1.4 · Codex rate-limited until 05:01; fresh-context model referee launched instead (results pending).
 - 2026-12-11 · 1.1-1.4 · PASS. Referee: no incorrect claim; 4 gap-fixable items fixed (nu at unreachable histories,
   R_sigma as subgame value, Prop. supermart (c) filtration, supermartingale wording rescoped, rational-cap citation +
   appendix paragraph, Cor. sandwich proof added). Packet for 1.5: `review/PROOF_PACKET.md`. Body ends p. 8; Impact

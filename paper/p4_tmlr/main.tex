@@ -27,6 +27,7 @@
 \newcommand{\Vc}{V^\star_{\mathrm{causal}}}
 \newcommand{\Vi}{V^\star_{\mathrm{IID}}}
 \newcommand{\rhoG}{\rho_\Gamma}
+\newcommand{\Vg}{V^\star_{\mathcal{G}}}
 \newcommand{\pos}{\mathrm{pos}}
 \newcommand{\Ncaus}{\mathcal{N}_{\mathrm{causal}}}
 % Draft marker for items still to be ported from the research notes. Set \drafttrue to \draftfalse to hide.
@@ -34,50 +35,47 @@
 \newcommand{\draftnote}[1]{\ifdraft{\color{red}[Draft: #1]}\fi}
 
 \raggedbottom
-\icmltitlerunning{Safe Model Promotion against Adaptive Nulls}
+\icmltitlerunning{The Price of Adaptive Safety}
 
 \begin{document}
 \twocolumn[
-\icmltitle{Safe Model Promotion against Adaptive Nulls:\\ Exact Risk-Budget Dynamic Programming}
+\icmltitle{The Price of Adaptive Safety:\\ Cost-Optimal Model Promotion with Risk-Budget Dynamic Programming}
 \icmlsetsymbol{equal}{*}
 \begin{icmlauthorlist}
 \icmlauthor{Anonymous Authors}{anon}
 \end{icmlauthorlist}
 \icmlaffiliation{anon}{Anonymous Institution}
 \icmlcorrespondingauthor{Anonymous Authors}{anon@example.com}
-\icmlkeywords{model promotion, adaptive null, constrained POMDP, dynamic programming, type-I error}
+\icmlkeywords{model promotion, adaptive null, price of safety, constrained POMDP, dynamic programming, anytime-valid inference}
 \vskip 0.3in
 ]
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Replacing a deployed model with a challenger requires sequential decisions under limited access to labels. When outcomes depend on the observed history, promotion rules calibrated to an independent and identically distributed (i.i.d.) null can violate their intended type-I error guarantee. We study this problem under a conditional adaptive null, in which the challenger's probability of winning each queried disagreement never exceeds one half, and formulate cost-minimising promotion as a robust chance-constrained decision problem. For one-round label delay and a hidden-Markov alternative, we derive an exact risk-budget dynamic programme (RB-DP) whose adaptive-null formulation differs from its i.i.d.\ counterpart by a single constraint. We establish that the risk-budget value has a finite lattice of breakpoints, allowing exact discretisation of this coordinate and certified bounds after belief interpolation. The resulting solver scales to sixteen labels and provides a tractable solution to instances beyond the reach of a general exact sequence-form solver. Across synthetic experiments and structured real-world sequences, we characterise when adaptive safety carries a persistent cost and demonstrate that its absolute cost is small on the evaluated model-promotion inventory. In held-out replay and comparisons against contemporary sequential inference procedures calibrated to the same adaptive risk, RB-DP achieves lower pooled cost across seven longer-horizon configurations, with a relative improvement of 0.48\% (95\% CI: 0.15\%--0.87\%; $p=0.003$).
+Model promotion under distribution shift balances the risk of replacing a deployed model with a worse one against the cost of labels and of delaying a beneficial change. Sequential inference controls false promotion and active evaluation saves labels, but neither decides when to buy labels and when to promote so as to minimise expected cost. We formulate this as a finite-horizon problem with a hard label budget and a false-promotion constraint under a conditional adaptive null. For one-round label delay and a hidden-Markov alternative, we derive an exact risk-budget dynamic programme (RB-DP) and prove that its risk-value breakpoints lie on a finite arithmetic lattice fixed by the null's cap and the remaining labels, which gives lossless risk discretisation and certified bounds after belief interpolation. The framework separates two prices: the price of adaptive safety, the optimal cost under the adaptive constraint minus that under the i.i.d.\ constraint, and the price of restricting decisions to calibrated test-based gates. We prove when the first persists, and show that i.i.d.-calibrated policies can exceed the adaptive budget by up to $20\times$ on real promotion data. On 102 promotion datasets, RB-DP achieves adaptive-null safety at near-i.i.d.-optimal cost, restoring the guarantee where it fails for at most 0.013 of one round's loss per window, while outperforming strong, explicitly risk-calibrated sequential tests. At matched adaptive risk it is never outperformed in fitted-model cost, realises 3.3\% more of the savings over never promoting than the best comparator, and has lower held-out mean cost in all seven longer-horizon configurations.
 \end{abstract}
 
 %=====================================================================
 \section{Introduction}
 \label{sec:intro}
 
-A team has a deployed model, the incumbent, and a challenger trained on more recent data. Labels are expensive or arrive late. The two models agree on most inputs, so only the rounds where they disagree say anything about which is better. Teams usually decide with a sequential test: a challenger that is no better should be promoted with probability at most $\alpha$.
+A team has a deployed model, the incumbent, and a challenger trained on more recent data. Promoting the challenger too early can degrade the service, and waiting too long keeps paying the incumbent's losses. Labels are expensive or arrive late, and the two models agree on most inputs, so only the rounds where they disagree say anything about which is better. Whether the challenger is better is only part of the question; the operator also has to decide when buying another label, and acting on it, is worth its price.
 
-This paper asks \emph{which null} that test should control. We argue for the conditional adaptive null relevant to the decision problem studied here: the operator acts on the history and can roll back, so the guarantee must hold history by history. The textbook choice is the i.i.d.\ null, in which the challenger wins each queried disagreement with probability $1/2$, independently. Under distribution shift this is too narrow, because the challenger's winning rate, though never above one half, can drift with the input stream. We therefore use the \emph{adaptive} (or causal) null. Here the challenger's chance of winning a queried round, given everything public so far, is at most $1/2$, but it may depend on the history in any way. This is the null class of test supermartingales and anytime-valid inference~\citep{ramdas2023gametheoretic,waudbysmith2024betting}, and a rectangular history-adaptive family in the sense of~\citet{fauss2020minimax}. It is a \emph{conditional} no-better null, not an \emph{average} one ($\E[Y_t]\le1/2$): a challenger worse on average but ahead given some histories lies outside it, so the guarantee is a conditional one and not an average-performance guarantee (Appendix~\ref{app:nullscope}). Where precision matters we say \emph{conditionally no-better challenger}.
+Existing work answers parts of this question. Anytime-valid comparisons and sequential tests~\citep{henzi2022valid,choe2024comparing,waudbysmith2024betting,sethi2026asymptotically} say when evidence suffices, but do not price the labels or the waiting. Active evaluation~\citep{sawade2012active,kossen2021active,karimi2021online,kay2025consensus} spends labels to identify the better model, with no bound on ever promoting a no-better challenger. Monitors and approval rules~\citep{podkopaev2022tracking,amoukou2024sequential,zhang2026prediction,feng2020learning} detect harm or control update errors, but do not choose the replacement. Constrained planners~\citep{isom2008piecewise,boutilier2016budget,santana2016rao,carrara2019budgeted,ho2024recursively} optimise cost under a budget, with the constraint taken under the same model as the objective. None solves the joint problem of buying evidence and promoting at minimum cost under a false-promotion guarantee.
 
-The gap between the two nulls matters in practice. A gate calibrated to the i.i.d.\ null spends its risk on label patterns that look unlikely under fair coins but that an adaptive null can force. On 40 of 44 structured real-world sequences (Section~\ref{sec:panel}) from linguistic, biological, geophysical and model-promotion processes, at least one of three i.i.d.-calibrated gates exceeds the adaptive budget, with worst-case risk reaching $8\alpha$ (Section~\ref{sec:panel}); on held-out promotion data the i.i.d.-optimal gate reaches $20\alpha$ at $\alpha=0.05$, that is, it can be made to promote a no-better challenger with probability one (Appendix~\ref{app:sota}). A gate that is safe against every adaptive null must give up some of these patterns, so it may promote later or less often under the alternative. We call the resulting difference in optimal expected cost the \emph{causal-safety premium},
-\[
-\Gamma \;=\; \Vc - \Vi \;\ge\; 0,
-\]
-and measure it relative to the value of information, $\rhoG = \Gamma/(C_0 - \Vi)$, where $C_0$ is the cost of never promoting.
+The guarantee has to name a null. The textbook i.i.d.\ null makes the challenger win each queried disagreement with probability $1/2$, independently. Because the operator acts on the history and can roll back, we require the guarantee history by history under the \emph{adaptive} (causal) null: the challenger's chance of winning a queried round, given the public history, is at most $1/2$ but may depend on it in any way. This is the null class of test supermartingales~\citep{ramdas2023gametheoretic,waudbysmith2024betting} and a rectangular history-adaptive family~\citep{fauss2020minimax}. It is a \emph{conditional} no-better null, not an average one ($\E[Y_t]\le1/2$), so the guarantee is not an average-performance guarantee (Appendix~\ref{app:nullscope}). A gate calibrated to the i.i.d.\ null spends risk on label patterns that look unlikely under fair coins but that an adaptive null can force: on 40 of 44 structured real-world sequences (Section~\ref{sec:panel}) at least one of three i.i.d.-calibrated gates exceeds the adaptive budget, by up to $8\alpha$, and on held-out promotion data the i.i.d.-optimal gate reaches $20\alpha$ at $\alpha=0.05$, that is, risk $1$ (Appendix~\ref{app:sota}).
 
-Formally, this is a chance-constrained partially observable Markov decision process (POMDP) whose constraint must hold against an adaptive adversary, and we know of no existing tool that solves it. Anytime-valid gates such as e-processes control adaptive risk but do not optimise cost under a label budget; chance-constrained POMDP planners optimise cost, but under i.i.d.\ calibration; and an exact sequence-form constraint-generation solver~\citep{bosansky2014exact} timed out at 3{,}600\,s with $T=16$ and $B=3$ labels. We show that the problem has exact structure that makes it tractable: one extra scalar, a risk budget living on a finite lattice, turns it into a dynamic programme that RB-DP solves on the same cell in 0.4\,s, with certified bounds that coincide to twelve digits. This lets us quantify how much adaptive safety costs. ``Exact'' means: the reduction is an identity, the risk coordinate has an exact finite representation, and the solution over the continuous belief coordinate is certified ($L\le V^\star\le U$), not exact.
+This raises two questions. What is the minimum expected cost of promotion under an adaptive-null guarantee and a hard label budget? And how much of the cost of existing safe policies is due to the guarantee itself, rather than to the restricted way they decide? Let $V_I$, $V_A$ and $V_G$ be the optimal costs under the i.i.d.\ constraint, the adaptive constraint, and the adaptive constraint with decisions restricted to calibrated test-based gates. Then $V_I\le V_A\le V_G$, which gives two prices (Section~\ref{sec:prices}): the \emph{price of safety} $\Gamma=V_A-V_I$ (the causal-safety premium, also measured as a share $\rhoG=\Gamma/(C_0-V_I)$ of the value of information, $C_0$ being the cost of never promoting) and the \emph{price of restriction} $\Delta=V_G-V_A$.
 
-\paragraph{One argument.} (1) An i.i.d.-calibrated gate can fail badly when outcomes follow the history. (2) The adaptive problem is still solvable: a risk-budget coordinate on a finite lattice gives an exact reduction and certified bounds. (3) So we can price adaptive safety: persistent in theory, small on real promotion data. (4) At matched risk the resulting policy beats contemporary sequential tests. Model promotion is the primary evidence; the rest checks the solver and the mechanism.
+Formally, this is a chance-constrained partially observable Markov decision process (POMDP) whose constraint holds against an adaptive adversary. A risk budget as part of the state is an established device~\citep{chow2013stochastic,isom2008piecewise,boutilier2016budget,ho2024recursively}, and for fully observed budgeted MDPs the value is known to be piecewise linear and concave in the budget, with breakpoints computed from the instance~\citep{boutilier2016budget}; we claim neither. Our structural result is that, for binary labels, one-round delay and a rational null cap, every breakpoint of the risk-budget value lies in a finite arithmetic lattice fixed in advance by the cap and the number of labels left, whatever the costs and the alternative. A finite risk grid is therefore exact, and only belief interpolation remains, with certified bounds $L\le V^\star\le U$. An exact sequence-form solver~\citep{bosansky2014exact} timed out at 3{,}600\,s with $T=16$ and $B=3$, and RB-DP solves the cell in 0.4\,s with bounds that agree to twelve digits. ``Exact'' means that the reduction is an identity and the risk coordinate has an exact finite representation; the continuous belief coordinate is certified, not exact.
+
+On the evaluated model-promotion tasks, RB-DP achieves adaptive-null safety at near-i.i.d.-optimal cost while outperforming strong, explicitly risk-calibrated sequential decision policies. Where the i.i.d.-optimal policy breaks the adaptive budget, RB-DP restores the guarantee for at most 0.013 of one round's loss per window, under 0.2\% of the cost of never promoting (102 datasets, Section~\ref{sec:replay}), and it is exactly optimal under the specified alternative. The comparators are calibrated contemporary sequential tests given RB-DP's model, labels, costs, query schedules, exact adaptive-risk recalibration and post-promotion controller. Against them RB-DP is never outperformed in fitted-model cost, and at the primary configuration it realises 3.3\% more of the 25.6\% saving over never promoting than the best comparator. Its held-out mean cost is lower in all seven longer-horizon configurations, and the advantage grows with horizon and budget: at $B=6$ the held-out reduction roughly triples from $T=64$ to $T=128$, and at $B=16$ the best calibrated e-process gate loses up to 43\% of RB-DP's value of information (Section~\ref{sec:contemporary}).
 
 \paragraph{Contributions.}
 \begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
-\item \textbf{Exact reduction (Theorem~\ref{thm:reduction}).} With one-round label delay and a hidden-Markov alternative with any finite number of regimes, the adaptive-null problem is a Markov decision problem on time, belief, remaining labels and a risk budget $w$, the worst-case probability of ever promoting from here on. It differs from the i.i.d.\ programme by one constraint (Corollary~\ref{cor:oneconstraint}), and for a fixed gate its risk-to-go over $\alpha$ is the pointwise smallest certifying supermartingale (Proposition~\ref{prop:supermart}). Risk budgets as state are established~\citep{chow2013stochastic,ho2024recursively}; what is new is cost under the alternative with risk over the adaptive nulls (Figure~\ref{fig:overview}).
-\item \textbf{An exact finite risk lattice (Theorem~\ref{thm:lattice}).} The value is convex and piecewise linear in $w$, with every breakpoint in a finite lattice that depends only on the null's cap $q$ and the remaining labels $n$: $\{k/2^n\}$ for $q=1/2$, within $\{k/b^n\}$ for rational $q=a/b$. To our knowledge this is the first exact finite representation of a risk-budget coordinate. Only belief interpolation remains, with a certified sandwich $L\le V^\star\le U$, and a sparse solver reaches $B=16$.
-\item \textbf{Adaptive safety has a persistent price, and i.i.d.\ design does not pay it.} The i.i.d.-optimal policy has adaptive risk $1.33\alpha$ to $4\alpha$ wherever the optima differ (Table~\ref{tab:e4}). On anti-persistent chains the premium settles between 0.05 and 0.33 of the value of information for $B\le6$ out to $T=200$ (Table~\ref{tab:e3}), at or above the bounds of Theorem~\ref{thm:premium}, and stays between 0.14 and 0.41 up to $B=16$.
-\item \textbf{Safety at little cost, and better than contemporary tests.} On 102 promotion datasets RB-DP removes adaptive risks of up to $4\alpha$ at an extra cost of at most 0.013 of one round's loss (Section~\ref{sec:replay}). Against contemporary anytime-valid procedures with matched information, labels and adaptive risk, its held-out cost is lower in every longer-horizon configuration: 0.48\% pooled ($p=0.003$); at $T=128$, $B=6$ it realises 3.3\% more of the savings than the best comparator and up to 14\% more than individual tests, about 26 times the price of safety on the same windows, also when one label is required first (Section~\ref{sec:contemporary}). A supporting panel of 44 structured sequences validates the mechanism across domains (Section~\ref{sec:panel}).
+\item \textbf{Formulation.} Model promotion as cost minimisation with separate laws for performance (a hidden-Markov alternative) and validity (the adaptive null), a hard label budget and a first-promotion constraint, with the cost of safe promotion split into a price of safety and a price of restriction (Section~\ref{sec:prices}).
+\item \textbf{Exact structure.} With one-round delay the problem is a dynamic programme on time, belief, labels left and a risk budget $w$ that differs from the i.i.d.\ programme by one constraint (Theorem~\ref{thm:reduction}, Corollary~\ref{cor:oneconstraint}). The value is piecewise linear in $w$ with all breakpoints in a lattice fixed by the cap and the labels left (Theorem~\ref{thm:lattice}), so a finite risk grid is exact; a sparse solver reaches $B=16$.
+\item \textbf{Findings.} (i) Adaptive safety costs little in absolute terms on real promotion data (Section~\ref{sec:replay}), although the price of safety persists on anti-persistent processes, at 0.05 to 0.33 of the value of information for $B\le6$ out to $T=200$ (Theorem~\ref{thm:premium}, Tables~\ref{tab:e3} and~\ref{tab:e4}). (ii) Direct policy optimisation recovers value beyond statistically safe testing. (iii) That value grows with horizon and label budget, up to 43\% of the value of information at $B=16$ (Section~\ref{sec:contemporary}).
 \end{enumerate}
 
 
@@ -108,24 +106,40 @@ V^\star_X=\;&\min_{\sigma}\;C(\sigma)\quad\text{subject to}\\
 with $\mathcal{N}_{\mathrm{IID}}$ the single i.i.d.\ null. Because the i.i.d.\ null is in $\Ncaus$, $\Gamma=\Vc-\Vi\ge 0$. We write $\mathrm{VOI}_X=C_0-V^\star_X$ and $\rhoG=\Gamma/\mathrm{VOI}_{\mathrm{IID}}=1-\mathrm{VOI}_{\mathrm{causal}}/\mathrm{VOI}_{\mathrm{IID}}\in[0,1]$ when $\mathrm{VOI}_{\mathrm{IID}}>0$ (VOI: value of information).
 \end{definition}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.94\linewidth]{figures/fig_bites.pdf}
-\caption{Two gates that look equally safe under fair coins. The adaptive null cannot raise the risk of Gate 1, but doubles that of Gate 2. Conceptual, $q=1/2$.}
-\label{fig:bites}
-\end{figure}
 
-\paragraph{Why the adaptive null bites.} Compare two one-label strategies (Figure~\ref{fig:bites}). The first promotes if the challenger wins the queried round ($Y=1$). The second promotes if it loses ($Y=0$). Under fair coins both have risk $1/2$. An adaptive null cannot push $\PP(Y=1)$ above $1/2$, so the first strategy's risk stays $1/2$. But it can set $p=0$, which makes $Y=0$ certain and gives the second strategy risk 1. Such strategies do arise. In an anti-persistent regime, a round won by the incumbent predicts that the challenger will soon be ahead, and the i.i.d.-optimal plan promotes on such events.
+
+\paragraph{Why the adaptive null bites.} Compare two one-label strategies (Figure~\ref{fig:bites}, Appendix~\ref{app:extra}). The first promotes if the challenger wins the queried round ($Y=1$). The second promotes if it loses ($Y=0$). Under fair coins both have risk $1/2$. An adaptive null cannot push $\PP(Y=1)$ above $1/2$, so the first strategy's risk stays $1/2$. But it can set $p=0$, which makes $Y=0$ certain and gives the second strategy risk 1. Such strategies do arise. In an anti-persistent regime, a round won by the incumbent predicts that the challenger will soon be ahead, and the i.i.d.-optimal plan promotes on such events.
 
 %=====================================================================
-\section{RB-DP: an exact dynamic programme with a risk budget}
+\section{The two prices of sequential safety}
+\label{sec:prices}
+
+Let $\Pi_I$ and $\Pi_A$ be the policies whose worst-case first-promotion probability is at most $\alpha$ under the i.i.d.\ null and under every adaptive null, so $\Pi_A\subseteq\Pi_I$. Let $\mathcal G$ be the family of calibrated test-based gates: a statistic from HZ, CR, WSR or SMT (Section~\ref{sec:contemporary}), one of three query schedules, and a threshold recalibrated until the exact adaptive risk is at most $\alpha$, followed by RB-DP's post-promotion controller. With $C_A$ the expected cost under the same alternative, $V_I=\inf_{\Pi_I}C_A=\Vi$, $V_A=\inf_{\Pi_A}C_A=\Vc$ and $\Vg=\inf_{\mathcal G\cap\Pi_A}C_A$.
+
+\begin{proposition}[Two prices]
+\label{prop:ordering}
+$V_I\le V_A\le \Vg$, so $\Vg-V_I=\Gamma+\Delta$ with the \emph{price of safety} $\Gamma=V_A-V_I\ge0$ and the \emph{price of restriction} $\Delta=\Vg-V_A\ge0$.
+\end{proposition}
+The proof is the inclusion $\mathcal G\cap\Pi_A\subseteq\Pi_A\subseteq\Pi_I$. The decomposition is elementary, but Section~\ref{sec:method} computes $V_A$ and $V_I$ to certified bounds, so both prices can be measured. $\Gamma$ asks what the guarantee costs, and $\Delta$ what a restricted way of deciding costs beyond what the guarantee requires. We report both in units of one round's loss, $\Gamma$ also as a share $\rhoG$ of the value of information, and the policy gap $(\Vg-V_A)/(C_0-V_A)$, the share of RB-DP's achievable savings that the best gate leaves unrealised.
+
+\paragraph{Cautions.} (i) $\Vg$ is approximated by the cheapest of 21 evaluated calibrated variants found by a coarse-to-fine search, so the measured $\Delta$ is an upper bound on $\Vg-V_A$ for this family. (ii) The identity concerns fitted-model optima; held-out realised differences estimate the same quantities but are not terms of it. (iii) A different family $\mathcal G$ has a different $\Delta$. Both prices are measured in Section~\ref{sec:real} (Figure~\ref{fig:prices}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.84\linewidth]{figures/fig_two_prices.pdf}
+\caption{The two prices. (a) Fitted-model means over the 528 cross-domain settings by $B$ and $T$: price of safety $V_A-V_I$ and evaluated price of restriction $V_G-V_A$. (b) Held-out replay at $T=128$, $B=6$, $\alpha=0.1$: realised price of safety and realised gain over the best fit-selected comparator, with dataset-clustered 95\% intervals; the first includes zero.}
+\label{fig:prices}
+\end{figure}
+
+%=====================================================================
+\section{Exact risk-budget dynamic programming}
 \label{sec:method}
 
 Throughout this section $d=1$: at every decision the learner has seen every label it has queried. A \emph{pre-promotion history} $h$ at time $t$ lists the past query decisions and released labels. It determines the belief $\beta(h)$ and the remaining budget $n(h)$.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_overview.pdf}
+\includegraphics[width=0.80\linewidth]{figures/fig_overview.pdf}
 \caption{How RB-DP works. (a) Schematic: on disagreement rounds up to $B$ labels can be bought, giving a stream such as $Y=0\,0\,?\,?\,1\,?$ (? = not queried). (b) RB-DP filters a two-state hidden regime and carries $(t,\beta,n,w)$, $w$ the risk budget. After a query the adversary picks $p\in\{0,1/2\}$ and the budget $w'$ splits into $w_0,w_1$; the adaptive null adds the cap $w_0\le w'$ (Theorem~\ref{thm:reduction}). (c) Computed value of information $C_0-W$ at $t=1$, $n=3$, over beliefs $\beta$ and budgets $w\le0.3$: adaptive null (blue surface) below the i.i.d.\ null (red wireframe); the gap is the premium. Green: the run in (a).}
 \label{fig:overview}
 \end{figure*}
@@ -192,7 +206,7 @@ The coordinate $w$ is continuous, but it can be discretised without loss.
 Let $q=a/b$ be rational, $L_0=\{0,1\}$ and $L_n=\{(1-q)x+qy:x,y\in L_{n-1}\}$, so that $L_{n-1}\subseteq L_n\subseteq\{k/b^n\}$. For $X\in\{\mathrm{causal},\mathrm{IID}\}$ and every $t,\beta,n$, $W_X(t,\beta,n,\cdot)$ is piecewise linear with all breakpoints in $L_n$. For $q=1/2$, $L_n=D_n=\{k/2^n:k=0,\dots,2^n\}$.
 \end{theorem}
 
-The proof is a backward induction (Appendix~\ref{app:lattice}). The no-query branch inherits its breakpoints from the next layer. In the i.i.d.\ query branch the constraint is tight, and $C_Q$ is the infimal convolution of the two continuation values, rescaled by $1-q$ and $q$. Its breakpoints are partial sums of piece lengths and have the form $(1-q)x+qy$ with $x,y\in L_{n-1}$. One query therefore adds one level of the lattice (one bit when $q=1/2$). In the adaptive branch, the extra cap $w_0\le w'$ starts or stops binding only where the minimising staircase crosses the diagonal $w_0=w_1$, and these crossings lie in $L_{n-1}$. Finally, taking a lower convex hull adds no breakpoints. The argument uses four properties of the problem: split weights that come from the null and not from the belief, one law for the objective, binary labels, and a constraint on the probability of an event. Dropping any one of them moves breakpoints off every fixed lattice (Proposition~\ref{prop:needed}, Appendix~\ref{app:assumptions}). Figure~\ref{fig:lattice} (Appendix~\ref{app:extra}) shows the kinks; an exact-rational check against an LP agrees to $1.8\times10^{-15}$ (Appendix~\ref{app:lattice}).
+The proof is a backward induction (Appendix~\ref{app:lattice}). The no-query branch inherits its breakpoints from the next layer. In the i.i.d.\ query branch the constraint is tight, and $C_Q$ is the infimal convolution of the two continuation values, rescaled by $1-q$ and $q$. Its breakpoints are partial sums of piece lengths and have the form $(1-q)x+qy$ with $x,y\in L_{n-1}$. One query therefore adds one level of the lattice (one bit when $q=1/2$). In the adaptive branch, the extra cap $w_0\le w'$ starts or stops binding only where the minimising staircase crosses the diagonal $w_0=w_1$, and these crossings lie in $L_{n-1}$. Finally, taking a lower convex hull adds no breakpoints. The argument uses four properties of the problem: split weights that come from the null and not from the belief, one law for the objective, binary labels, and a constraint on the probability of an event. Dropping any one of them moves breakpoints off every fixed lattice (Proposition~\ref{prop:needed}, Appendix~\ref{app:assumptions}). Piecewise linearity and concavity of a value in a budget are known for fully observed budgeted MDPs, where the useful budget levels are computed from the instance and their number can grow exponentially with the horizon~\citep{boutilier2016budget}. Here the breakpoint set is fixed in advance by $q$ and $n$ alone. Figure~\ref{fig:lattice} (Appendix~\ref{app:extra}) shows the kinks; an exact-rational check against an LP agrees to $1.8\times10^{-15}$ (Appendix~\ref{app:lattice}).
 
 
 \begin{corollary}[Exact finite programme]
@@ -217,7 +231,7 @@ The programme has $T(B+1)G(N+1)$ states, and each backward step costs $O(N\log N
 In the theorems' region (Section~\ref{sec:premium}), $L=U$ to twelve digits.
 
 %=====================================================================
-\section{The price of adaptive safety}
+\section{When does safety become expensive?}
 \label{sec:premium}
 
 By Corollary~\ref{cor:oneconstraint}, the premium is positive only when the cap $w_0\le w'$ binds at the optimum.
@@ -239,66 +253,40 @@ By Corollary~\ref{cor:oneconstraint}, the premium is positive only when the cap 
 Part 4's region shrinks as $B^{-4}$. Outside these regions RB-DP traces the premium numerically (Section~\ref{sec:e3}). Appendix~\ref{app:evidence} bounds the cost of waiting for a challenger win (Theorem~\ref{thm:evidence}). Numerically, RB-DP's advantage over the stake-1 e-process gate grows with $B$ at larger budgets.
 
 %=====================================================================
-\section{Computational validation and the premium at scale}
+\subsection{Computational validation and the premium at scale}
 \label{sec:synthetic}
 
 Here $d=1$, with lattice mode, $N=10\cdot2^B$ and $G=401$ unless stated.
 
-\subsection{Agreement with certified optima}
-\label{sec:e1}
+\paragraph{Agreement with certified optima, and scaling.}\label{sec:e1}\label{sec:e2} No bound was violated on 190 certified cells against an exact sequence-form solver ($B\le4$, $T\le16$); 60 certified premium cells agree on $\rhoG$ to $4.2\times10^{-13}$; and Theorem~\ref{thm:lattice} was verified in exact rational arithmetic on 45{,}768 value rows with no breakpoint off the dyadic grid. Run time is linear in $T$ (8.3\,s at $T=256$, $B=3$) and exponential in $B$ (122\,s at $B=8$, $T=32$), as Corollary~\ref{cor:sandwich} predicts (Table~\ref{tab:scaling}); a sparse variant solves $B=16$ (Appendix~\ref{app:sparse}). A uniform risk grid $\{j/M\}$ is not reliably exact: it is costlier than RB-DP in 4 to 7 of 40 random cells at every grid size tried, by up to 19\% of the value of information (Appendix~\ref{app:grid}).
 
-We compared RB-DP with an exact sequence-form solver. No bound was violated on 190 certified cells ($B\le4$, $T\le16$), and 60 certified premium cells agree on $\rhoG$ to $4.2\times10^{-13}$. An independent solver reproduced the exact optimum on 10 cells to $1.3\times10^{-15}$. It also verified Theorem~\ref{thm:lattice} in exact rational arithmetic on 45{,}768 value rows with no breakpoint off the dyadic grid.
-
-\subsection{Scaling}
-\label{sec:e2}
+\paragraph{The premium at long horizons.}\label{sec:e3}
+For every $B\le6$ and $\eta\in\{2/3,3/4,9/10\}$, $\rhoG(T)$ stays positive and flattens (Figure~\ref{fig:premium}, Table~\ref{tab:e3}; Appendices~\ref{app:extra} and~\ref{app:curves}). From $T=64$ on, consecutive values agree to $5\times10^{-4}$ for $\eta\in\{2/3,3/4\}$. For $\eta=9/10$ they drift down by at most $3\times10^{-3}$ to $T=100$. The absolute premium $\Gamma$ levels off as well, at 0.008 to 0.48 of one round's loss (Table~\ref{tab:e3}). In every cell of Table~\ref{tab:e3} the i.i.d.-mode policy has adaptive risk 0.2 to 0.4 against $\alpha=0.1$, and RB-DP's sits at 0.1000. From $B=6$ to $B=16$, $\rhoG$ stays between 0.14 and 0.41 and $\Gamma$ grows with $B$ (Table~\ref{tab:largeB}).
 
 
-Run time is linear in $T$ (0.6\,s at $T=16$ to 8.3\,s at $T=256$, with $B=3$) and exponential in $B$ (0.2\,s at $B=1$ to 122\,s at $B=8$, with $T=32$), as Corollary~\ref{cor:sandwich} predicts (Table~\ref{tab:scaling}, Appendix~\ref{app:extra}). On a $T=16$, $B=3$ cell where the exact solver timed out at 3{,}600\,s, RB-DP takes 0.4\,s with $L=U$ to twelve digits. A sparse variant (Appendix~\ref{app:sparse}) agrees with the dense solver to $8\times10^{-15}$ on small cells, is 70 times faster at $B=9$ and solves $B=16$.
 
-% Source: docs/paper4_continuation/rbdp/results/uniform_grid_baseline_random_v1.jsonl, uniform_grid_baseline_v1.jsonl (scripts/paper4_continuation/rbdp/baselines/).
-\paragraph{Against a uniform risk grid.} The usual uniform grid $\{j/M\}$ for a risk-to-go state is not reliably exact. On 40 random cells with costs it is costlier than RB-DP in 4 to 7 cells at every grid size tried, by up to 19\% of the value of information, and certifies only to median gaps of 0.02 to 0.13 (Appendix~\ref{app:grid}).
+\paragraph{Agreement with the theory.} The computed $\rhoG$ matches Theorem~\ref{thm:premium}(1) to $2.3\times10^{-12}$ ($T\le200$) and the $B=2$ limit to $1.1\times10^{-6}$ ($T=100$); in the region of part 3 it is 0.2470, 0.1975, 0.1645, 0.1409 for $B=3,\dots,6$, above the proved 0.1881, 0.1548, 0.1320, 0.1102.
 
-\subsection{The premium at long horizons}
-\label{sec:e3}
-
-
-For every $B\le6$ and $\eta\in\{2/3,3/4,9/10\}$, $\rhoG(T)$ stays positive and flattens (Figure~\ref{fig:premium}, Table~\ref{tab:e3}, Appendix~\ref{app:curves}). From $T=64$ on, consecutive values agree to $5\times10^{-4}$ for $\eta\in\{2/3,3/4\}$. For $\eta=9/10$ they drift down by at most $3\times10^{-3}$ to $T=100$. The absolute premium $\Gamma$ levels off as well, at 0.008 to 0.48 of one round's loss (Table~\ref{tab:e3}). In every cell of Table~\ref{tab:e3} the i.i.d.-mode policy has adaptive risk 0.2 to 0.4 against $\alpha=0.1$, and RB-DP's sits at 0.1000. From $B=6$ to $B=16$, $\rhoG$ stays between 0.14 and 0.41 and $\Gamma$ grows with $B$ (Table~\ref{tab:largeB}).
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.84\linewidth]{figures/fig_premium.pdf}
-\caption{Relative premium $\rhoG$ against horizon $T$ for label budgets $B=1,\dots,6$ (and $B=7,8$ for $\eta=3/4$), symmetric anti-persistent chains with switching probability $\eta$, $e=1/10$, $\alpha=1/10$, $c=k=0$, $d=1$; 223 solver cells. Dashed red: the limits of Theorem~\ref{thm:premium}(1) and (2) for $B=1,2$, on which the curves settle.}
-\label{fig:premium}
-\end{figure*}
-
-\paragraph{Agreement with the theory.} The computed $\rhoG$ matches Theorem~\ref{thm:premium}(1) to $2.3\times10^{-12}$ ($T\le200$) and the $B=2$ limit of part 2 to $1.1\times10^{-6}$ ($T=100$). In the region of part 3 it is 0.2470, 0.1975, 0.1645, 0.1409 for $B=3,\dots,6$, above the proved 0.1881, 0.1548, 0.1320, 0.1102.
-
-% Source: docs/paper4_continuation/rbdp/results/kstate_premium_v{1,2}.jsonl (scripts/paper4_continuation/rbdp/kstate/).
-\paragraph{Three and four hidden states.} We solved cyclic chains with three and four regimes exactly on the reachable beliefs (121 cells, $B\le4$, $T\le100$; Table~\ref{tab:kstate}). The premium is positive in every cell ($\rhoG$ from 0.058 to 0.50). With three regimes and $B\le2$ the absolute premium $\Gamma$ changes by at most $1.2\times10^{-5}$ from $T=48$ to 64 for every $\eta$. The i.i.d.-optimal policy has adaptive risk $2\alpha$ to $4\alpha$ in every cell and RB-DP has $\alpha$.
-
-
-\paragraph{Safe baselines.}
-\label{sec:e4}
-On 40 synthetic cells no safe baseline beats RB-DP: the repaired i.i.d.\ policy captures 0.47 to 0.92 of its VOI, and a stake-1 e-process gate 0.72 to 0.96 (Table~\ref{tab:e4}); HMM-informed Kelly gates are never cheaper in 40 further settings (Appendix~\ref{app:e4}).
-
-% Source: docs/paper4_continuation/rbdp/results/misspec_synthetic_v1.jsonl (emission rows), misspec_synthetic_dep_v1.jsonl (scripts/paper4_continuation/rbdp/misspec/run_misspec.py).
-\paragraph{Misspecified alternatives.} We planned on a wrong chain and evaluated exactly on the true one (120 cells, Appendix~\ref{app:misspec}). RB-DP keeps risk $\alpha$ and a median 1.00 of the correctly specified VOI, against 0.56 for P5r. It is cheaper than P5r in 91 cells and ties in 26.
+% Source: docs/paper4_continuation/rbdp/results/kstate_premium_v{1,2}.jsonl, misspec_synthetic_v1.jsonl, misspec_synthetic_dep_v1.jsonl (scripts/paper4_continuation/rbdp/kstate/, misspec/).
+\paragraph{Further synthetic checks.} Three and four hidden regimes (121 cells), baselines (40 cells) and misspecified planning chains (120 cells) give the same picture: positive premium, i.i.d.-optimal adaptive risk $2\alpha$ to $4\alpha$, RB-DP never costlier (Appendices~\ref{app:e4} and~\ref{app:misspec}).
 
 %=====================================================================
-\section{Evaluation on real-world sequences}
+\section{Is adaptive safety expensive in practice?}
 \label{sec:real}
 
-The reduction, lattice and premium results need only a binary stream, a hidden-Markov alternative and a cap on the null's win probability. The primary evidence is model promotion, the setting that motivates the paper: held-out replay on 100 of 114 promotion datasets (Section~\ref{sec:replay}), then a matched-risk comparison with contemporary sequential tests (Section~\ref{sec:contemporary}). A supporting panel of 44 structured sequences then validates the mechanism across domains (Section~\ref{sec:panel}).
+We ask three questions in order. \textbf{RQ1:} does the wrong null create a real safety problem? \textbf{RQ2:} how expensive is adaptive safety? \textbf{RQ3:} does optimising directly under the adaptive constraint lower the cost of safe deployment? The primary evidence is model promotion, the setting that motivates the paper: held-out replay on 100 of 114 promotion datasets answers RQ1 and RQ2 (Section~\ref{sec:replay}) and RQ3 (Section~\ref{sec:contemporary}); a supporting panel of 44 structured sequences checks the mechanism (Section~\ref{sec:panel}).
+
+\paragraph{Principal result.} Across the evaluated settings, RB-DP achieves adaptive-null safety at small absolute cost on real model-promotion tasks. Under matched risk constraints, it is never outperformed in fitted-model cost by the evaluated calibrated comparators and achieves lower mean realised cost in all seven longer-horizon held-out configurations. At the primary configuration, direct policy optimisation delivers 3.3\% more savings than the best fit-selected comparator, while the additional cost of imposing adaptive safety (0.023 of one round's loss per window) is substantially smaller than this efficiency gain (0.587).
 
 \begin{figure*}[!htbp]
 \centering
-\includegraphics[width=0.66\linewidth]{figures/fig_gap.pdf}
-\caption{RB-DP is cheaper than contemporary anytime-valid tests at matched adaptive risk, and the gap grows with label budget and horizon. (a) Share of the 528 cross-domain settings in which RB-DP is strictly cheaper than the best calibrated comparator (fit-selected over all 21 variants), which grows with $B$; in the others they tie. (b) Held-out replay at $\alpha=1/10$: RB-DP minus each method's fit-selected variant, mean realised cost per window, with dataset-clustered 95\% bootstrap intervals; datasets in parentheses ($B=8$ coverage capped by run time; the datasets differ across configurations). Table~\ref{tab:sota64} also gives $\alpha=1/20$.}
+\includegraphics[width=0.58\linewidth]{figures/fig_gap.pdf}
+\caption{RB-DP is cheaper than contemporary anytime-valid tests at matched adaptive risk, and the gap grows with label budget and horizon. (a) Share of the 528 cross-domain settings in which RB-DP is strictly cheaper than the best calibrated comparator (fit-selected over all 21 variants), which grows with $B$. (b) Held-out replay at $\alpha=1/10$: RB-DP minus each method's fit-selected variant, mean realised cost per window, with dataset-clustered 95\% bootstrap intervals; datasets in parentheses ($B=8$ coverage capped by run time; the datasets differ across configurations). Table~\ref{tab:sota64} also gives $\alpha=1/20$.}
 \label{fig:gap}
 \end{figure*}
 
 
-\subsection{Held-out replay in model promotion}
+\subsection{RQ1 and RQ2: held-out replay in model promotion}
 \label{sec:replay}
 
 The replay runs calibrated policies on real label sequences from model promotion. It uses the whole inventory of 114 cached promotion datasets, with no selection on the premium, and fits each model on the first half of each dataset's episodes only (102 datasets have enough fit-set rounds).
@@ -307,15 +295,15 @@ The replay runs calibrated policies on real label sequences from model promotion
 
 
 % Source: docs/paper4_continuation/rbdp/real_data/results/safety_cost_summary.json (safety_cost_summary.py).
-\paragraph{Safety costs little here.} On 91 of the 102 datasets the i.i.d.-optimal policy already has adaptive risk at most $\alpha$ and $\rhoG\le10^{-3}$. On the other 11 its adaptive risk is $1.5\alpha$ to $4\alpha$, and RB-DP brings it back to $\alpha$ for an extra cost $\Gamma\le0.013$ per window, under 0.2\% of the cost of never promoting. Relative to the value of information it is 2\% to 51\%, the large shares on streams with at most 0.026 to lose.
+\paragraph{RQ2: safety costs little here.} On 91 of the 102 datasets the i.i.d.-optimal policy already has adaptive risk at most $\alpha$ and $\rhoG\le10^{-3}$. On the other 11 its adaptive risk is $1.5\alpha$ to $4\alpha$, and RB-DP restores the guarantee for an extra cost $\Gamma\le0.013$ per window, under 0.2\% of the cost of never promoting, with no substantial sacrifice in deployment efficiency.
 
-RB-DP's pooled realised cost is 13.799 per window. RB-DP matches the best safe baseline, the repaired planner P5r, to within $0.0005$ (95\% interval $[-0.009,0.009]$) (Table~\ref{tab:replay} in the appendix). RB-DP is cheaper than P1, P6, P4c and the textbook mSPRT, with paired 95\% intervals excluding zero. Its point estimate is below those of P2, P3c and the calibrated mSPRT P8c (13.838). The i.i.d.-calibrated policies close in cost break the adaptive budget, on 21 (P3) and 5 (P5) datasets. In expected cost under each fitted model, RB-DP is at or below the best safe baseline on all 100 datasets.
+RB-DP's pooled realised cost is 13.799 per window, within $0.0005$ ($[-0.009,0.009]$) of the best safe baseline, the repaired planner P5r (Table~\ref{tab:replay}), and cheaper than P1, P6, P4c and the textbook mSPRT with paired intervals excluding zero. \emph{RQ1:} the i.i.d.-calibrated policies close in cost break the adaptive budget, on 21 (P3) and 5 (P5) datasets, and at $B=6$, $\alpha=0.05$ the unrepaired i.i.d.-optimal planner breaks it on 11 datasets, by up to $20\alpha$ (adaptive risk 1; Appendix~\ref{app:sota}). At $T=128$, $B=6$, $\alpha=0.1$ the realised price of safety is 0.023 per window with a dataset-clustered 95\% interval of $-0.15$ to $0.20$, indistinguishable from zero (Figure~\ref{fig:prices}b).
 
 % Source: docs/paper4_continuation/rbdp/real_data/results/phase12a_cluster.md and phase12b_summary.md.
-\paragraph{Robustness.} Changing one factor at a time ($B=6$, $T\in\{64,128\}$, $k\in\{0.05,0.2\}$, three misspecified planning models), RB-DP keeps adaptive risk $\alpha$ while the unrepaired i.i.d.\ planner reaches $6.25\alpha$. Its margin over P5r grows with budget and horizon: 0.051 per dataset at $B=6$ ($[0.009,0.102]$) and 0.33 at $T=128$ ($[-0.01,0.75]$); elsewhere within 0.02 (Table~\ref{tab:robust}).
+\paragraph{Robustness.} Varying one factor at a time ($B=6$, $T\in\{64,128\}$, $k\in\{0.05,0.2\}$, three misspecified planning models), RB-DP keeps adaptive risk $\alpha$ while the unrepaired i.i.d.\ planner reaches $6.25\alpha$, and its margin over P5r grows with budget and horizon (Table~\ref{tab:robust}).
 
 
-\subsection{Comparison with contemporary sequential inference}
+\subsection{RQ3: comparison with contemporary sequential inference}
 \label{sec:contemporary}
 
 % Source: docs/paper4_continuation/rbdp/results/phase13/ (stage4_summary.json, summary.json); details in app:sota.
@@ -341,44 +329,45 @@ Best fit-selected & 53.667 & $-0.587$ & [$-1.195$, $-0.098$]\\
 \end{tabular}
 \end{table}
 
-\paragraph{Fitted model and held-out labels.} RB-DP's fitted-model cost is optimal up to the certified bounds of Corollary~\ref{cor:sandwich}; in the 528 cross-domain settings no calibrated comparator is cheaper, and RB-DP is strictly cheaper in 134. Figure~\ref{fig:gap} summarises the held-out result. At $T=128$, $B=6$ and $\alpha=0.1$, RB-DP's mean realised cost is 1.09\% below the best fit-selected comparator's, a difference of $-0.587$ $[-1.195,-0.098]$ (Table~\ref{tab:main_contemporary}); at $\alpha=0.05$ it is $-0.391$ $[-0.729,-0.077]$. RB-DP's mean is the lowest of all 44 policies at $T=32$, and it is below every fit-selected comparator in all 36 comparisons at $T\in\{64,128\}$. Pooled over the seven longer-horizon configurations with a best fit-selected comparator, one dataset-clustered test gives RB-DP a 0.48\% lower cost (95\% interval 0.15\% to 0.87\%, $p=0.003$), in favour of RB-DP in all seven (Appendix~\ref{app:sota}, Figure~\ref{fig:gap}).
+\paragraph{A deliberately strong benchmark.} Every comparator receives RB-DP's fitted alternative, observations, label budget, three query schedules, exact adaptive-risk recalibration and post-promotion controller, and is represented by its cheapest evaluated variant by fitted-model cost, a selection that favours it (Appendix~\ref{app:sota}). These are not off-the-shelf tests, so RB-DP's savings come on top of a heavily optimised family of competing policies.
 
-% Source: docs/paper4_continuation/rbdp/results/evidence_ablation/{summary.json,multiplicity.json}; tables in app:evablation.
-\paragraph{Requiring a label.} Unrestricted RB-DP promotes before any label in 6.6\% to 9.1\% of held-out cases; requiring one label first keeps the programme exact (Theorem~\ref{thm:evlattice}), keeps at least 99.99\% of the fitted VOI and changes the mean held-out cost by at most 0.04\% (exploratory ablation). With the rule on every method, RB-DP stays below every comparator at $B\le6$, and in Table~\ref{tab:main_contemporary} the difference from the best fit-selected one is $-0.570$ $[-1.190,-0.079]$ (Appendix~\ref{app:evablation}).
+% Source: docs/paper4_continuation/rbdp/results/phase13/primary_stats.json.
+\paragraph{Savings over never promoting.} At $T=128$, $B=6$, $\alpha=0.1$ the mean realised cost per window is 71.341 for never promoting, 53.667 for the best fit-selected comparator and 53.080 for RB-DP (Table~\ref{tab:main_contemporary}). RB-DP saves 25.6\% of the cost of never promoting, $(71.341-53.080)/71.341$, and realises 3.3\% more savings than the best comparator, $(71.341-53.080)/(71.341-53.667)-1$; against the individual methods the figure is $+14.0\%$ (CR), $+7.5\%$ (HZ), $+3.9\%$ (SMT) and $+2.1\%$ (WSR). Savings over never promoting measure the benefit of acquiring information and promoting, which is the quantity the operator decides on. In relative cost the difference to the best comparator is $-1.09\%$ $[-2.20\%,-0.13\%]$ ($-0.587$, Table~\ref{tab:main_contemporary}); at $\alpha=0.05$ it is $-0.391$ $[-0.729,-0.077]$.
 
-\subsection{Mechanism validation across structured binary processes}
+\paragraph{Consistency.} In fitted-model cost RB-DP is never outperformed by the best calibrated comparator in the 528 cross-domain settings, and its advantage grows with $B$ (Figure~\ref{fig:gap}a). The favourable direction persists held out, where the alternative is fitted and misspecified: RB-DP's mean cost is below the best fit-selected comparator's in all seven longer-horizon configurations, and below every fit-selected comparator in all 36 comparisons at $T\in\{64,128\}$. Pooled, a dataset-clustered test gives a $0.48\%$ lower cost ($[0.15\%,0.87\%]$, $p=0.003$; Appendix~\ref{app:sota}).
+
+% Source: docs/paper4_continuation/rbdp/results/phase13/two_price.json, heldout_two_price.json (scripts/paper4_continuation/rbdp/phase13/two_price.py, heldout_two_price.py).
+% Sources: results/phase13/primary_stats.json (family), phase13/two_price.json (by_B_T), phase14/summary.md (P5r_lex, G=201), evidence_gap/stake1_sweep.jsonl.
+\paragraph{The advantage grows with horizon and budget.} At $B=6$ the held-out cost reduction against the best fit-selected comparator rises from 0.27\% at $T=64$ to 0.71\% at $T=128$ for $\alpha=0.05$, and from 0.36\% to 1.09\% for $\alpha=0.1$, 2.7 and 3.1 times larger. The margin over the repaired i.i.d.\ planner P5r grows the same way: tied at $T=32$ ($B=4$; Table~\ref{tab:replay}), 0.035 per window at $T=64$ and 0.462 ($[0.07,1.01]$) at $T=128$ ($B=6$, $\alpha=0.1$), so planning for safety beats repairing an i.i.d.\ plan afterwards. In fitted-model cost RB-DP is strictly cheaper than the best calibrated comparator in 12\% of the settings with $B\in\{2,3\}$ and in 52\% with $B=4$. At larger budgets the separation is wider: with $B=16$ and $T=100$, the best calibrated stake-1 e-process gate loses 8\%, 18\% and 43\% of RB-DP's value of information for $\eta=2/3$, $3/4$ and $9/10$ on symmetric anti-persistent chains at matched adaptive risk (Appendix~\ref{app:evidence}, Figure~\ref{fig:stake1gap}).
+
+\paragraph{Safety price against restriction price.} Figure~\ref{fig:prices}a and Table~\ref{tab:twoprice} (Appendix~\ref{app:extra}) give fitted-model prices on the 528 panel settings. The price of safety has median 0.018 of one round's loss (0.10 of the value of information). The evaluated price of restriction is negligible at $B=2$ and grows with $B$ and $T$, exceeding the price of safety in 19 settings, all with $B\ge3$.
+
+
+
+\subsection{Supporting panel: mechanism validation across structured binary processes}
 \label{sec:panel}
 
 % Source: docs/paper4_continuation/rbdp/real_data/REAL_CHAINS.md (Phases 4b-7).
-The 44 streams come from four domains with different origins of sequential dependence: 23 texts read as vowel/consonant streams (symbolic), five proteins read as hydrophobic/polar streams (biochemical), four geyser eruption records~\citep{azzalini1990faithful} (physical), and twelve challenger-wins streams from standard drift benchmarks, the decision of Section~\ref{sec:setup}. In all, 32 streams are anti-persistent and 12 persistent, with lag-1 autocorrelation from $-0.56$ to $+0.80$, so both signs of dependence are covered. The streams were chosen to cover four domains with different sources of sequential dependence.
-
-\paragraph{Fitting.} We fit the two-state model by maximum likelihood and solve at $d=1$, $T\in\{16,32\}$, $B\le4$, $\alpha=0.1$ (Appendix~\ref{app:protocol}). The best-cell $\rhoG$ ranges from 0.001 (Tetouan power) to 0.44 (geyser); there the i.i.d.-optimal policy's adaptive risk is 0.15 to 0.8 against $\alpha=0.1$.
-
-
-\paragraph{Baseline comparison.} On each of the 44 fitted chains we ran seven policies over 12 settings ($T\in\{16,32\}$, $B\in\{2,3,4\}$, $\alpha\in\{0.05,0.1\}$, label cost $c=0.01$, $k=0$; 528 settings; details in Table~\ref{tab:specs}). Cost and worst-case adaptive risk are exact. The policies are P1 fixed-sample test, P2 count SPRT~\citep{wald1945sequential}, P3 HMM-filter threshold, P4 myopic value-of-information rule, P5 i.i.d.-optimal planner, P6 e-process gate, and P7 RB-DP. P3 to P5 are calibrated to the i.i.d.\ null. P3c and P4c are recalibrated to exact adaptive risk $\alpha$, and P5r is the cheaper of a deflated-level re-solve and mixing with never-promote. P8 is the mixture SPRT of always-valid A/B testing~\citep{johari2022always}, run with threshold $1/\alpha$ and, as P8c, recalibrated to adaptive risk $\alpha$.
+The 44 streams were chosen for cross-domain coverage: 23 texts as vowel/consonant streams, five proteins as hydrophobic/polar streams, four geyser records~\citep{azzalini1990faithful}, and twelve challenger-wins streams from standard drift benchmarks; 32 are anti-persistent and 12 persistent. We fit a two-state model and solve 12 settings per chain (528 settings; $d=1$, $T\in\{16,32\}$, $B\le4$, $\alpha=0.1$, $c=0.01$; Appendix~\ref{app:protocol}) for RB-DP (P7) and eleven baselines (Table~\ref{tab:specs}), including i.i.d.-calibrated gates (P3 to P5), the mixture SPRT of always-valid A/B testing~\citep{johari2022always} and their recalibrations to exact adaptive risk (P3c, P4c, P5r, P8c).
 
 % Source: REAL_CHAINS.md, Phase 7 T16/32 panel and Phase 9 panel.
-\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
-\item \textbf{Safety.} RB-DP, P1, P2, P6 and the repaired P3c, P4c, P5r are causal-safe in all 528 settings. At least one of the i.i.d.-calibrated P3, P4, P5 breaks the adaptive budget on 40 of 44 datasets, with worst cases $4\alpha$, $8\alpha$ and $8\alpha$ (geysers); they violate it in 384, 364 and 348 settings.
-\item \textbf{Cost.} Against the best of the six safe baselines P1, P2, P6, P3c, P4c, P5r per setting, RB-DP is cheaper in 268 of the 528 settings and never more expensive. The median share of RB-DP's value of information captured by the recalibrated rules is 0.29 (P3c), 0.33 (P4c) and 0.60 (P5r). RB-DP is cheaper than P8c in all 528 settings (median share 0.45).
-\end{itemize}
-This holds in each domain and for both signs of dependence.
+\emph{RQ1.} RB-DP and the repaired policies are causal-safe in all 528 settings, but at least one of the i.i.d.-calibrated P3, P4, P5 breaks the adaptive budget on 40 of 44 datasets, up to $8\alpha$ (geysers). \emph{RQ3.} Against the best of the six safe baselines P1, P2, P6, P3c, P4c, P5r, RB-DP is cheaper in 268 of 528 settings and never costlier; the recalibrated rules capture a median 0.29 (P3c), 0.33 (P4c) and 0.60 (P5r) of RB-DP's value of information, and P8c 0.45.
 
 
 %=====================================================================
 \section{Related work}
 \label{sec:related}
 
-Anytime-valid inference controls risk against adaptive nulls with test supermartingales~\citep{ramdas2023gametheoretic,waudbysmith2024betting,ramdas2020admissible}; RB-DP optimises cost within this framework (Proposition~\ref{prop:supermart}). Forecast-comparison e-values~\citep{henzi2022valid,choe2024comparing}, minimax tests~\citep{fauss2020minimax}, always-valid A/B tests and model monitors~\citep{podkopaev2022tracking,shaer2026testing} do not plan label purchases. Risk-constrained planning carries the remaining risk as a state~\citep{chow2013stochastic,ono2015chance,isom2008piecewise,kim2011pointbased,santana2016rao,ho2024recursively}, and robust and robust-constrained MDPs put the uncertainty in the law that drives the cost~\citep{iyengar2005robust,nilim2005robust,kitamura2025nearoptimal}. RB-DP instead takes cost under the alternative and risk over the adaptive nulls, so the budget is exactly representable (Theorem~\ref{thm:lattice}; Proposition~\ref{prop:needed}; inherited and new parts in Table~\ref{tab:novelty}).
+Five bodies of work each solve part of the problem (Appendix~\ref{app:related}). \emph{Sequential inference:} anytime-valid tests control risk against adaptive nulls with test supermartingales~\citep{ramdas2023gametheoretic,waudbysmith2024betting,ramdas2020admissible}, and forecast comparison and Markovian testing~\citep{henzi2022valid,choe2024comparing,sethi2026asymptotically} say whether evidence suffices; RB-DP optimises cost within this framework (Proposition~\ref{prop:supermart}); these procedures are valid, but they do not plan label purchases. \emph{Active evaluation}~\citep{sawade2012active,kossen2021active,karimi2021online,kay2025consensus} spends labels to identify a model without a bound on ever promoting a no-better challenger, and \emph{monitoring and approval}~\citep{podkopaev2022tracking,amoukou2024sequential,zhang2026prediction,feng2020learning,shaer2026testing} flags harm or controls update errors without choosing the replacement. \emph{Calibration:} policies optimised under an i.i.d.\ null can be unsafe under the adaptive null (Section~\ref{sec:real}); we optimise under the adaptive constraint rather than repair afterwards. \emph{Constrained planning:} risk as a state~\citep{chow2013stochastic,ono2015chance,isom2008piecewise,kim2011pointbased,santana2016rao,ho2024recursively}, budgeted MDPs with value piecewise linear and concave in the budget~\citep{boutilier2016budget,carrara2019budgeted} and robust constrained MDPs~\citep{iyengar2005robust,nilim2005robust,kitamura2025nearoptimal} are established, and we claim neither budget augmentation nor piecewise linearity. Our new result is a breakpoint set fixed in advance by the cap and the labels left (Theorem~\ref{thm:lattice}, Table~\ref{tab:novelty}); we have not audited the closest mathematical literature exhaustively and claim no priority beyond the comparisons in Appendix~\ref{app:related}.
 
 %=====================================================================
-\section{Conclusion and limitations}
+\section{Discussion and limitations}
 \label{sec:conclusion}
 \label{sec:limitations}
 
-A gate calibrated against fair coins does not control type-I error when the challenger's winning rate can move with the history, and on real promotion data the failure can be total. With one-round delay, one extra scalar turns the adaptive-null problem into a dynamic programme whose risk coordinate a finite lattice represents exactly; the reported values are certified bounds over the belief coordinate. The price of this safety persists on anti-persistent processes, yet on model-promotion data it is at most 0.013 of one round's loss on 102 datasets. At matched adaptive risk RB-DP is cheaper than contemporary anytime-valid tests in every longer-horizon configuration (0.48\% pooled, $p=0.003$; 3.3\% more of the achievable savings at $T=128$, about 26 times the price of safety), and a 44-sequence panel supports the mechanism across domains.
+Calibrating against fair coins does not control type-I error when the challenger's winning rate can move with the history. With one-round delay, one extra scalar and a finite risk lattice make the adaptive-null problem an exact dynamic programme, so the two prices of sequential safety become measurable. The price of adaptive safety persists on anti-persistent processes, yet on model-promotion data it is at most 0.013 of one round's loss on 102 datasets. Direct optimisation recovers value beyond calibrated tests, and that value grows with budget and horizon, to 43\% of the value of information at $B=16$.
 
-\emph{Limitations.} The exact results are for $d=1$; at $d=2$ we have an upper-bound solver only. The 44 streams were chosen for cross-domain coverage, so their counts do not estimate prevalence. The risk guarantee is model-free over conditional, not average, no-better challengers (Appendix~\ref{app:nullscope}); cost optimality holds only under the fitted hidden-Markov alternative.
+\emph{Limitations.} Exact results are for $d=1$; at $d=2$ we have an upper-bound solver only. The 44 streams were chosen for cross-domain coverage and screened for a large premium, so their counts do not estimate prevalence. The guarantee is model-free over conditional, not average, no-better challengers (Appendix~\ref{app:nullscope}); cost optimality holds only under the fitted hidden-Markov alternative.
 
 \section*{Impact Statement}
 This paper presents work whose goal is to advance the field of machine learning, specifically the safe deployment of updated models. A promotion gate that controls type-I error against an adaptive null reduces the chance of replacing a deployed model with a worse one under distribution shift. The guarantee is only as good as its assumptions (one-round label delay, labels that reflect the operator's loss), and an operator who relies on it outside them may be overconfident. We see no other societal consequences that need to be highlighted here.
@@ -415,6 +404,39 @@ Let $B=1$ and let $T$, $d\ge1$, $c,k\ge0$ and $\alpha\in[0,1]$ be arbitrary. If 
 \caption{The value is piecewise linear in $w$ with breakpoints on the dyadic grid. Each curve is the value of information $C_0-W_X(1,\beta_1,n,w)$ from the lattice solver on one cell ($T=6$, $B=3$, both transition probabilities $19/20$, $e_1=1-e_0=49/50$, $\alpha=1/10$, $G=401$), for $n=1,2,3$ labels remaining under the i.i.d.\ null (red, filled markers) and the adaptive null (blue dashed, open markers). Markers are the kinks of each curve. Every kink lies on $\{k/2^n\}$ (grey lines). The gap between the curves is the cost of the extra cap $w_0\le w'$. The red bracket in (c) marks the premium at $w=1/2$.}
 \label{fig:lattice}
 \end{figure*}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/fig_bites.pdf}
+\caption{Two gates that look equally safe under fair coins. The adaptive null cannot raise the risk of Gate 1, but doubles that of Gate 2. Conceptual, $q=1/2$.}
+\label{fig:bites}
+\end{figure}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.84\linewidth]{figures/fig_premium.pdf}
+\caption{Relative premium $\rhoG$ against horizon $T$ for label budgets $B=1,\dots,6$ (and $B=7,8$ for $\eta=3/4$), symmetric anti-persistent chains with switching probability $\eta$, $e=1/10$, $\alpha=1/10$, $c=k=0$, $d=1$; 223 solver cells. Dashed red: the limits of Theorem~\ref{thm:premium}(1) and (2) for $B=1,2$, on which the curves settle.}
+\label{fig:premium}
+\end{figure*}
+
+\begin{table}[!htbp]
+\centering
+\caption{Fitted-model prices on the 528 cross-domain settings by label budget $B$ and horizon $T$ (88 settings each): settings where RB-DP is strictly cheaper than the best calibrated comparator, mean price of safety $\Gamma=V_A-V_I$, mean evaluated price of restriction $\Delta=V_G-V_A$ (one round's loss), and settings with $\Delta>\Gamma$.}
+\label{tab:twoprice}
+\small
+\begin{tabular}{rrcccc}
+\toprule
+$B$ & $T$ & strict wins & $\Gamma$ & $\Delta$ & $\Delta>\Gamma$\\
+\midrule
+2 & 16 & 2 & 0.0136 & 0.0000 & 0\\
+2 & 32 & 4 & 0.0129 & 0.0000 & 0\\
+3 & 16 & 18 & 0.0351 & 0.0012 & 0\\
+3 & 32 & 18 & 0.0528 & 0.0006 & 2\\
+4 & 16 & 43 & 0.0601 & 0.0066 & 8\\
+4 & 32 & 49 & 0.0877 & 0.0139 & 9\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{algorithm}[!htbp]
 \caption{RB-DP (delay 1)}
@@ -542,6 +564,8 @@ P5 i.i.d.-optimal & 13.803 [13.672, 13.939] & & 5\\
 
 \paragraph{Sequential testing.} Test supermartingales and e-processes give anytime-valid tests against nulls defined by a conditional mean, including adaptively chosen laws~\citep{ramdas2023gametheoretic,waudbysmith2024betting,howard2021timeuniform,ville1939etude}, and admissible anytime-valid procedures must rest on nonnegative martingales~\citep{ramdas2020admissible}; Proposition~\ref{prop:supermart} places RB-DP in this framework, and P6 is such a gate. E-values for forecast dominance~\citep{henzi2022valid} and confidence sequences for score differences~\citep{choe2024comparing} compare two forecasters with anytime validity, without planning label purchases or a cost under an alternative.~\citet{fauss2020minimax} give minimax sequential tests against rectangular history-adaptive families, without hidden-state alternatives or query budgets; always-valid A/B testing uses mixture SPRTs~\citep{johari2022always}; and~\citet{sethi2026asymptotically} test Markov data with optimal expected stopping time as $\alpha\to0$. Active testing, controlled sensing and safe policy improvement~\citep{naghshvar2013active,nitinawarat2013controlled,wu2016conservative,thomas2015high} work under a single null law or i.i.d.\ sampling. Monitors of deployed models flag harmful shift~\citep{podkopaev2022tracking,schirmer2025monitoring,shaer2026testing}; they decide when to raise an alarm, RB-DP when to replace the model.
 
+\paragraph{Active evaluation, monitoring and approval.} Active comparison of two predictors, active testing and online or consensus-driven model selection~\citep{sawade2012active,kossen2021active,karimi2021online,kay2025consensus} choose which points to label so as to estimate or identify the best model with few labels; they give no bound on the probability of ever promoting a conditionally no-better challenger and do not price delay. Monitors detect harmful shift with or without labels~\citep{podkopaev2022tracking,amoukou2024sequential,zhang2026prediction}, and approval policies for model updates control error rates of updates~\citep{feng2020learning}; none chooses the cost-optimal replacement or the evidence to buy before it. Budgeted MDPs and budgeted deep reinforcement learning~\citep{boutilier2016budget,carrara2019budgeted} make the value depend on the constraint budget. For fully observed finite-horizon budgeted MDPs, \citet{boutilier2016budget} show that the value is piecewise linear and concave in an expected-cost budget and compute its finite set of useful budget levels by dynamic programming, whose size can grow exponentially in the horizon; \citet{isom2008piecewise} carry the constraint value as a second vector over the belief simplex. Our setting differs in using a first-promotion probability over adaptive nulls and a partially observed alternative, and our lattice is fixed in advance by the cap and the labels left. We read these papers' statements and not every proof, and this comparison is not an exhaustive literature audit.
+
 \paragraph{Constrained and robust planning.} With an i.i.d.\ null our problem is a chance-constrained POMDP, where optimal policies randomise~\citep{altman1999constrained,yost2000lp,walraven2018column}. Risk-constrained control carries the remaining risk as a state~\citep{chow2013stochastic}, and constrained-POMDP dynamic programming~\citep{isom2008piecewise}, point-based value iteration for constrained POMDPs~\citep{kim2011pointbased}, RAO*~\citep{santana2016rao} and recursively constrained POMDPs~\citep{ho2024recursively} track the constraint's value-to-go. RB-DP builds on this idea and differs in taking cost under the alternative and risk as a supremum over the adaptive nulls, so the budget splits by the maximum $m$, and in representing the budget exactly (Theorem~\ref{thm:lattice}). Robust MDPs and POMDPs~\citep{iyengar2005robust,nilim2005robust,krale2025evaluating} and robust constrained MDPs~\citep{kitamura2025nearoptimal,ganguly2025efficient} put the uncertainty in the law that drives the cost; one-sided stochastic games carry a scalarised belief of the uninformed player~\citep{horak2023solving}, as our risk budget does for the null; and monotone POMDP policies~\citep{krishnamurthy2016pomdp} underlie Proposition~\ref{prop:z1}.
 
 % Sources for the prior-work column: Isom et al. (2008) and Kim et al. (2011), checked against the papers' own pages on 2026-12-01;
@@ -564,7 +588,7 @@ Belief state; value concave in it & inherited & POMDP dynamic programming~\citep
 Laws of the objective and of the constraint & different & one model for both~\citep{isom2008piecewise,kim2011pointbased,santana2016rao,ho2024recursively}; a worst case for both in robust constrained MDPs~\citep{kitamura2025nearoptimal} & cost under one alternative HMM; risk as a supremum over the adaptive nulls (Definitions~\ref{def:null} and~\ref{def:premium})\\
 Constrained quantity & different & expected cumulative cost~\citep{isom2008piecewise,kim2011pointbased} or a chance constraint~\citep{santana2016rao} & probability of a first promotion, a type-I error\\
 Level after an observation & new & for an expected cost or a probability under one model, an average of the children's levels with the model's observation probabilities, which depend on the belief & $m(w_0,w_1)=\max\{w_0,(1-q)w_0+qw_1\}$, with weights fixed by the null (Lemma~\ref{lem:risk}, Corollary~\ref{cor:oneconstraint})\\
-Exact finite representation of the level & new & with belief-dependent split weights the breakpoints leave every fixed lattice (Proposition~\ref{prop:needed}) & breakpoints in a finite lattice $L_n$; a finite grid is exact (Theorem~\ref{thm:lattice}, Corollary~\ref{cor:finite})\\
+Breakpoints of the value in the level fixed in advance & new & value piecewise linear and concave in the budget, useful levels computed from the instance and possibly exponentially many in the horizon~\citep{boutilier2016budget}; with belief-dependent split weights the breakpoints leave every fixed lattice (Proposition~\ref{prop:needed}) & breakpoints in a finite lattice $L_n$; a finite grid is exact (Theorem~\ref{thm:lattice}, Corollary~\ref{cor:finite})\\
 Certified bounds & new & point-based constrained solvers are approximate~\citep{kim2011pointbased} & $L\le V^\star\le U$, with belief interpolation the only slack (Corollary~\ref{cor:sandwich})\\
 Link to anytime-valid testing & new & test supermartingales certify a gate but do not plan labels or cost~\citep{ramdas2023gametheoretic,waudbysmith2024betting} & risk-to-go$/\alpha$ is the pointwise smallest certifying supermartingale for a fixed gate (Proposition~\ref{prop:supermart})\\
 Evidence requirements & new & -- & finite automata of the released labels keep the reduction, lattice and sandwich (Theorem~\ref{thm:evlattice})\\
