@@ -1,0 +1,20 @@
+{
+ "frozen": "2026-12-18 17:57 EST, after two timing pilots on one dataset (results not inspected beyond run time and memory) and before any other real-data cell was run",
+ "arm": "real: held-out replay on the promotion inventory, protocol of Phase 13 Stage 4 (stage4.one) unchanged",
+ "alpha": 0.1,
+ "grid": [[32, 2], [32, 4], [32, 6], [32, 8], [32, 12], [32, 16],
+          [64, 2], [64, 4], [64, 6], [64, 8], [64, 12], [64, 16],
+          [128, 2], [128, 4], [128, 6], [128, 8], [128, 12], [128, 16],
+          [256, 2], [256, 4], [256, 6], [256, 8], [256, 12], [256, 16]],
+ "grid_note": "pairs (T, B); cells are run cheapest first; a cell that cannot finish on the available machine (memory or time) is reported as not run, and the analysis is repeated on the largest completed sub-grid with the same inventory",
+ "costs": "c = 0.01, k = 0, d = 1",
+ "inventory": "the datasets with at least one held-out window of every horizon in the grid and a completed replay in every analysed cell (fixed before the analysis; at T = 256, 81 of 100 datasets have a window)",
+ "comparators": "all 42 variants of HZ, CR, WSR, SMT x {front, hmm, opt} x {tb, cal}; the best safe one per dataset by exact fitted-model cost (paper_numbers.pick, group ALL); no variant is dropped for run time",
+ "reuse": "cells of phase13/stage4.jsonl at alpha = 0.1 are reused (identical code path); the reproduction check re-runs (64, 6) on two datasets in this environment and compares exact costs",
+ "primary_estimands": "budget slope and horizon slope of rel = sum(C_best - C_RBDP) / sum(C_best) per doubling, averaged over the other factor; 10,000-draw dataset-clustered paired bootstrap (seed 20261218)",
+ "secondary": "budget contrast at each T, horizon contrast at each B, extra savings over never promoting, all of the above per tercile of fitted dependence |1 - t01 - t10|",
+ "report": "every cell and estimand, whatever its sign; no cell or dataset is dropped after its result is seen",
+ "n_boot": 10000,
+ "seed": 20261218,
+ "code": "scripts/paper4_continuation/rbdp/phase15/scaling.py, analyze.py"
+}
