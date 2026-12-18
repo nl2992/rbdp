@@ -2,7 +2,7 @@
 
 Code, proofs, results and manuscript for **RB-DP**, an exact solver for deciding when to replace a deployed model with a challenger under a small label budget.
 
-[![tests](https://github.com/nl2992/shiftlab-rbdp-v2/actions/workflows/ci.yml/badge.svg)](https://github.com/nl2992/shiftlab-rbdp-v2/actions/workflows/ci.yml)
+[![tests](https://github.com/nl2992/rbdp/actions/workflows/ci.yml/badge.svg)](https://github.com/nl2992/rbdp/actions/workflows/ci.yml)
 
 **Paper:** [`paper/p4_tmlr/main.pdf`](paper/p4_tmlr/main.pdf) (ICML format; the folder keeps the name of an earlier draft)
 
@@ -33,8 +33,8 @@ The exact results are for label delay 1. For delay 2 there is an upper-bound sol
 Requires Python 3.11 or later.
 
 ```bash
-git clone https://github.com/nl2992/shiftlab-rbdp-v2.git
-cd shiftlab-rbdp-v2
+git clone https://github.com/nl2992/rbdp.git
+cd rbdp
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 pytest -q          # 178 tests, a few minutes
