@@ -12,9 +12,10 @@ left() { echo $(( (END - $(date +%s)) / 3600 )); }
 
 if [ ! -x venv/bin/python ]; then
   sudo apt-get update -qq && sudo apt-get install -y -qq python3-venv python3-pip > /dev/null
-  python3 -m venv venv && venv/bin/pip install -q numpy scipy && venv/bin/pip install -q -e "$B" --no-deps
+  python3 -m venv venv && venv/bin/pip install -q numpy scipy && (venv/bin/pip install -q -e "$B" --no-deps || true)
 fi
 PY=$PWD/venv/bin/python
+export PYTHONPATH=$B/src
 R=$B/docs/paper4_continuation/rbdp/results/phase15
 S=$B/scripts/paper4_continuation/rbdp/phase15
 log() { echo "$(date '+%m-%d %H:%M:%S') $*" | tee -a $R/azure.log; }
