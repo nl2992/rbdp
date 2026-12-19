@@ -62,4 +62,32 @@ and the last three terms are below $1/8$. \hfill$\square$
 \caption{RB-DP's advantage over the best calibrated stake-1 e-process gate persists and then grows with the label budget ($e=1/10$, $\alpha=1/10$, $c=k=0$, $d=1$, symmetric chains). (a) Gap in value of information, in units of one round's loss; dotted: $\alpha gr/(2(1+r))$. (b) The gap as a share of RB-DP's value of information. RB-DP values are exact costs of its policy (belief-interpolation brackets at most $1.2\times10^{-3}$).}
 \label{fig:stake1gap}
 \end{figure}
+
+% Source: docs/paper4_continuation/rbdp/results/phase15/stake1_scaling.jsonl (scripts/paper4_continuation/rbdp/phase15/synthetic.py; design frozen in config_synthetic.json).
+\begin{table}[!htbp]
+\centering
+\caption{Share (\%) of RB-DP's value of information lost by the best calibrated stake-1 e-process gate, at matched adaptive risk $\alpha=1/10$, on symmetric anti-persistent chains with switching probability $\eta$ ($e=1/10$, $c=k=0$, $d=1$; 72 cells). The share is positive in every cell. At $B\le4$ both values of information are small and the absolute gap is about $0.01$ to $0.02$ of one round's loss; beyond that the gap grows with $B$, steeply under strong dependence (to $2.05$ rounds at $B=16$, $T=64$, $\eta=9/10$), and changes little with $T$.}
+\label{tab:synscale}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+$\eta$ & $T$ & $B=2$ & $B=4$ & $B=6$ & $B=8$ & $B=12$ & $B=16$\\
+\midrule
+\multirow{4}{*}{2/3 (weak)} & 32 & 25.0 & 12.5 & 8.4 & 6.3 & 5.9 & 11.3\\
+ & 64 & 25.0 & 12.5 & 8.3 & 6.2 & 5.4 & 8.4\\
+ & 128 & 25.0 & 12.5 & 8.3 & 6.2 & 5.3 & 8.0\\
+ & 256 & 25.0 & 12.5 & 8.3 & 6.2 & 5.3 & 8.0\\
+\midrule
+\multirow{4}{*}{3/4} & 32 & 16.7 & 8.4 & 5.8 & 7.2 & 14.2 & 26.1\\
+ & 64 & 16.7 & 8.3 & 5.5 & 6.9 & 11.7 & 20.1\\
+ & 128 & 16.7 & 8.3 & 5.5 & 6.8 & 11.2 & 17.6\\
+ & 256 & 16.7 & 8.3 & 5.6 & 6.8 & 11.2 & 17.4\\
+\midrule
+\multirow{4}{*}{9/10 (strong)} & 32 & 5.7 & 4.2 & 19.1 & 27.1 & 36.6 & 42.3\\
+ & 64 & 5.5 & 3.9 & 13.4 & 24.5 & 36.6 & 44.9\\
+ & 128 & 5.6 & 3.9 & 11.6 & 22.0 & 32.2 & 41.9\\
+ & 256 & 5.6 & 3.9 & 11.5 & 21.6 & 30.5 & 39.2\\
+\bottomrule
+\end{tabular}
+\end{table}
 \FloatBarrier
