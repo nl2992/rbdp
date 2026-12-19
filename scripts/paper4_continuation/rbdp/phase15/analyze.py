@@ -37,7 +37,7 @@ PRIMARY = [c for c in GRID if c[1] <= 8]
 SUB = CFG.get("large_B_subsample", {}).get("ids", [])
 
 rows = {}
-for f in (RES / "scaling.jsonl", RES / "colab_scaling.jsonl", RES / "azure_scaling.jsonl", S4.R.RES / "stage4.jsonl"):
+for f in [RES / "scaling.jsonl", *sorted(RES.glob("colab_scaling*.jsonl")), RES / "azure_scaling.jsonl", S4.R.RES / "stage4.jsonl"]:
     if f.exists():
         for line in open(f):
             r = json.loads(line)
