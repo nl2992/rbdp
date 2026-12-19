@@ -12,11 +12,11 @@ from pathlib import Path
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 SANS = "Helvetica, Arial, sans-serif"
 MONO = "'Courier New', Courier, monospace"
-SERIF = "'Times New Roman', Times, serif"
+SERIF = SANS  # figure guide: no serif fonts in figures; math variables are sans italic
 
 C = dict(blue_main="#0F4D92", blue2="#3775BA", red="#B64342", dred="#8B1E1E", pink="#F6CFCB", blue="#CFE3F6",
          grey="#E3E2E2", lav="#E6DAEE", butter="#FCEFC7", sage="#DDE5C8", green="#2E6B2E", green_l="#DDF3DE",
-         green2="#8BCF8B", ink="#272727", mid="#4D4D4D", neutral="#CFCECE", gtxt="#767676", dblue="#1B3A6B",
+         green2="#8BCF8B", ink="#000000", mid="#000000", neutral="#CFCECE", gtxt="#000000", dblue="#1B3A6B",
          dlav="#4B2A6B", dsage="#3E5A2A", gold="#C8A02A")
 
 
@@ -31,7 +31,7 @@ def rich(s):
     s = s.replace("<sup>", '<tspan baseline-shift="super" font-size="72%">').replace("</sup>", "</tspan>")
     s = s.replace("<i>", '<tspan font-style="italic" font-family="%s">' % SERIF).replace("</i>", "</tspan>")
     s = s.replace("<b>", '<tspan font-weight="bold">').replace("</b>", "</tspan>")
-    s = s.replace("<m>", '<tspan font-family="%s" font-weight="bold">' % MONO).replace("</m>", "</tspan>")
+    s = s.replace("<m>", '<tspan font-family="%s">' % MONO).replace("</m>", "</tspan>")
     s = re.sub(r"<c ([#\w]+)>", lambda m: '<tspan fill="%s">' % (C.get(m.group(1), m.group(1))), s).replace("</c>", "</tspan>")
     return s
 
@@ -80,21 +80,21 @@ class Svg:
             x, y, w, h, rx, f, st, sw, (' stroke-dasharray="%s"' % dash) if dash else "", ' filter="url(#sh)"' if shadow else "",
             (' opacity="%g"' % opacity) if opacity != 1 else ""))
 
-    def poly(self, pts, fill="none", stroke="#272727", sw=1, shadow=False, opacity=1.0, dash=None):
+    def poly(self, pts, fill="none", stroke="#000000", sw=1, shadow=False, opacity=1.0, dash=None):
         f = C.get(fill, fill)
         self.add('<polygon points="%s" fill="%s" stroke="%s" stroke-width="%g"%s%s%s/>' % (
             " ".join("%g,%g" % p for p in pts), f, C.get(stroke, stroke) if stroke else "none", sw,
             ' filter="url(#sh)"' if shadow else "", (' opacity="%g"' % opacity) if opacity != 1 else "",
             (' stroke-dasharray="%s"' % dash) if dash else ""))
 
-    def path(self, d, fill="none", stroke="#272727", sw=1, dash=None, marker=False, marker_start=False, opacity=1.0, shadow=False, cap="round"):
+    def path(self, d, fill="none", stroke="#000000", sw=1, dash=None, marker=False, marker_start=False, opacity=1.0, shadow=False, cap="round"):
         self.add('<path d="%s" fill="%s" stroke="%s" stroke-width="%g" stroke-linecap="%s" stroke-linejoin="round"%s%s%s%s%s/>' % (
             d, C.get(fill, fill), C.get(stroke, stroke) if stroke else "none", sw, cap,
             (' stroke-dasharray="%s"' % dash) if dash else "", ' marker-end="url(#ah)"' if marker else "",
             ' marker-start="url(#ah)"' if marker_start else "", (' opacity="%g"' % opacity) if opacity != 1 else "",
             ' filter="url(#sh)"' if shadow else ""))
 
-    def circle(self, x, y, r, fill="none", stroke="#272727", sw=1, shadow=False, opacity=1.0):
+    def circle(self, x, y, r, fill="none", stroke="#000000", sw=1, shadow=False, opacity=1.0):
         self.add('<circle cx="%g" cy="%g" r="%g" fill="%s" stroke="%s" stroke-width="%g"%s%s/>' % (
             x, y, r, C.get(fill, fill), C.get(stroke, stroke) if stroke else "none", sw,
             ' filter="url(#sh)"' if shadow else "", (' opacity="%g"' % opacity) if opacity != 1 else ""))
@@ -117,17 +117,11 @@ class Svg:
 
     # ---- composite glyphs -----------------------------------------------------------------------
     def block_arrow(self, x0, y, x1, h, color, vertical=False):
-        """Shaded block arrow: white -> tint gradient, grey outline, drop shadow (ImmunoStruct style)."""
-        L = abs(x1 - x0)
-        hd = min(L * 0.5, h * 0.7)
-        sh = h * 0.27
+        """Thin pure-black arrow in place of the former shaded block arrow (figure guide)."""
         if not vertical:
-            pts = [(x0, y - sh), (x1 - hd, y - sh), (x1 - hd, y - h / 2), (x1, y), (x1 - hd, y + h / 2), (x1 - hd, y + sh), (x0, y + sh)]
-            g = self.grad("#FFFFFF", color, 1, 0)
+            self.arrow([(x0, y), (x1, y)], sw=1.0)
         else:  # x0 = top y, x1 = bottom y, y = centre x
-            pts = [(y - sh, x0), (y - sh, x1 - hd), (y - h / 2, x1 - hd), (y, x1), (y + h / 2, x1 - hd), (y + sh, x1 - hd), (y + sh, x0)]
-            g = self.grad("#FFFFFF", color, 0, 1)
-        self.poly(pts, fill=g, stroke="#4D4D4D", sw=0.8, shadow=True)
+            self.arrow([(y, x0), (y, x1)], sw=1.0)
 
     def trapezoid(self, x, y, w, h, fill, flip=False, letter=None, size=13, lw=1):
         a = h * 0.2
@@ -147,7 +141,7 @@ class Svg:
                              gid, light, color, shade(color, 0.62)))
         self.circle(x, y, r, fill="url(#%s)" % gid, stroke="ink", sw=0.9, shadow=True)
 
-    def tokens(self, x, y, syms, w, h, fills, size=10, opacity=None, bold=True):
+    def tokens(self, x, y, syms, w, h, fills, size=10, opacity=None, bold=False):
         for k, s in enumerate(syms):
             op = opacity[k] if opacity else 1
             self.rect(x + k * w, y, w, h, fill=fills[k], stroke="ink", sw=0.9, opacity=op)
@@ -161,7 +155,7 @@ class Svg:
         tw = len(title) * tsize * 0.55 + 8
         tx = x + 14 if tx is None else tx
         self.rect(tx, y - tsize * 0.62, tw, tsize * 1.1, fill="#FFFFFF")
-        self.text(tx + 4, y + tsize * 0.32, title, size=tsize, weight="bold", fill=tcolor)
+        self.text(tx + 4, y + tsize * 0.32, title, size=tsize, weight="normal", fill=tcolor)
 
     def note(self, x, y, w, h, fill, lines, size=9.6, rx=7, stroke=None, bullet=True, fcol="ink", dy=None):
         self.rect(x, y, w, h, fill=fill, stroke=stroke, sw=0.8, rx=rx)

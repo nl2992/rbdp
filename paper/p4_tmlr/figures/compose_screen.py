@@ -68,9 +68,9 @@ assert N_EARLIER >= 0
 W = 624
 H = 280
 S = Svg(W, H)
-INK, GT = C["ink"], "#3F3F3F"
-OL = "#4D4D4D"
-S.text(2, 14, "Sources", size=11.5, weight="bold", fill=C["dsage"])
+INK, GT = C["ink"], "#000000"
+OL = "#000000"
+S.text(2, 14, "Sources", size=11.5, weight="normal", fill=C["dsage"])
 CW = 14.0
 fill_y = {"0": C["pink"], "1": C["blue"]}
 LX = 50
@@ -85,7 +85,7 @@ def strip(x, y, txt, fills):
             S.rect(x + k * CW, y - 9, CW, 18, fill=f)
     S.rect(x, y - 9, n * CW, 18, fill="none", stroke=INK, sw=0.8)
     for k, ch in enumerate(txt):
-        S.text(x + (k + .5) * CW, y + 3.6, ch, size=10, anchor="middle", family=MONO, weight="bold")
+        S.text(x + (k + .5) * CW, y + 3.6, ch, size=10, anchor="middle", family=MONO, weight="normal")
 
 
 def letter_strip(y, txt, hot):
@@ -104,7 +104,7 @@ for k in range(2, -1, -1):
     S.rect(8 + k * 2, y - 17 - k * 2 + 4, 26, 32, fill="#FFFFFF", stroke=OL, sw=1.2, rx=2)
 S.poly([(28, y - 13), (34, y - 13), (34, y - 7)], fill="#E3E2E2", stroke=OL, sw=0.8)
 for i in range(4):
-    S.path("M13,%g L%g,%g" % (y - 5 + i * 5, 24 + (i % 2) * 4, y - 5 + i * 5), stroke="#9A9A9A", sw=1.1)
+    S.path("M13,%g L%g,%g" % (y - 5 + i * 5, 24 + (i % 2) * 4, y - 5 + i * 5), stroke="#000000", sw=1.1)
 letter_strip(y, word, VOWELS)
 bit_strip(y, "".join("1" if c in VOWELS else "0" for c in word))
 S.text(LX, y + 24, "text: vowel / consonant", size=9.4, fill=C["gtxt"])
@@ -157,14 +157,14 @@ YM = (rows[0] + rows[3]) / 2
 for yr in rows:
     S.path("M%g,%g L%g,%g L%g,%g" % (STRIP_X + 9 * CW + 4, yr, BUS, yr, BUS, YM), stroke=INK, sw=0.9)
 S.arrow([(BUS, YM), (XM - 3, YM)], sw=0.9)
-S.text(XM + 4 * CW2, YM - 18, "one bit stream", size=10, weight="bold", fill=GT, anchor="middle")
+S.text(XM + 4 * CW2, YM - 18, "one bit stream", size=10, weight="normal", fill=GT, anchor="middle")
 S.tokens(XM, YM - 7.5, list("01101001"), CW2, 15, [fill_y[b] for b in "01101001"], size=9.6)
 # the screen as a flow of gates (no counts): bit stream -> four gates -> supporting datasets -> panel settings
 BXL, BXW, BHT = 482, 136, 31
 gates = [["enough rounds to fit"], ["two-state fit passes", "<i>G</i><sub>1</sub> and <i>G</i><sub>2</sub>"], ["premium > 0 and", "VoI ≥ 0.1 in some cell"],
          ["time-shuffle control"]]
 ys_ = [34 + 50 * i for i in range(4)]
-S.text(BXL + BXW / 2, 12, "screen", size=10, weight="bold", fill=GT, anchor="middle")
+S.text(BXL + BXW / 2, 12, "screen", size=10, weight="normal", fill=GT, anchor="middle")
 S.path("M%g,%g L%g,%g L%g,%g" % (XM + 8 * CW2 + 2, YM, BXL - 10, YM, BXL - 10, ys_[0]), stroke=INK, sw=1)
 S.arrow([(BXL - 8, ys_[0]), (BXL - 2, ys_[0])], sw=1)
 for i, g in enumerate(gates):
@@ -176,7 +176,7 @@ for i, g in enumerate(gates):
     S.arrow([(BXL + BXW / 2, ys_[i] + BHT / 2), (BXL + BXW / 2, yb - 2)], sw=1)
 YS = ys_[3] + 36
 S.rect(BXL, YS, BXW, 30, fill=C["blue"], stroke=C["blue_main"], sw=1.3, rx=6)
-S.text(BXL + BXW / 2, YS + 19.5, "%d evaluation streams" % N_SUP, size=10.5, weight="bold", fill=C["blue_main"], anchor="middle")
-S.text(BXL + BXW / 2, YS + 48, "\u00d7 12 settings = %d" % N_SET, size=10.5, weight="bold", fill=GT, anchor="middle")
+S.text(BXL + BXW / 2, YS + 19.5, "%d evaluation streams" % N_SUP, size=10.5, weight="normal", fill=C["blue_main"], anchor="middle")
+S.text(BXL + BXW / 2, YS + 48, "\u00d7 12 settings = %d" % N_SET, size=10.5, weight="normal", fill=GT, anchor="middle")
 S.save(HERE / "fig_screen")
 print("wrote fig_screen", N_SUP, N_SET)

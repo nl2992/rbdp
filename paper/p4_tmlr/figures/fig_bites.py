@@ -22,14 +22,14 @@ rows = [("Gate 1: promote if $Y=1$", win, 4.35), ("Gate 2: promote if $Y=0$", lo
 for title, v, y in rows:
     bad = v["adaptive"] > q
     col = P["red_strong"] if bad else P["blue_main"]
-    ax.text(0.0, y + 0.62, title, ha="left", va="bottom", fontsize=8, fontweight="bold", color=P["dark"])
+    ax.text(0.0, y + 0.62, title, ha="left", va="bottom", fontsize=8, color=P["dark"])
     for yy, val, fc, name in ((y, v["iid"], P["neutral"], "fair coins"), (y - H - 0.12, v["adaptive"], col, "adaptive null")):
         ax.barh(yy, val, height=H, color=fc, edgecolor="black", lw=0.8)
-        ax.text(-0.025, yy, name, ha="right", va="center", fontsize=7.5)
+        ax.text(-0.025, yy, name, ha="right", va="center", fontsize=8)
         ax.text(val + 0.02, yy, "1" if val == 1 else "1/2", va="center", fontsize=8,
                 fontweight="bold" if fc == col else "normal", color=col if fc == col else P["dark"])
     ax.text(0.02, y - H - 0.12, "$p=0$ makes $Y=0$ certain" if bad else "$p\\leq 1/2$: no gain", va="center",
-            fontsize=7.5, color="white", fontweight="bold")
+            fontsize=8, color="white")
 ax.set_xlim(0, 1.1); ax.set_ylim(0.1, 5.75)
 for s in ("left", "bottom"):
     ax.spines[s].set_visible(False)

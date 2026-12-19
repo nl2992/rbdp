@@ -16,7 +16,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matplotlib.pyplot as plt
-from style import PALETTE as P, RBDP, WIDTH, apply_style, panel_label, read_jsonl, save
+from style import grid, PALETTE as P, RBDP, WIDTH, apply_style, panel_label, read_jsonl, save
 
 R13 = RBDP / "results/phase13"
 TIE, TOL = 1e-9, 1e-12
@@ -56,19 +56,20 @@ for cfg, key in cfgs:
     for m, _, _ in METHODS:
         diff[m].append(src[m]["diff"]); lo[m].append(src[m]["ci"][0]); hi[m].append(src[m]["ci"][1])
 
-apply_style(8.0)
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(6.75, 2.5), gridspec_kw=dict(width_ratios=[0.75, 1.75], wspace=0.3))
+apply_style(8.5)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.55, 1.42), gridspec_kw=dict(width_ratios=[0.8, 1.9], wspace=0.32))
 for T, col, mk in ((16, P["blue_secondary"], "s"), (32, P["blue_main"], "o")):
     a1.plot([2, 3, 4], [share[(T, B)] for B in (2, 3, 4)], marker=mk, color=col, ms=4.5, label=f"T = {T}")
-a1.set_xticks([2, 3, 4]); a1.set_xlabel("label budget B"); a1.set_ylim(0, 60)
-a1.set_ylabel("settings RB-DP strictly cheaper (%)")
-a1.set_title("in-model, 528 settings", loc="left", fontsize=8)
+a1.set_xticks([2, 3, 4]); a1.set_xlabel("label budget B"); a1.set_ylim(0, 60); a1.set_yticks([0, 20, 40, 60])
+a1.set_ylabel("strictly cheaper (%)")
+a1.set_title("fitted model, 528 settings", loc="left", fontsize=8.5)
+grid(a1)
 a1.legend(loc="upper left", handlelength=1.6)
 
 x = np.arange(len(cfgs))
 offs = np.linspace(-0.24, 0.24, len(METHODS))
 a2.axhspan(-9, 0, color=P["green_1"], alpha=0.35, lw=0, zorder=0)
-a2.text(0.985, 0.03, "RB-DP cheaper", transform=a2.transAxes, fontsize=7, style="italic", color="#3E5A2A", ha="right")
+a2.text(0.985, 0.03, "RB-DP cheaper", transform=a2.transAxes, fontsize=8, style="italic", color="#3E5A2A", ha="right")
 for i_ in range(1, len(cfgs)):
     a2.axvline(i_ - 0.5, color="white", lw=2, zorder=0.5)
 for (m, lab, col), dx, mk in zip(METHODS, offs, "osD^P"):
@@ -77,12 +78,13 @@ for (m, lab, col), dx, mk in zip(METHODS, offs, "osD^P"):
                 mfc=col if m == "ALL" else "white", label=lab)
 a2.axhline(0, color=P["grey"], lw=0.8, ls=":")
 a2.set_xticks(x)
-a2.set_xticklabels([f"T={c[0][0]}\nB={c[0][1]}\n({n})" for c, n in zip(cfgs, ndat)], fontsize=7)
-a2.set_ylabel("RB-DP $-$ method (cost per window)")
-a2.set_title("held-out replay, $\\alpha$ = 0.1 (datasets)", loc="left", fontsize=8)
+a2.set_xticklabels([f"T={c[0][0]}, B={c[0][1]}\n({n})" for c, n in zip(cfgs, ndat)], fontsize=8)
+a2.set_ylabel("RB-DP $-$ method\n(cost per window)")
+a2.set_title("held-out replay, $\\alpha$ = 0.1 (datasets in parentheses)", loc="left", fontsize=8.5)
+a2.set_yticks([-3, -2, -1, 0])
 a2.set_ylim(-3.6, 0.75); a2.set_xlim(-0.5, len(cfgs) - 0.5)
-a2.legend(loc="lower left", fontsize=7, ncol=1, handletextpad=0.3, labelspacing=0.25, borderaxespad=0.1)
+a2.legend(loc="lower left", fontsize=7.5, ncol=1, handletextpad=0.3, labelspacing=0.25, borderaxespad=0.1)
 
-panel_label(a1, "a", dx=-0.42, dy=1.08); panel_label(a2, "b", dx=-0.16, dy=1.08)
+panel_label(a1, "a", dx=-0.38, dy=1.06); panel_label(a2, "b", dx=-0.17, dy=1.06)
 save(fig, "gap")
 print("wrote fig_gap:", {k: round(v, 1) for k, v in share.items()}, ndat)

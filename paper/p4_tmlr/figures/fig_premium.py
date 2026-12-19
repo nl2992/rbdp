@@ -59,7 +59,7 @@ for i, t in enumerate(("2/3", "3/4", "9/10")):
             ly[0] = 0.02
     for (yv, Tl, B, col), yl in zip(ends, ly):
         ax.plot([Tl * 1.12, XL / 1.08], [yv, yl], color=col, lw=0.6, clip_on=False)
-        ax.text(XL, yl, f"$B={B}$", fontsize=7, color=col if B > 2 else P["blue_secondary"], va="center")
+        ax.text(XL, yl, f"$B={B}$", fontsize=7.5, color=col if B > 2 else P["blue_secondary"], va="center")
     ax.set_xscale("log"); ax.set_xlim(3.5, XMAX); ax.set_ylim(0, 0.66)
     ax.set_xticks([4, 16, 64, 200]); ax.set_xticklabels(["4", "16", "64", "200"]); ax.minorticks_off()
     ax.set_yticks([0, 0.2, 0.4, 0.6])
@@ -69,6 +69,6 @@ for i, t in enumerate(("2/3", "3/4", "9/10")):
     if i:
         ax.tick_params(axis="y", left=False); ax.spines["left"].set_visible(False)
 axes[0].set_ylabel("relative premium $\\rho_\\Gamma$")
-axes[0].legend(loc="upper left", fontsize=7, handlelength=2.0, borderaxespad=0.1)
+axes[0].legend(loc="upper left", fontsize=7.5, handlelength=2.0, borderaxespad=0.1)
 save(fig, "premium")
 print("wrote fig_premium;", len(rows), "cells")

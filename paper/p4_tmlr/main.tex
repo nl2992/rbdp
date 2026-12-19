@@ -67,6 +67,13 @@ The guarantee has to name a null. The textbook i.i.d.\ null makes the challenger
 
 This raises two questions. What is the minimum expected cost of promotion under an adaptive-null guarantee and a hard label budget? And how much of the cost of existing safe policies is due to the guarantee itself, rather than to the restricted way they decide? Let $V_I$, $V_A$ and $V_G$ be the optimal costs under the i.i.d.\ constraint, the adaptive constraint, and the adaptive constraint with decisions restricted to calibrated test-based gates. Then $V_I\le V_A\le V_G$, which gives two prices (Section~\ref{sec:prices}): the \emph{price of safety} $\Gamma=V_A-V_I$ (the causal-safety premium, also measured as a share $\rhoG=\Gamma/(C_0-V_I)$ of the value of information, $C_0$ being the cost of never promoting) and the \emph{price of restriction} $\Delta=V_G-V_A$.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_two_prices.pdf}
+\caption{The two prices. (a) Fitted-model means over the 528 cross-domain settings by $B$ and $T$: price of safety $V_A-V_I$ and evaluated price of restriction $V_G-V_A$. (b) Held-out replay at $T=128$, $B=6$, $\alpha=0.1$: realised price of safety and realised gain over the best fit-selected comparator, with dataset-clustered 95\% intervals; the first includes zero.}
+\label{fig:prices}
+\end{figure}
+
 Formally, this is a chance-constrained partially observable Markov decision process (POMDP) whose constraint holds against an adaptive adversary. A risk budget as part of the state is an established device~\citep{chow2013stochastic,isom2008piecewise,boutilier2016budget,ho2024recursively}, and for fully observed budgeted MDPs the value is known to be piecewise linear and concave in the budget, with breakpoints computed from the instance~\citep{boutilier2016budget}; we claim neither. Our structural result is that, for binary labels, one-round delay and a rational null cap, every breakpoint of the risk-budget value lies in a finite arithmetic lattice fixed in advance by the cap and the number of labels left, whatever the costs and the alternative. A finite risk grid is therefore exact, and only belief interpolation remains, with certified bounds $L\le V^\star\le U$. An exact sequence-form solver~\citep{bosansky2014exact} timed out at 3{,}600\,s with $T=16$ and $B=3$, and RB-DP solves the cell in 0.4\,s with bounds that agree to twelve digits. ``Exact'' means that the reduction is an identity and the risk coordinate has an exact finite representation; the continuous belief coordinate is certified, not exact.
 
 On the evaluated model-promotion tasks, RB-DP achieves adaptive-null safety at near-i.i.d.-optimal cost while outperforming strong, explicitly risk-calibrated sequential decision policies. Where the i.i.d.-optimal policy breaks the adaptive budget, RB-DP restores the guarantee for at most 0.013 of one round's loss per window, under 0.2\% of the cost of never promoting (102 datasets, Section~\ref{sec:replay}), and it is exactly optimal under the specified alternative. The comparators are calibrated contemporary sequential tests given RB-DP's model, labels, costs, query schedules, exact adaptive-risk recalibration and post-promotion controller. Against them RB-DP is never outperformed in fitted-model cost, and at the primary configuration it realises 3.3\% more of the 25.6\% saving over never promoting than the best comparator. Its held-out mean cost is lower in all seven longer-horizon configurations, and the advantage grows with the label budget, most steeply under strong dependence: with few labels simpler policies come close, while with more labels restricted gates leave much of the decision value unrealised (Section~\ref{sec:contemporary}).
@@ -74,7 +81,7 @@ On the evaluated model-promotion tasks, RB-DP achieves adaptive-null safety at n
 \paragraph{Contributions.}
 \begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
 \item \textbf{Formulation.} Model promotion as cost minimisation with separate laws for performance (a hidden-Markov alternative) and validity (the adaptive null), a hard label budget and a first-promotion constraint, with the cost of safe promotion split into a price of safety and a price of restriction (Section~\ref{sec:prices}).
-\item \textbf{Exact structure.} With one-round delay the problem is a dynamic programme on time, belief, labels left and a risk budget $w$ that differs from the i.i.d.\ programme by one constraint (Theorem~\ref{thm:reduction}, Corollary~\ref{cor:oneconstraint}). The value is piecewise linear in $w$ with all breakpoints in a lattice fixed by the cap and the labels left (Theorem~\ref{thm:lattice}), so a finite risk grid is exact; a sparse solver reaches $B=16$.
+\item \textbf{Exact structure.} With one-round delay the problem is a dynamic programme on time, belief, labels left and a risk budget $w$ that differs from the i.i.d.\ programme by one constraint (Theorem~\ref{thm:reduction}, Corollary~\ref{cor:oneconstraint}; Figure~\ref{fig:overview}). The value is piecewise linear in $w$ with all breakpoints in a lattice fixed by the cap and the labels left (Theorem~\ref{thm:lattice}), so a finite risk grid is exact; a sparse solver reaches $B=16$.
 \item \textbf{Findings.} (i) Adaptive safety costs little in absolute terms on real promotion data (Section~\ref{sec:replay}), although the price of safety persists on anti-persistent processes, at 0.05 to 0.33 of the value of information for $B\le6$ out to $T=200$ (Theorem~\ref{thm:premium}, Tables~\ref{tab:e3} and~\ref{tab:e4}). (ii) Direct policy optimisation recovers value beyond statistically safe testing. (iii) That value grows with the label budget, most strongly under temporal dependence (Section~\ref{sec:contemporary}).
 \end{enumerate}
 
@@ -124,12 +131,6 @@ The proof is the inclusion $\mathcal G\cap\Pi_A\subseteq\Pi_A\subseteq\Pi_I$. Th
 
 \paragraph{Cautions.} (i) $\Vg$ is approximated by the cheapest of 21 evaluated calibrated variants found by a coarse-to-fine search, so the measured $\Delta$ is an upper bound on $\Vg-V_A$ for this family. (ii) The identity concerns fitted-model optima; held-out realised differences estimate the same quantities but are not terms of it. (iii) A different family $\mathcal G$ has a different $\Delta$. Both prices are measured in Section~\ref{sec:real} (Figure~\ref{fig:prices}).
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.84\linewidth]{figures/fig_two_prices.pdf}
-\caption{The two prices. (a) Fitted-model means over the 528 cross-domain settings by $B$ and $T$: price of safety $V_A-V_I$ and evaluated price of restriction $V_G-V_A$. (b) Held-out replay at $T=128$, $B=6$, $\alpha=0.1$: realised price of safety and realised gain over the best fit-selected comparator, with dataset-clustered 95\% intervals; the first includes zero.}
-\label{fig:prices}
-\end{figure}
 
 %=====================================================================
 \section{Exact risk-budget dynamic programming}
@@ -280,7 +281,7 @@ We ask three questions in order. \textbf{RQ1:} does the wrong null create a real
 
 \begin{figure*}[!htbp]
 \centering
-\includegraphics[width=0.58\linewidth]{figures/fig_gap.pdf}
+\includegraphics[width=\linewidth]{figures/fig_gap.pdf}
 \caption{RB-DP is cheaper than contemporary anytime-valid tests at matched adaptive risk, and the gap grows with the label budget. (a) Share of the 528 cross-domain settings in which RB-DP is strictly cheaper than the best calibrated comparator, which grows with $B$. (b) Held-out replay at $\alpha=1/10$: RB-DP minus each method's fit-selected variant, mean realised cost per window, with dataset-clustered 95\% bootstrap intervals; datasets in parentheses. Table~\ref{tab:sota64} also gives $\alpha=1/20$.}
 \label{fig:gap}
 \end{figure*}
@@ -391,12 +392,12 @@ Large language model assistants were used substantively in this work. They wrote
 Let $B=1$ and let $T$, $d\ge1$, $c,k\ge0$ and $\alpha\in[0,1]$ be arbitrary. If $\eta_{01}+\eta_{10}\le1$, $e_1>e_0$, and $\PP_A(Y_\tau=1)\ge1/2$ for every query time $\tau\le T-d$, then $\Gamma=0$.
 \end{proposition}
 
-\begin{figure}[!htbp]
+\begin{figure*}[!htbp]
 \centering
-\includegraphics[width=0.72\linewidth]{figures/fig_split.pdf}
+\includegraphics[width=5.57in]{figures/fig_split.pdf}
 \caption{Feasible child risk budgets $(w_0,w_1)$ after a query, for a parent budget $w'$. (a) Under the i.i.d.\ null the two branches are averaged, so the learner may give the branch after $Y=0$ more than $w'$ if it gives the other branch less. (b) The adaptive null can make $Y=0$ certain, so it adds the cap $w_0\le w'$ (Corollary~\ref{cor:oneconstraint}). The red triangle is the region the adaptive programme loses; every unit of premium $\Gamma$ comes from optimal i.i.d.\ plans that use it. The point $(1.5w',0.5w')$ has average branch budget $w'$ but $w_0>w'$, so only the i.i.d.\ null allows it. Conceptual figure, no data.}
 \label{fig:split}
-\end{figure}
+\end{figure*}
 
 \begin{figure*}[!htbp]
 \centering
@@ -680,7 +681,7 @@ Induction backward on $t$, for all $\beta$ and $n$ at once. $W(T+1)=0$. Assume t
 
 \paragraph{Number of hidden regimes.}
 \label{app:kstate}
-With $K$ regimes, $\beta$ is a point of the simplex and $\pos(\beta)=\sum_s\beta_se_s$. Lemma~\ref{lem:risk} and the risk side of every step above involve only the null. Step (b) of the proof of Theorem~\ref{thm:reduction} uses that the forward filter is a sufficient statistic for the alternative law, step (e) that cost is linear in the initial distribution, and the lattice induction treats $\PP(y\mid\beta)\,W(t+1,\beta_y,n-1,\cdot)$ as a nonnegative multiple of a function of $w$. None of these depends on $K$. Corollary~\ref{cor:sandwich} also holds with piecewise-linear interpolation on a triangulation of the simplex, since a concave function lies above that interpolant.
+With $K$ regimes, $\beta$ is a point of the simplex and $\pos(\beta)=\sum_s\beta_se_s$. Lemma~\ref{lem:risk} and the risk side of every step above involve only the null. Step (b) of the proof of Theorem~\ref{thm:reduction} uses that the forward filter is a sufficient statistic for the alternative law, step (e) that cost is linear in the initial distribution, and the lattice induction treats $\PP(y\mid\beta)\,W(t+1,\beta_y,n-1,\cdot)$ as a nonnegative multiple of a function of $w$. None of these depends on $K$. Corollary~\ref{cor:sandwich} also holds with piecewise-linear interpolation on a triangulation of the simplex, since a concave function lies above that interpolant. Table~\ref{tab:kstate} gives the relative premium for $K=3$ and $K=4$.
 
 % Source: docs/paper4_continuation/rbdp/results/review/check_kstate*_results.json, check_qcap_results.json (scripts/paper4_continuation/rbdp/review/check_kstate.py, check_qcap.py).
 \paragraph{Numerical checks.} We checked Theorems~\ref{thm:reduction} and~\ref{thm:lattice} on random cells against an LP over the learner's full sequence-form tree, which has no belief or risk-budget state; the adaptive null enters it as the sequence-form dual of a null that plays $p\in\{0,q\}$ at each query node. The risk-budget value is computed in exact rationals at exact beliefs, and every hull vertex and every cell between consecutive lattice points is tested. With $q=1/2$ and three or four regimes (70 cells, $T\le6$, $B\le3$, 17 with a positive premium) the two agree to $1.3\times10^{-15}$ under both nulls and none of 10{,}540 value rows has a breakpoint off $D_n$. With two to four regimes and $q\in\{1/3,2/5,1/2,3/5,2/3,3/4\}$ (200 cells, $T\le5$, $B\le3$, 42 with a positive premium) they agree to $1.8\times10^{-15}$; none of 13{,}020 value rows has a breakpoint outside $L_n$ and all 151{,}590 chord tests pass.
@@ -1195,7 +1196,7 @@ Emit widen & 32 & 4 & 0 & 100 & 14.593 & 14.598 & $-0.004$ $[-0.013,+0.001]$ & 2
 \section{Dataset selection and experimental provenance}
 \label{app:protocol}
 
-\paragraph{The four domains.} Each domain contributes a different origin of sequential dependence.
+\paragraph{The four domains.} Each domain contributes a different origin of sequential dependence; Figure~\ref{fig:screen} shows how a source becomes an evaluation stream.
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
 \item \textbf{Linguistic (23 streams).} Texts in 23 languages read as vowel/consonant streams. Languages differ in phonotactics, orthography and morphology, so one encoding yields a family of related symbolic processes with different short-range dependence, on which we test whether RB-DP's behaviour is stable.
 \item \textbf{Protein (5 streams).} Four elastins and a spider-silk spidroin read as hydrophobic/polar streams. Residue order reflects biochemical constraints and repeat motifs, so the dependence is biological.

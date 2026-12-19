@@ -24,7 +24,7 @@ PALETTE = {
     "blue_main": "#0F4D92", "blue_secondary": "#3775BA",
     "green_1": "#DDF3DE", "green_2": "#AADCA9", "green_3": "#8BCF8B",
     "red_1": "#F6CFCB", "red_2": "#E9A6A1", "red_strong": "#B64342",
-    "neutral": "#CFCECE", "grey": "#767676", "dark": "#272727",
+    "neutral": "#CFCECE", "grey": "#767676", "dark": "#000000",
     "highlight": "#FFD700", "teal": "#42949E", "violet": "#9A4D8E",
 }
 
@@ -38,9 +38,11 @@ def apply_style(font_size: float = 8.5, axes_linewidth: float = 1.25) -> None:
         "font.size": font_size,
         "axes.titlesize": font_size + 0.5,
         "axes.labelsize": font_size,
-        "xtick.labelsize": font_size - 0.5,
-        "ytick.labelsize": font_size - 0.5,
-        "legend.fontsize": font_size - 0.5,
+        "xtick.labelsize": font_size,
+        "ytick.labelsize": font_size,
+        "legend.fontsize": font_size,
+        "text.color": "black", "axes.labelcolor": "black", "axes.edgecolor": "black",
+        "xtick.color": "black", "ytick.color": "black",
         "axes.linewidth": axes_linewidth,
         "axes.spines.top": False,
         "axes.spines.right": False,
@@ -52,6 +54,12 @@ def apply_style(font_size: float = 8.5, axes_linewidth: float = 1.25) -> None:
         "mathtext.default": "regular",
         "figure.dpi": 100, "savefig.dpi": 300,
     })
+
+
+def grid(ax, axis="y") -> None:
+    """Faint dashed background grid (figure guide)."""
+    ax.grid(True, axis=axis, ls="--", lw=0.5, color="#D0D0D0", zorder=0)
+    ax.set_axisbelow(True)
 
 
 def panel_label(ax, s: str, dx: float = -0.12, dy: float = 1.04) -> None:

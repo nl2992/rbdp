@@ -56,12 +56,12 @@ and the last three terms are below $1/8$. \hfill$\square$
 
 \paragraph{Larger budgets: the advantage grows.} At stronger dependence we measure the gap between RB-DP and the best stake-1 gate over every query rule, threshold $2^k$ and mixing, for budgets up to $16$ (Figure~\ref{fig:stake1gap}). A pure stake-1 plan with threshold $2^k$ has risk $2^{-k}$ under both nulls, so the best gate is the upper concave envelope of the points (risk, largest gain) over $k$ and the origin. At $T=100$ the gap stays at the value of part~1, to within $10^{-4}$, up to $B=10,6,2$ for $\eta=2/3,3/4,9/10$, and then increases, reaching $0.022$, $0.133$ and $2.44$ at $B=16$: $8\%$, $18\%$ and $43\%$ of RB-DP's value of information.
 
-\begin{figure}[t]
+\begin{figure*}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_stake1_gap}
+\includegraphics[width=5.73in]{figures/fig_stake1_gap}
 \caption{RB-DP's advantage over the best calibrated stake-1 e-process gate persists and then grows with the label budget ($e=1/10$, $\alpha=1/10$, $c=k=0$, $d=1$, symmetric chains). (a) Gap in value of information, in units of one round's loss; dotted: $\alpha gr/(2(1+r))$. (b) The gap as a share of RB-DP's value of information. RB-DP values are exact costs of its policy (belief-interpolation brackets at most $1.2\times10^{-3}$).}
 \label{fig:stake1gap}
-\end{figure}
+\end{figure*}
 
 % Source: docs/paper4_continuation/rbdp/results/phase15/stake1_scaling.jsonl (scripts/paper4_continuation/rbdp/phase15/synthetic.py; design frozen in config_synthetic.json).
 \begin{table}[!htbp]
