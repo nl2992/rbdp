@@ -442,22 +442,22 @@ $B$ & $T$ & strict wins & $\Gamma$ & $\Delta$ & $\Delta>\Gamma$\\
 % PENDING: fill from docs/paper4_continuation/rbdp/results/phase15/summary.json (analyze.py) once the Phase 15 runs finish.
 \begin{table}[!htbp]
 \centering
-\caption{Real-data scaling grid (design frozen in \texttt{results/phase15/config.json} before any cell was run): RB-DP's held-out cost reduction relative to the best calibrated comparator (fit-selected over all 42 variants), $\alpha=1/10$, with dataset-clustered 95\% bootstrap intervals. Columns $B\le8$ use the full common inventory; $B\in\{12,16\}$ use a seeded subsample of 30 datasets. Lower block: by tercile of the fitted dependence $|1-\eta_{01}-\eta_{10}|$, at $T=128$. Results pending.}
+\caption{Real-data scaling grid (design frozen in \texttt{results/phase15/config.json} before any cell was run): RB-DP's held-out cost reduction relative to the best calibrated comparator (fit-selected over all 42 variants), $\alpha=1/10$, with dataset-clustered 95\% bootstrap intervals. All columns use the full common inventory. The grid stops at $B=8$: the frozen design also listed $B\in\{12,16\}$ on a 30-dataset subsample, but a single real-data task at $B=12$ exceeded the 53\,GB of memory available even with one worker, so those columns were not run; the synthetic grid (Table~\ref{tab:synscale}) covers $B=12$ and $16$. Lower block: by tercile of the fitted dependence $|1-\eta_{01}-\eta_{10}|$, at $T=128$. Results pending.}
 \label{tab:realscale}
 \small
-\begin{tabular}{lcccccc}
+\begin{tabular}{lcccc}
 \toprule
-$T$ & $B=2$ & $B=4$ & $B=6$ & $B=8$ & $B=12$ & $B=16$\\
+$T$ & $B=2$ & $B=4$ & $B=6$ & $B=8$\\
 \midrule
-32 & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending}\\
-64 & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending}\\
-128 & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending}\\
-256 & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending}\\
+32 & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending}\\
+64 & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending}\\
+128 & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending}\\
+256 & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending}\\
 \midrule
-dependence &&&&&&\\
-weak & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending}\\
-medium & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending}\\
-strong & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending}\\
+dependence &&&&\\
+weak & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending}\\
+medium & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending}\\
+strong & \textit{pending} & \textit{pending} & \textit{pending} & \textit{pending}\\
 \bottomrule
 \end{tabular}
 \end{table}
