@@ -1,6 +1,6 @@
 # Phase 15 synthetic arm: share of RB-DP's value of information lost by the best calibrated stake-1 e-process gate
 
-Symmetric anti-persistent chains, e = 1/10, alpha = 1/10, c = k = 0, d = 1; 70 of 72 cells solved (source: stake1_scaling.jsonl; design: config_synthetic.json).
+Symmetric anti-persistent chains, e = 1/10, alpha = 1/10, c = k = 0, d = 1; 72 of 72 cells solved (source: stake1_scaling.jsonl; design: config_synthetic.json).
 
 ## eta = 2/3: share lost (%)
 
@@ -44,8 +44,8 @@ Symmetric anti-persistent chains, e = 1/10, alpha = 1/10, c = k = 0, d = 1; 70 o
 |---|---|---|---|---|---|---|
 | 32 | 5.7 | 4.2 | 19.1 | 27.1 | 36.6 | 42.3 |
 | 64 | 5.5 | 3.9 | 13.4 | 24.5 | 36.6 | 44.9 |
-| 128 | 5.6 | 3.9 | 11.6 | 22.0 | 32.2 | not yet |
-| 256 | 5.6 | 3.9 | 11.5 | 21.6 | 30.5 | not yet |
+| 128 | 5.6 | 3.9 | 11.6 | 22.0 | 32.2 | 41.9 |
+| 256 | 5.6 | 3.9 | 11.5 | 21.6 | 30.5 | 39.2 |
 
 ## eta = 9/10: absolute gap (rounds of loss)
 
@@ -53,7 +53,7 @@ Symmetric anti-persistent chains, e = 1/10, alpha = 1/10, c = k = 0, d = 1; 70 o
 |---|---|---|---|---|---|---|
 | 32 | 0.014 | 0.023 | 0.207 | 0.405 | 0.763 | 1.067 |
 | 64 | 0.014 | 0.022 | 0.166 | 0.496 | 1.236 | 2.049 |
-| 128 | 0.014 | 0.022 | 0.145 | 0.477 | 1.295 | not yet |
-| 256 | 0.014 | 0.022 | 0.145 | 0.469 | 1.271 | not yet |
+| 128 | 0.014 | 0.022 | 0.145 | 0.477 | 1.295 | 2.554 |
+| 256 | 0.014 | 0.022 | 0.145 | 0.469 | 1.271 | 2.599 |
 
 RB-DP adaptive risk: max 0.1000; minimum share lost 3.9%.
