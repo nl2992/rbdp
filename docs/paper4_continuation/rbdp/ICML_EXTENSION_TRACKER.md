@@ -228,3 +228,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP9.9: tab:largeB 29/30 cells match; Γ(9/10, B=12) printed 1.328, data 1.32747 (should be 1.327). R05 387/500; Panel 3 first B=16 solve near its 1 h cap.
 - 2026-12-20: WP9.9: appendix primary/pooled paragraph matches primary_stats.json on all 14 numbers. R05 397/500.
 - 2026-12-20: WP9.9: appendix P5r-at-longer-horizons paragraph matches phase14/summary.md. Panel 3: B=16 at T=128 persistent timed out (3,600 s, 2.88 GB); B=16 at T=128 anti-persistent ok (370 s, 2.65 GB, U-L 2.7e-4). R05 401/500.
+- 2026-12-20: WP9.9: tab:cluster 6/6 and tab:robust 9/9 match. Number check summary in wp9/REGENERATION_CHECK.md: four findings (timeout sentence, stale kstate row, 1.328->1.327, upper-median convention), everything else checked reproduces. 9.9 stays [~] until figures, the domain split and the Phase 13 tables are covered and the fixes are applied. R05 404/500.

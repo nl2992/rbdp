@@ -82,3 +82,24 @@ Still to compare: REAL_CHAINS.md-sourced replay rows (main.tex 351, 354, 555) an
     all four intervals cover 0.
   - Unrepaired P5 breaks the budget on 11, 15, 23 and 24 datasets, at most 20α.
   All match.
+- tab:cluster: 6/6 rows match `phase12a_cluster.md` (window-weighted and equal-weighted intervals, dataset counts).
+- tab:robust: 9/9 rows match `phase12b_summary.md` (means, P7 − P5r intervals, dataset counts, max risk/α).
+
+## Summary of the number check
+Recomputed or regenerated from raw results, or matched against generated summaries:
+- abstract and introduction safety numbers;
+- RQ1 and RQ3 (Section 7);
+- tab:e3, tab:e4, tab:replay, tab:envelope, tab:largeB, tab:cluster and tab:robust;
+- the app:grid paragraph;
+- the primary and pooled comparison;
+- the P5r longer-horizon paragraph;
+- the 7 summary scripts.
+
+Findings:
+1. The intro timeout sentence: true only of the old exact-arithmetic solver; a float LP solves the cell in 2.3 s.
+2. tab:kstate row (3, 9/10, 3): stale. The T = 64 cell is missing, and Γ should be 0.0430, not 0.0515.
+3. tab:largeB, Γ(9/10, B = 12): 1.328 should be 1.327.
+4. app:grid medians use the upper-middle convention.
+
+Not checked: figure-embedded numbers, the stream domain split (23/5/4/12), and tab:sota64 and the other Phase 13
+tables beyond the regenerated JSONs.
