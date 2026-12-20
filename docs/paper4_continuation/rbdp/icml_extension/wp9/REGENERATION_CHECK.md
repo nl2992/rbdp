@@ -68,3 +68,10 @@ Still to compare: REAL_CHAINS.md-sourced replay rows (main.tex 351, 354, 555) an
 - tab:largeB (T = 100, B = 6…16): 29/30 cells match `premium_largeB_sparse_v1.jsonl`. The exception is Γ at
   η = 9/10, B = 12: the data has 1.32747, which rounds to 1.327, and the paper prints 1.328, a double rounding
   through 1.3275. A one-character fix, pending the user.
+- "Primary and pooled comparison" (appendix), against `phase13/primary_stats.json`, which regenerates identically:
+  - Primary: −0.587 [−1.191, −0.066], relative −1.09% [−2.20%, −0.13%], p = 0.026.
+  - 7/7 negative point estimates; pooled −0.48% [−0.87%, −0.15%], p = 0.003.
+  - Never promoting costs 71.341; RB-DP saves 18.260. Extra savings: 3.3% over the best comparator, and 7.5%,
+    14.0%, 2.1% and 3.9% over HZ, CR, WSR and SMT.
+  - Price of safety 0.023; ratio 0.587/0.0228 ≈ 26.
+  All match.

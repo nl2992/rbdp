@@ -226,3 +226,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP9.9: Section 7 panel numbers reproduce over 528 settings (268 cheaper/0 dearer; 40 of 44 broken up to 8α; medians 0.29/0.33/0.60, P8c 0.45; 32 anti/12 pers). Main-body tables and prose now checked except the domain split; appendix tables remain. R05 363/500; Panel 3 still on first B=16 solve.
 - 2026-12-20: WP9.9: tab:envelope 7/7 rows match; uniform-grid appendix paragraph matches (counts, maxima, RB-DP gap); its medians are upper-middle values of 40 cells (averaged medians 2-6% lower). R05 375/500.
 - 2026-12-20: WP9.9: tab:largeB 29/30 cells match; Γ(9/10, B=12) printed 1.328, data 1.32747 (should be 1.327). R05 387/500; Panel 3 first B=16 solve near its 1 h cap.
+- 2026-12-20: WP9.9: appendix primary/pooled paragraph matches primary_stats.json on all 14 numbers. R05 397/500.
