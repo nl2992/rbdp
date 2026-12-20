@@ -32,3 +32,10 @@ cited there was rerun on the committed raw results, and its output compared with
 
 Not yet checked: sources given only as markdown write-ups (REAL_CHAINS.md, E1_E4, E2_E3), which have no script to
 rerun. Those need a number-by-number comparison.
+
+## Markdown-sourced tables, recomputed from raw results (2026-12-20, second pass)
+- tab:e3 (ρΓ and Γ at the largest horizon): 36/36 cells match `results/e2e3_fast_cells.jsonl` to 4 decimals. The
+  largest horizon per cell is T = 100, or T = 200 for η = 3/4 with B ≤ 5, as the caption states.
+- tab:e4 (VOI, repair share, e-gate share, i.i.d.-optimal risk/α): 8/8 rows match `results/e4_baselines.jsonl`.
+  Shares are (C0 − cost)/VOI and the e-gate uses `e_best_cost`. The row "asym" is asym(9/10, 2/3).
+Still to compare: REAL_CHAINS.md-sourced replay rows (main.tex 351, 354, 555) and the appendix tables.
