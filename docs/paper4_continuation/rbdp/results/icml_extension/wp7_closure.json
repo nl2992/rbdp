@@ -1,0 +1,7 @@
+{
+ "trials": 2000,
+ "off_S": 0,
+ "crossing_vertices_of_min": 611,
+ "crossing_vertices_of_hull": 0,
+ "examples": []
+}

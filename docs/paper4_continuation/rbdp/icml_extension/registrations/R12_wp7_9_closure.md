@@ -18,3 +18,12 @@ carries C_n, the query branch C(C_{n−1}, N), and the minimum plus hull add not
 - Also counted: how often a crossing point is a vertex of h but is removed by the hull (expected: every time).
 
 Output: `results/icml_extension/wp7_closure.json`.
+
+## Outcome (2026-12-20)
+2,000 trials, 0 hull vertices outside S. In 611 cases a crossing point was a vertex of min(f, g); the hull removed it
+every time (0 crossing vertices survive). Output: `results/icml_extension/wp7_closure.json`.
+
+Reading: the minimum plus hull step adds no breakpoints for any finite S. Combined with R11's one-step set, the
+null-determined candidate sets C_n close over the whole programme for rational polytope nulls. The proof is the
+`app:lattice` (iv) argument verbatim, so it is self-derived and pending the 3.15 review. Growth of |C_n| (7.10–7.13)
+is open.
