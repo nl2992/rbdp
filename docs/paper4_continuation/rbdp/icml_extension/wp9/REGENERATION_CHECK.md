@@ -117,3 +117,14 @@ tables beyond the regenerated JSONs.
   - 5 proteins: S 2, S2 1, S3 2.
   - 4 geysers: D 2, F 2.
   - 12 challenger-wins streams: A 10, plus covtype and electricity.
+- Figures: fig_two_prices, fig_gap, fig_premium, fig_bites, fig_lattice and fig_split were regenerated from their
+  scripts on the committed results. Each renders pixel-identically to the committed PDF at 100 dpi; the bytes
+  differ only in metadata. fig_overview and fig_screen are schematic and have no data. The committed PDFs were
+  restored.
+- Side note, not in the paper: `heldout_two_price.json` gives the restriction gain's interval as [0.070, 1.189],
+  a fourth bootstrap of the same primary comparison (see finding 5). It also records that, dataset by dataset,
+  RB-DP is cheaper on 35, ties on 22 and is costlier on 41 of 98, with a positive mean gain. The paper reports
+  only pooled and clustered quantities, by the user's earlier decision.
+
+Coverage: every table, the numeric prose of the main body and appendix results sections, and every data figure.
+Findings 1–5 stand. 9.9 closes once the user decides on the fixes.

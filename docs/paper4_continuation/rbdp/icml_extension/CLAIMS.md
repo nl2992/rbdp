@@ -91,3 +91,4 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 - 2026-12-20 WP9.9 (checked): tab:cluster and tab:robust reproduce. All main-body and appendix tables checked; four findings pending the user's go-ahead.
 - 2026-12-20 WP9.9 (checked): tab:sota64 reproduces from stage4_summary.json; the (128,6,0.1) best-of-all interval should be made identical to the primary paragraph's (pending the user).
 - 2026-12-20 WP9.9 (checked): the 44-stream domain split (23 texts, 5 proteins, 4 geysers, 12 challenger-wins) matches the panel.
+- 2026-12-20 WP9.9 (checked): all six data figures reproduce from their scripts and committed results.
