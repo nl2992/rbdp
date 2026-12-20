@@ -109,7 +109,7 @@ parametric risk-split LP. Reuse `risk_budget_dp.py`, `risk_budget_dp_fast.py`, `
 - [x] 4.1 Panel 1, correctness: T ≤ 16, B ≤ 4. (R06: 96/96 pass for dense and sparse vs LP; grids match value, gap up to 0.80)
 - [x] 4.2 Panel 2, matched accuracy: T ≤ 128, B ≤ 8. (R07: sparse certifies <=1e-3 in 30/32 non-trivial cells, median 0.97 s; refine-to-K=64 reaches it in 0/32, median gap 0.084 after 64 s; grids-win false)
 - [x] 4.3 Panel 3, envelope: selected T ≤ 256, B ≤ 16. (R16: 13/16 ok; envelope B≤12 at T≤256 (persistent), B=16 at T=128 (anti-persistent); 2 timeouts + 1 memory failure at B=16 kept)
-- [~] 4.4–4.11 (Panels 1–3 report wall time, peak RSS, U − L, risk − α, relative VOI loss, time to U − L ≤ 1e-3, timeouts and memory failures; retained breakpoints and state counts not yet logged) Metrics: wall time, peak RSS, retained breakpoints, states, U − L, risk-cap deviation, relative VOI
+- [x] 4.4–4.11 (Panels 1–3 report wall time, peak RSS, U − L, risk − α, relative VOI loss, time to U − L ≤ 1e-3, timeouts and memory failures; R21 adds retained breakpoints and state counts) Metrics: wall time, peak RSS, retained breakpoints, states, U − L, risk-cap deviation, relative VOI
   loss vs reference, time/memory to accuracy targets, timeouts and memory failures (kept).
 Axes: T ∈ {4,…,256}; B ∈ {1,2,3,4,6,8,12,16}; α ∈ {0.01,0.05,0.1,0.2}; K ∈ {2,3,4}; persistent / independent /
 anti-persistent; G ∈ {51,101,201,401}; risk resolution coarse / matched-states / matched-accuracy.
