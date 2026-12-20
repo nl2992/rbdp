@@ -168,7 +168,7 @@ Panel: K ∈ {2,3,4,5}, M ∈ {1,2,4,8}, B ≤ 4, denominators {2,3,4,8,16}, 2�
 - [ ] 9.2 Lead with exact risk representation and two prices  - [ ] 9.3 moving-breakpoint counterexample in the body
 - [ ] 9.4 why constrained-planning results do not imply the lattice  - [ ] 9.5 validated separation theorem
 - [ ] 9.6 scalability figure  - [ ] 9.7 regime map  - [ ] 9.8 synthetic vs real distinguished
-- [ ] 9.9 regenerate every number from committed results (global audit run: 180/180 matched but null match rate 0.89, so uninformative; needs a per-number source map)  - [ ] 9.10 three reviewer audits (math, empirical, novelty).
+- [x] 9.9 regenerate every number from committed results (per-number check in wp9/REGENERATION_CHECK.md: every table, main-body and appendix-results prose, all data figures; findings 1, 2, 3, 5 applied 8f217ac; finding 4 optional, not applied)  - [ ] 9.10 three reviewer audits (math, empirical, novelty).
 Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget Planning under Adaptive Nulls".
 
 ## Log
@@ -255,3 +255,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: R09b started after R05 (8 GB / 3 h cap per cell, output wp5_restriction_b.jsonl). About 4.2 GB was free at start, so cells that need more than that may swap and hit the time cap; such cells will be recorded as failures.
 - 2026-12-20: R09b interim (3 cells): η=0.9, T=64, B=6 is 'both large': Γ share 0.28, Δ_G (best of all calibrated variants) share 0.057 ≥ 0.05. This is the first cell in that class; R20's grid (T=32, B≤4) missed it. 5.11–5.14 to be revisited when R09b finishes.
 - 2026-12-20: user approved findings 1, 2, 3, 5; applied to main.tex and tables/kstate_rows.tex. Body still 8 pages (page 9 = Impact Statement). Finding 4 not applied. Correction to WP1.3: arXiv 2602.17587 is already cited (SMT, sethi2026asymptotically), so only two uncited papers are flagged.
+- 2026-12-20: 9.9 closed: the per-number source map (REGENERATION_CHECK.md) replaces the uninformative global audit, and the approved fixes are in the paper. R09b 5 cells done.
