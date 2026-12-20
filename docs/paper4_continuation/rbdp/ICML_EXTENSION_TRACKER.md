@@ -92,7 +92,7 @@ Build on `PROOF_REVIEW.md`; do not repeat it. Output `icml_extension/wp3/`.
 - [~] 3.9 (self-audit WP3_9_SUPERMART_AUDIT.md: holds; timing of M_t at promotion clarified in statement) Minimal certifying supermartingale proposition
 - [~] 3.10 (self-audit WP3_10_EVIDENCE_AUDIT.md: holds; R03 170/170 fresh cells pass; review 3.15 outstanding) Evidence-automaton lattice extension
 - [x] 3.11 (WP3_11_COMPLEXITY_AUDIT.md; DP bound checked against code; evaluation bound added to app proof of cor:sandwich) Complexity bounds
-- [~] 3.12 General-budget evidence separation theorems (WP6) (umbrella item: status follows WP6. Finite-horizon bound and T* done (6.5–6.8 [x]); derivation and hierarchy self-checked (6.1–6.4, 6.9–6.14 [~], need 3.15 review); persistence 6.17/6.18 waits on R05)
+- [~] 3.12 General-budget evidence separation theorems (WP6) (umbrella item: status follows WP6. Finite-horizon bound and T* done (6.5–6.8 [x]); derivation and hierarchy self-checked (6.1–6.4, 6.9–6.14 [~], need 3.15 review); persistence 6.17/6.18 done by R05)
 - [x] 3.13 (R01: beliefs 0/1, deterministic transitions, ties, alpha=1/64 pass; fully revealing labels pass in R02, 20 cells, though none had a positive restriction price; R22: B=0, label exhaustion, blind randomisation up to α=3/4, off-grid α all pass (38/38); alternatives inside the null refused by both codes' validation (out of domain); impossible automaton admission states: 147 R03 cells with unreachable admission pairs + 9 with none, all pass DP = LP) Adversarial cases: beliefs 0 and 1; zero-probability branches; (near-)deterministic transitions; tied
   continuation values; off-grid α; rational caps with nontrivial denominators; B = 0, 1, label exhaustion; alternatives
   incompatible with the null; randomising before any evidence; automata with impossible admission states.
@@ -120,7 +120,7 @@ appendix; grids win → no computational-dominance claim.
 
 Extend `phase13/two_price.py`. Axes: dependence, emission separation, B, T, α, c, k (single-factor sweeps first).
 - [x] 5.1 RB-DP vs exact i.i.d.-optimal (R08)  - [x] 5.2 vs P5r (R17: repair premium Π_R > Γ in 16/16 anti-persistent cells, Π_R/VOI 0.18–0.67; 0 on persistent/independent)  - [x] 5.3 evidence-bar optima (R19: BAR1 0.08–0.38 of VOI on anti-persistent cells, 0 on persistent; M1 free everywhere)  - [x] 5.4 stake-1 optima (R19: S1 ≥ BAR1 always, 0.05–0.38 of VOI on anti-persistent cells)
-- [x] 5.5 contemporary gates (R08, min over 42 calibrated variants)  - [x] 5.6 adaptive betting schedules (WP5_6_BETTING.md, R08 family level: all families exact on 14/18 cells; at η=9/10 WSR/CR 0.051 vs HZ 0.192 of VOI)  - [ ] 5.7 matched evidence requirements
+- [x] 5.5 contemporary gates (R08, min over 42 calibrated variants)  - [x] 5.6 adaptive betting schedules (WP5_6_BETTING.md, R08 family level: all families exact on 14/18 cells; at η=9/10 WSR/CR 0.051 vs HZ 0.192 of VOI)  - [x] 5.7 matched evidence requirements (R05: W1 imposed on RB-DP and all comparators; see R05 outcome)
 - [x] 5.8 identical post-promotion controller (WP5_8_POST_CONTROLLER.md: shared iidlib.Post = RB-DP's own _build_post/_promote_exact; latent get_post cache-key bug (c, k omitted) fixed, no committed result affected)
 - [x] 5.9 Γ vs dependence (R08)  - [x] 5.10 Δ_G vs B and T (R08: 0 at B=1..6, T=16..64 on base chain)  - [~] 5.11–5.14 regime classes (R08: 3 of 4 reached; 'both large' not reached) (both vanish; safety only;
   restriction > safety; both large)  - [x] 5.15 stability under c > 0, k > 0 (R08). Certification rule as above.
@@ -140,8 +140,8 @@ first-crossing promotion; G6 optimal queries under a prescribed evidence rule; G
 Constraint: Proposition `prop:supermart` means no universal gap against all e-process decisions; separations are
 against named architectures only.
 6C evidence-free promotion:
-- [x] 6.15 reproduce E1, W1, M2, LW (summarize.py byte-identical; 28/28 tab:evrules cells match)  - [~] 6.16 ≥1 observed label for both (B ≤ 6 complete; B = 8 mSPRT and P5r only)  - [~] 6.17 ≥1 observed win for both (R05 running: 500 tasks)
-- [ ] 6.18 does the theoretical gap persist  - [~] 6.19 early promotion vs later acquisition decomposition (WP6C_DECOMPOSITION.md; dev evidence)
+- [x] 6.15 reproduce E1, W1, M2, LW (summarize.py byte-identical; 28/28 tab:evrules cells match)  - [~] 6.16 ≥1 observed label for both (B ≤ 6 complete; B = 8 mSPRT and P5r only)  - [x] 6.17 ≥1 observed win for both (R05: B=6, T∈{64,128}, both α; RB-DP mean below every comparator in 24/24, 15/24 intervals exclude 0; P5r and B=8 not run)
+- [x] 6.18 does the theoretical gap persist (R05: yes under W1 on both sides; grows with T)  - [~] 6.19 early promotion vs later acquisition decomposition (WP6C_DECOMPOSITION.md; dev evidence)
 - [x] 6.20 c > 0, k > 0 (R18 fresh 120 cells: sym M1 gap never positive, certified 0 in 29/36; evidence-free ⇒ M1 gap > 0 in all)  - [x] 6.21 asymmetric chains (R18: BAR1 free in 65/97; early share 0.55–0.73, pooled 0.65, below the registered 0.7: prediction P3 failed).
 Target: Δ_G(B,T) ≥ f(B,T,r,g,α,c,k) > 0 on a stated region; ideally liminf_B Δ_G / VOI_A > 0 for a practical class.
 
@@ -251,3 +251,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP3.13 done: R03's instances include unreachable admission pairs in 147/170 cells and an empty admission set in 9; all pass DP = LP (max 1.3e-15). Found by enumerating reachable (z, used) pairs from the seeds; no new solve. R05 466/500.
 - 2026-12-20: WP1.3 done: forward sweep over 114 post-2020 citers of Boutilier & Lu, RAO*, Ho et al., Fauss et al., Chow & Pavone. No priority threat; 1.4/1.5 verdict unchanged. Three uncited related papers on sequential testing with Markov data / policy comparison flagged (2501.13187, 2602.17587, 2503.10966). R05 ~470/500.
 - 2026-12-20: 3.12 set to [~] as an umbrella for WP6 (it was [ ] with no own task). All remaining open items are blocked: R05 (472/500) for 5.7/6.16–6.18, the 3.15 independent review for self-derived proofs, and user decisions for WP9.
+- 2026-12-20: R05 done: 500/500 tasks, 6 'no full window'. W1 on both sides: RB-DP mean below every comparator in 24/24 comparisons, 15/24 intervals exclude zero, advantage grows with T. 6.17, 6.18, 5.7 [x]. Bootstrap uses one global RNG stream, so new cells shift later intervals: paper-source SUMMARY.md kept; first 1,339 stageB rows reproduce it byte-identically; R05 summary in SUMMARY_R05.md.
