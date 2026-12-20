@@ -1,0 +1,34 @@
+# WP9.9: regenerating the paper's cited summaries (2026-12-20)
+
+The paper's `% Source:` comments name a file, and usually a script, for each results block. Each summary script
+cited there was rerun on the committed raw results, and its output compared with the committed file.
+
+| Script | Output | Result |
+|---|---|---|
+| real_data/safety_cost_summary.py | safety_cost_summary.json (RQ2: 91 of 102, Γ ≤ 0.013, 1.5α–4α) | byte-identical |
+| phase13/two_price.py | phase13/two_price.json | identical |
+| phase13/heldout_two_price.py | phase13/heldout_two_price.json | identical |
+| phase13/primary_stats.py | phase13/primary_stats.json | identical |
+| phase13/paper_numbers.py | phase13/paper_numbers.json | identical |
+| evidence_ablation/multiplicity.py | evidence_ablation/multiplicity.json | identical |
+| real_data/run_phase12_summary.py | phase12b_summary.md | identical |
+| kstate/make_kstate_table.py | tables/kstate_rows.tex (pasted into tab:kstate) | **one row differs** |
+
+## The stale row: tab:kstate, K = 3, η = 9/10, B = 3
+- In the paper: the T = 64 cell is "--" and Γ = 0.0515, which is Γ at T = 48.
+- Regenerated: ρΓ(64) = 0.1615 and Γ = 0.0430. Γ is defined as the value at the row's largest horizon.
+- The T = 64 row is in `kstate_premium_v3.jsonl`, but the table was generated before that row was added. Both
+  files were last touched in the same commit.
+- Neither number is quoted in the text. The row's trend (ρΓ falling with T) is unchanged.
+- Fix: paste the regenerated row, which is kept in `kstate_rows_regenerated.tex`. The paper is not edited; the
+  tracked `tables/kstate_rows.tex` was restored to its committed state.
+
+## Other findings this pass
+- The intro's 3,600 s timeout sentence: see TIMEOUT_CLAIM_CHECK.md.
+- RESULTS.md describes phase 8/9 replays with 5 violating datasets of 100. These are older runs; the paper's RQ2
+  correctly uses the 102-dataset census.
+- `paper/p4_tmlr/main.bbl` has an uncommitted change that adds shafer2019game, which main.tex cites. It comes from
+  an earlier build, not from this pass, and is left as is.
+
+Not yet checked: sources given only as markdown write-ups (REAL_CHAINS.md, E1_E4, E2_E3), which have no script to
+rerun. Those need a number-by-number comparison.
