@@ -1,0 +1,9 @@
+{"eta": 0.75, "T": 64, "B": 6, "status": "memory", "peak_mb": 2168.828125}
+{"eta": 0.9, "T": 64, "B": 6, "status": "memory", "peak_mb": 2080.96875}
+{"eta": 0.75, "T": 64, "B": 8, "status": "memory", "peak_mb": 2169.234375}
+{"eta": 0.9, "T": 64, "B": 8, "status": "memory", "peak_mb": 2059.375}
+{"eta": 0.75, "T": 128, "B": 4, "status": "memory", "peak_mb": 2133.75}
+{"eta": 0.9, "T": 128, "B": 4, "status": "memory", "peak_mb": 2169.4375}
+{"eta": 0.75, "T": 128, "B": 6, "status": "memory", "peak_mb": 2154.640625}
+{"eta": 0.9, "T": 128, "B": 6, "status": "memory", "peak_mb": 2093.421875}
+{"eta": 0.75, "T": 128, "B": 8, "status": "memory", "peak_mb": 2106.59375}

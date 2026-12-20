@@ -70,3 +70,4 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 - 2026-12-20 WP4.2: Panel 2 running (R07); no claim yet.
 - 2026-12-20 WP5: two-price sweeps running (R08); no claim yet.
 - 2026-12-20 WP5 (R08, exact in-model): price of safety is driven by anti-persistence and is robust to c, k, alpha, B, T. Price of restriction against the best calibrated named gate (incl. optimal-schedule gates) is 0 except at extreme dependence (eta 0.1, 0.9). Any paper statement of Delta_G must name the comparator class; check main text for generic phrasing.
+- 2026-12-20 WP5 R09: no result (memory cap). Open question stands: does Delta_G grow with B, T on synthetic chains against the opt-schedule gate.

@@ -4,7 +4,8 @@ from pathlib import Path
 import psutil
 
 ROOT = Path(__file__).resolve().parents[4]
-OUT = ROOT / "docs/paper4_continuation/rbdp/results/icml_extension/wp5_restriction.jsonl"
+OUT = ROOT / "docs/paper4_continuation/rbdp/results/icml_extension" / os.environ.get("R09_OUT", "wp5_restriction.jsonl")
+CAP_MB, CAP_S = float(os.environ.get("R09_CAP_MB", 2048)), float(os.environ.get("R09_CAP_S", 3600))
 CHILD = r"""
 import os, sys, json, time
 sys.path.insert(0, sys.argv[1])
@@ -32,7 +33,7 @@ def run(eta, T, B):
             peak = max(peak, ps.memory_info().rss / 2**20)
         except psutil.Error:
             pass
-        st = "memory" if peak > 2048 else "timeout" if time.time() - t0 > 3600 else None
+        st = "memory" if peak > CAP_MB else "timeout" if time.time() - t0 > CAP_S else None
         if st:
             p.kill(); p.wait(); return dict(status=st, peak_mb=peak)
         time.sleep(0.5)

@@ -31,3 +31,15 @@ nondecreasing in B at T = 128 for some η. Otherwise the result is reported as "
 symmetric synthetic chains against the opt-schedule gate".
 
 Output: `results/icml_extension/wp5_restriction.jsonl`.
+
+## Outcome (2026-12-20)
+All 10 cells hit the registered 2 GB cap: peak 2.06–2.17 GB when killed, within the first 15–25 s of each cell.
+No value was computed, so the reading rule cannot be applied. The rows are kept in
+`results/icml_extension/wp5_restriction.jsonl`. R08's T = 64, B = 4 cell ran uncapped, so the memory threshold
+falls between B = 4 and B = 6 at T = 64.
+
+## R09b (registered now, before running)
+The same grid, code and reading rule, with a cap of 8 GB peak RSS and 3 h per cell. It starts only after R05 and
+R07 have finished, to keep enough memory on the laptop. Output: `results/icml_extension/wp5_restriction_b.jsonl`.
+The only change from R09 is the cap and output path, passed as environment variables
+(`R09_CAP_MB`, `R09_CAP_S`, `R09_OUT`).
