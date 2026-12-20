@@ -63,3 +63,4 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 | B9 | Alternative-promotion cap pi_bar < 1 implies liminf_B share of VOI lost >= 1 - pi_bar | WP6B | WP6B_HIERARCHY.md (self-derived) | open |
 - 2026-12-20 WP6.15: evidence-ablation numbers in app:evablation reproduced exactly from stored stage A/B rows.
 - 2026-12-20 WP6.19: mechanism finding (dev evidence): evidence-bar price on symmetric chains = no-promotion-after-loss; on asymmetric/boundary chains = early promotion. Not in paper; fresh grid needed before use.
+- 2026-12-20 WP2A (B-claim, separation): concrete HMM with same-law breakpoints sweeping an interval; adaptive breakpoints fixed in D_1; exact arithmetic. Status: checked (exact computation), proof sketch self-derived.
