@@ -38,3 +38,13 @@ Status: 3.13 stays [~]. One case is untested: automata with impossible admission
 - R03: evidence automata.
 - Domain-excluded and enforced by validation: alternatives incompatible with the null.
 - Not covered: automata with impossible admission states. Neither R03 nor its generator mentions them.
+
+## Addendum (2026-12-20): impossible admission states, from R03 (no new solve)
+R03's instances were regenerated from their seeds. Starting at (z = 0, used = 0), the admission pairs (z, used)
+that can be reached under the automaton's step map were enumerated.
+- 147 of R03's 170 cells allow promotion at one or more pairs that can never be reached. All 147 pass the DP = LP
+  gate (max |DP − LP| = 1.3e-15).
+- A further 9 cells have an empty admission set, so promotion is impossible everywhere. All 9 pass.
+So the case "automata with impossible admission states" was exercised by R03; the earlier note missed it.
+Status: 3.13 [x]. The only case not solved is 'alternative inside the null', which lies outside the model domain
+and is rejected by validation.

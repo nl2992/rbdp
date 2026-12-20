@@ -102,3 +102,4 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 - 2026-12-20 WP4.4–4.11 (checked, R21): the sparse solver keeps 2–950 breakpoints per belief row against a lattice of 41–40,961 points; the count does not grow with T. This is why it reaches B = 12 at T = 256 (352 s, 976 MB) where the dense solver fails at B = 8.
 - 2026-12-20 WP3.14 (checked): the numerical LP gate covers q = 1/2 (R01, 76/80), eight caps q ≠ 1/2 (R02, 60/60) and the evidence automaton (R03, 170/170); max deviation 1.5e-14.
 - 2026-12-20 WP3.13 (checked, R22): exact agreement with the LP reference at B = 0, under label exhaustion, with blind randomisation up to α = 3/4, and at off-grid α (38/38). The model domain is e0 < 1/2 < e1; inputs outside it are rejected, not solved.
+- 2026-12-20 WP3.13 (checked): the evidence-automaton DP matches the LP when admission states are unreachable (147 cells) or absent (9 cells).
