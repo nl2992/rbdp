@@ -40,24 +40,25 @@ def step(C, mus):
     return out
 
 
-NULLS = {
-    "cap q=1/2": [[F(1), F(0)], [F(1, 2), F(1, 2)]],
-    "cap q=1/3": [[F(1), F(0)], [F(2, 3), F(1, 3)]],
-    "categorical (1/3,1/3,1/3)": [[F(1, 3)] * 3],
-    "H3": [[F(1, 2), F(1, 4), F(1, 4)], [F(1, 4), F(0), F(3, 4)]],
-    "3-vertex K=3": [[F(1, 2), F(1, 4), F(1, 4)], [F(1, 4), F(1, 2), F(1, 4)], [F(1, 3)] * 3],
-}
-res = {}
-for nm, mus in NULLS.items():
-    C, rows = {F(0), F(1)}, []
-    for n in range(1, 5):
-        C2 = step(C, mus)
-        if C2 is None:
-            rows.append(dict(n=n, status="not computed (enumeration limit)")); break
-        C = C2
-        rows.append(dict(n=n, size=len(C), max_den=max(x.denominator for x in C)))
-        print(nm, rows[-1], flush=True)
-    res[nm] = rows
-res["check_cap_half_is_dyadic"] = all(r.get("size") == 2 ** r["n"] + 1 for r in res["cap q=1/2"] if "size" in r)
-print(res["check_cap_half_is_dyadic"])
-OUT.write_text(json.dumps(res, indent=1))
+if __name__ == "__main__":
+    NULLS = {
+        "cap q=1/2": [[F(1), F(0)], [F(1, 2), F(1, 2)]],
+        "cap q=1/3": [[F(1), F(0)], [F(2, 3), F(1, 3)]],
+        "categorical (1/3,1/3,1/3)": [[F(1, 3)] * 3],
+        "H3": [[F(1, 2), F(1, 4), F(1, 4)], [F(1, 4), F(0), F(3, 4)]],
+        "3-vertex K=3": [[F(1, 2), F(1, 4), F(1, 4)], [F(1, 4), F(1, 2), F(1, 4)], [F(1, 3)] * 3],
+    }
+    res = {}
+    for nm, mus in NULLS.items():
+        C, rows = {F(0), F(1)}, []
+        for n in range(1, 5):
+            C2 = step(C, mus)
+            if C2 is None:
+                rows.append(dict(n=n, status="not computed (enumeration limit)")); break
+            C = C2
+            rows.append(dict(n=n, size=len(C), max_den=max(x.denominator for x in C)))
+            print(nm, rows[-1], flush=True)
+        res[nm] = rows
+    res["check_cap_half_is_dyadic"] = all(r.get("size") == 2 ** r["n"] + 1 for r in res["cap q=1/2"] if "size" in r)
+    print(res["check_cap_half_is_dyadic"])
+    OUT.write_text(json.dumps(res, indent=1))
