@@ -149,7 +149,7 @@ Target: Δ_G(B,T) ≥ f(B,T,r,g,α,c,k) > 0 on a stated region; ideally liminf_B
 
 - [~] 7.1–7.5 (R10: one-step lemma exact on 360 instances, 10,540 points, 0 mismatches, 0 off-lattice; multi-step K-outcome programme not run) Fixed categorical null (K outcomes, rational p): infimal-convolution argument, candidate set,
   denominator dependence, exact query update, LP check for K = 3, 4, 5.
-- [ ] 7.6–7.13 Rational polytope nulls (candidate direction only): parametric polyhedral representation, vertex
+- [~] 7.6–7.13 (R11: one-step candidate set C(S,N) contains all 147 kinks in 60 instances + H3 + q-cap; first run had a kink-pinning bug, kept and amended; multi-step closure, growth open) Rational polytope nulls (candidate direction only): parametric polyhedral representation, vertex
   characterisation, independence from alternative and horizon, recursion, denominator bounds, algorithm vs existence;
   prove exact representation and lossless discretisation separately.
 - [ ] 7.14–7.19 Tractability: compact classes, growth in K, M, B, hard examples, certified fallback.
@@ -211,3 +211,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP5 R08 outcome: 18/19 cells (alpha=0.2 KeyError kept). Gamma: 0 on persistent/independent chains, 10-26% of VOI on anti-persistent ones, stable in c, k, alpha, B, T. Delta_G = 0 in 15/18 (calibrated opt-schedule gate matches RB-DP), positive only at eta = 0.1 (1.7%) and 0.9 (3.9%). Registered U-L <= 1e-9 met in 5/18 (max 1.7e-5, belief grid); ordering and risk hold in 18/18. Panel 2 at 21/48 cells. R05 ~160/500.
 - 2026-12-20: WP5 R09 (restriction price at T 64-128, B 4-8, by schedule): all 10 cells hit the 2 GB cap (kept). R09b registered: same grid, 8 GB / 3 h, to start after R05 and R07 finish. Panel 2 at 27/48; R05 ~185/500.
 - 2026-12-20: WP7.1-7.5: R10 (amended twice before results: basic-solution LP instead of full vertex enumeration; sumset lattice build). Fixed categorical null with denominator d: L_n = sum_y p_y L_{n-1} subset of d^-n Z; one-step lemma 0/10,540 mismatches. Panel 2 and R05 still running.
+- 2026-12-20: WP7.6-7.8: R11. Under a rational polytope null the one-step breakpoints lie in a finite set fixed by the null vertices and the previous breakpoints (parametric-LP active sets). 147/147 kinks in C after fixing a pinning bug found in the first run (22 spurious adjacent-pair kinks; v1 kept). H3's 5/8 is in C_1, so H3 is outside the dyadic lattice but inside a null-determined finite set. Panel 2, R05 running.

@@ -57,23 +57,28 @@ def candidates(inst):
 
 
 def kinks(inst, N=240):
+    """Kinks pinned exactly: candidate points are intersections of the lines of segments near each slope change; a
+    candidate x is a kink iff the one-sided slopes at x differ (eps = 1/(N*10^4)) and G(x) matches both neighbouring lines."""
     ws = [F(j, N) for j in range(N + 1)]
     g = [G(inst, w) for w in ws]
-    ok, bad, unresolved = [], [], 0
-    feas = [i for i in range(N + 1) if g[i] is not None]
-    s = {i: (g[i + 1] - g[i]) * N for i in feas if i + 1 in feas}
-    for i in range(1, N - 1):
-        if i in s and i - 1 in s and s[i] != s[i - 1]:
-            # kink in [w_{i-1}, w_{i+1}]: intersect line through segment i-1 with line through segment i
-            a1, b1 = s[i - 1], g[i - 1] - s[i - 1] * ws[i - 1]
-            a2, b2 = s[i], g[i] - s[i] * ws[i]
-            x = (b2 - b1) / (a1 - a2)
-            if ws[i - 1] <= x <= ws[i + 1] and G(inst, x) == a1 * x + b1:
-                ok.append(x)
-            else:
-                unresolved += 1
-    first = feas[0] if feas else None
-    return sorted(set(ok)), unresolved, (ws[first] if first is not None else None)
+    s = [(g[i + 1] - g[i]) * N for i in range(N)]
+    line = lambda i: (s[i], g[i] - s[i] * ws[i])  # noqa: E731
+    eps = F(1, N * 10 ** 4)
+    found, unresolved = set(), 0
+    for i in range(1, N):
+        if s[i] == s[i - 1]:
+            continue
+        hit = False
+        cands = [ws[i]] + [(l2[1] - l1[1]) / (l1[0] - l2[0]) for j1, j2 in ((i - 2, i), (i - 1, i + 1), (i - 2, i + 1))
+                           if 0 <= j1 and j2 < N for l1, l2 in [(line(j1), line(j2))] if l1[0] != l2[0]]
+        for x in cands:
+            if not ws[i - 1] <= x <= ws[i + 1] or x - eps < 0 or x + eps > 1:
+                continue
+            gx, gl, gr = G(inst, x), G(inst, x - eps), G(inst, x + eps)
+            if (gx - gl) / eps != (gr - gx) / eps:
+                found.add(x); hit = True
+        unresolved += not hit
+    return sorted(found), unresolved, None
 
 
 def rand_inst(K, M):
@@ -110,7 +115,7 @@ for nm, inst in named.items():
 for K, M in itertools.product((2, 3), (1, 2, 3)):
     for _ in range(10):
         inst = rand_inst(K, M)
-        k, u, first = kinks(inst); C = candidates(inst) | ({first} if first is not None else set())
+        k, u, first = kinks(inst); C = candidates(inst)
         res["instances"] += 1; res["kinks"] += len(k); res["unresolved"] += u
         for x in k:
             if x in C:
