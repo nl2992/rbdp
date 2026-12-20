@@ -119,7 +119,7 @@ appendix; grids win → no computational-dominance claim.
 ## WP5. Mechanism map of the two prices (P1)
 
 Extend `phase13/two_price.py`. Axes: dependence, emission separation, B, T, α, c, k (single-factor sweeps first).
-- [x] 5.1 RB-DP vs exact i.i.d.-optimal (R08)  - [x] 5.2 vs P5r (R17: repair premium Π_R > Γ in 16/16 anti-persistent cells, Π_R/VOI 0.18–0.67; 0 on persistent/independent)  - [ ] 5.3 evidence-bar optima  - [ ] 5.4 stake-1 optima
+- [x] 5.1 RB-DP vs exact i.i.d.-optimal (R08)  - [x] 5.2 vs P5r (R17: repair premium Π_R > Γ in 16/16 anti-persistent cells, Π_R/VOI 0.18–0.67; 0 on persistent/independent)  - [~] 5.3 evidence-bar optima (R19 running)  - [~] 5.4 stake-1 optima (R19 running)
 - [x] 5.5 contemporary gates (R08, min over 42 calibrated variants)  - [ ] 5.6 adaptive betting schedules  - [ ] 5.7 matched evidence requirements
 - [ ] 5.8 identical post-promotion controller
 - [x] 5.9 Γ vs dependence (R08)  - [x] 5.10 Δ_G vs B and T (R08: 0 at B=1..6, T=16..64 on base chain)  - [~] 5.11–5.14 regime classes (R08: 3 of 4 reached; 'both large' not reached) (both vanish; safety only;
@@ -237,3 +237,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP4.3 done (R16 outcome): sparse envelope under 1 h / 3 GB is B≤12 at T≤256 on both chains and B=16 at T=128 on the anti-persistent chain; B=16 persistent times out, B=16 T=256 anti-persistent hits memory. G=401 halves U-L on the persistent chain at T=128. 4.4–4.11 set to [~].
 - 2026-12-20: WP6.20–6.21: R18 registered (f4e69a2) and running: fresh 240-cell grid (seeds 70000+), part A all-positive costs, part B asymmetric; four pre-stated predictions from the dev evidence. Runner RNG-patch recursion fixed before any result (5aa4664). R05 ~435/500.
 - 2026-12-20: WP6.20–6.21 done (R18 outcome, 240 fresh cells, 0 assertion failures). P2 holds 23/23; P1 holds with 7 unresolved brackets; P4 holds pooled; P3 FAILS (asym early share 0.59/0.55 in part B, pooled 0.65 < 0.7). The dev estimate 0.74–1.0 is replaced by 0.55–0.73.
+- 2026-12-20: WP5.3–5.4: R19 registered (1e8ca44) and running: BAR1–3, S1–3, M1 optima at G=401 on the 19 R08 cells, to be compared with Γ, Δ_G and Π_R. R05 438/500.
