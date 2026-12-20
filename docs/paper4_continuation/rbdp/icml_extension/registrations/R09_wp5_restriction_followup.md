@@ -43,3 +43,41 @@ The same grid, code and reading rule, with a cap of 8 GB peak RSS and 3 h per ce
 R07 have finished, to keep enough memory on the laptop. Output: `results/icml_extension/wp5_restriction_b.jsonl`.
 The only change from R09 is the cap and output path, passed as environment variables
 (`R09_CAP_MB`, `R09_CAP_S`, `R09_OUT`).
+
+## R09b outcome (2026-12-20)
+8/10 cells solved. Two failures are kept:
+- η = 3/4, T = 128, B = 8 exceeded the 8 GB cap (8,445 MB).
+- η = 9/10, T = 128, B = 8 ended with status "error" and an empty message at 6,319 MB, below the cap. About 4 GB
+  was free on the laptop, so an operating-system memory kill is the likely cause; this is not verified.
+risk_A = α in every solved cell.
+
+Shares of VOI_I:
+
+| η | T | B | Γ | Δ_G(all) | Δ_G(fixed) | Δ_G(opt) |
+|---|---|---|---|---|---|---|
+| 3/4 | 64 | 6 | 0.245 | 0 | 0 | 0 |
+| 3/4 | 64 | 8 | 0.368 | 0.021 | 0.021 | 0.021 |
+| 3/4 | 128 | 4 | 0.113 | 0 | 0 | 0 |
+| 3/4 | 128 | 6 | 0.245 | 0 | 0 | 0 |
+| 9/10 | 64 | 6 | 0.281 | 0.057 | 0.290 | 0.057 |
+| 9/10 | 64 | 8 | 0.262 | 0.034 | 0.345 | 0.034 |
+| 9/10 | 128 | 4 | 0.212 | 0.034 | 0.078 | 0.034 |
+| 9/10 | 128 | 6 | 0.277 | 0.055 | 0.274 | 0.055 |
+
+Reading rule, as registered:
+- Part 1 holds: Δ_G(all)/VOI_I ≥ 1% in a T = 128 cell (η = 9/10: 0.034 at B = 4, 0.055 at B = 6).
+- Part 2 holds on the solved cells: at T = 128, η = 9/10, the share is nondecreasing from B = 4 to B = 6.
+  B = 8 at T = 128 is not computed.
+- So the paper's B/T trend reproduces on symmetric synthetic chains at η = 9/10 for B ≤ 6. It does not reproduce at
+  η = 3/4, where Δ_G(all) is 0 except for 0.021 at T = 64, B = 8. At T = 64, η = 9/10, the share falls from 0.057
+  (B = 6) to 0.034 (B = 8).
+
+Schedule split:
+- Δ_G(opt) = Δ_G(all) in every cell. The best calibrated gate always uses the cost-optimal "opt" query schedule.
+- The fixed schedules (front, hmm) leave 0.078–0.345 of VOI at η = 9/10. Most of the restriction price of a
+  practical, fixed-schedule gate is the schedule; the evidence statistic is a smaller part.
+
+Regime classes (5.11–5.14), with the R08/R20 rule:
+- η = 9/10, B = 6 is "both large" at T = 64 (Γ 0.281, Δ_G 0.057) and at T = 128 (Γ 0.277, Δ_G 0.055).
+- The other six solved cells are "safety only" (η = 3/4, Δ_G < 0.01) or "unclassified" (Δ_G 0.021–0.034 < Γ).
+- All four classes are now reached across R08, R20 and R09b. "Both large" occurs at η = 9/10, B = 6 and T ≥ 64.
