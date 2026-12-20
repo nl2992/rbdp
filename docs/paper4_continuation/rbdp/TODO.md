@@ -9,11 +9,6 @@ Every item below says who or what it waits on.
 ### A1. Phase 15 Colab runs
 - Plan C: finished and committed to `results/phase15/colab_scaling_C.jsonl` (done).
 - Plan A: restarted by you. When it finishes, download `colab_scaling.jsonl` into `~/Downloads` (too big for the Drive connector).
-- Plan C (`colab_scaling_C.jsonl`, Drive id `18eTz8-ZwsDSjEEuVNqJE51UdjHUxy7rS`): last write 21:29 UTC,
-  1,564,205 bytes. Reconnect the runtime in the Plan C notebook and rerun the runner cell. It resumes from the rows
-  already written.
-- Plan A (`colab_scaling.jsonl`, id `1xDbKh_fpGTzLHVsGg0nOvzZQ_7CgQLjv`): last write 01:56 UTC, 8,944,769 bytes.
-  Reconnect and rerun, or tell me to treat Plan A as final at its current rows.
 - Plan B (`colab_scaling_B.jsonl`) is empty. Say whether it should run at all.
 
 ### A2. Decide the WP9 manuscript items (tracker 9.2–9.8, 9.10). None has been started.
