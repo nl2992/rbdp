@@ -1,0 +1,47 @@
+# Claim–evidence registry (WP0.4)
+
+One row per claim the paper makes or the extension proposes. Paths are relative to the repo root; `R/` is
+`docs/paper4_continuation/rbdp/results/`, `S/` is `scripts/paper4_continuation/rbdp/`, `P/` is `paper/p4_tmlr/`.
+WP3 status: `open` (not yet independently re-verified in this extension), `pass`, `fail` (finding linked),
+`n/a`. Earlier audits (`PROOF_REVIEW.md`, `FINALISATION_CHECKLIST.md` §1) are recorded as prior evidence, not as a pass.
+
+## A. Claims in the frozen paper (tag `ref-v1-8page`)
+
+| ID | Claim | Statement | Proof | Code | Result files | Prior audit | WP3 |
+|---|---|---|---|---|---|---|---|
+| A1 | Two prices: V_I ≤ V_A ≤ V_G | `prop` Two prices (P/main.tex §3) | inline | — | — | PROOF_REVIEW | open (3.x) |
+| A2 | Adaptive-null risk recursion | `lem:risk` | `app:proofs` | src/shiftlab/paper4/risk_budget_dp.py | R/proof_stress_v1.json | FC 1.1 | open (3.1) |
+| A3 | Risk-to-go is a test supermartingale; every feasible policy certified | `prop:supermart` | `app:proofs` | — | — | FC 1.4 | open (3.9) |
+| A4 | Exact reduction, d = 1 | `thm:reduction` | `app:proofs` | risk_budget_dp.py, _fast.py | R/proof_stress_v1.json | FC 1.2 | open (3.2, 3.3) |
+| A5 | Premium is one constraint (w0 ≤ w') | `cor:oneconstraint` | from A4 | — | — | FC 1.2 | open (3.2) |
+| A6 | Risk lattice, rational cap | `thm:lattice` | `app:lattice` | risk_budget_dp.py; S/review/check_qcap.py | R/review/check_qcap_results.json | FC 1.2 | open (3.4, 3.5) |
+| A7 | Exact finite programme, off-grid α interpolation | `cor:finite` | `app:lattice` | risk_budget_dp.py | R/uniform_grid_baseline*_v1.jsonl | FC 1.2 | open (3.6) |
+| A8 | Certified sandwich L ≤ V* ≤ U | `cor` Certified sandwich | `app:proofs` | risk_budget_dp.py | R/proof_stress_v1.json | — | open (3.7, 3.8) |
+| A9 | Randomisation needed (α < 2^-B) | inline, `tab:derand` | `app:lattice` | S/kstate/run_derandomise.py | R/derandomise_v1.jsonl | — | open |
+| A10 | Premium bounds; persistence on anti-persistent chains | `thm:premium` | `app:structure` | S/premium_certificate/check_leaf_envelope.py | R/e2e3_*; E2_E3_SCALING_PREMIUM.md | PROOF_REVIEW | open |
+| A11 | No premium at one label (persistent) | `prop:z1` | `app:structure` | — | — | PROOF_REVIEW | open |
+| A12 | Each lattice assumption is needed | `prop` in `app:assumptions` | `app:assumptions` | S/lattice_assumptions/check_counterexamples.py | R/lattice_assumptions.json | — | open (WP2 2.6–2.10) |
+| A13 | Evidence-automaton extension with certified bounds | `app:evlattice` thm | `app:evlattice` | src/shiftlab/paper4/risk_budget_dp_evidence.py | R/evidence_work/stress_summary.txt | FC 1.3 | open (3.10) |
+| A14 | Sparse solver exact, reaches B = 16 | `app:sparse` | `app:sparse` | risk_budget_dp_sparse.py; S/sparse/ | R/premium_largeB_sparse_v1.jsonl, R/envelope_v1.json | — | open (3.11) |
+| A15 | 0.4 s vs 3,600 s timeout (T=16, B=3) | intro | — | evidence_gap_v2/exact_lp.py (to confirm the exact source script) | to locate | — | open (WP4) |
+| A16 | i.i.d. calibration breaks adaptive budget (40/44 up to 8α; 20α held out) | §6 RQ1 | — | S/iid_failure/, S/phase13/ | REAL_CHAINS.md; R/phase13/ | — | n/a (empirical) |
+| A17 | Restoring safety ≤ 0.013 per window, 102 datasets | §6 RQ2 | — | real_data/safety_cost_summary.py | real_data/results/safety_cost_summary.json | — | n/a |
+| A18 | Never outperformed in fitted-model cost (528 settings) | §6 Consistency | — | S/phase13/two_price.py | R/phase13/two_price.json | PHASE13_FIDELITY_AUDIT | n/a |
+| A19 | Lower held-out mean cost in all 7 longer-horizon configs; pooled 0.48% | §6 | — | S/phase13/stage4.py, primary_stats.py | R/phase13/stage4_summary.json, primary_stats.json | FC 2.x | n/a |
+| A20 | 3.3% more of the savings at T=128, B=6 | §6 Savings | — | S/phase13/paper_numbers.py | R/phase13/paper_numbers.json | FC 2.2 | n/a |
+| A21 | Synthetic: stake-1 gate loses value in every cell; 39–45% at B=16 strong dependence | §6, `tab:synscale` | — | S/phase15/synthetic.py | R/phase15/stake1_scaling.jsonl | — | n/a |
+| A22 | P5r beaten at B=6, T=128 (0.462 per window) | §6 | — | S/phase14/wp1_p5r.py | R/phase14/summary.md | — | n/a |
+| A23 | Real-data scaling grid B ≤ 8 | `tab:realscale` | — | S/phase15/scaling.py, analyze.py | R/phase15/ (pending) | — | n/a |
+
+## B. Proposed extension claims (not in the paper until their gate passes)
+
+| ID | Proposed claim | WP | Gate | Status |
+|---|---|---|---|---|
+| B1 | No prior theorem gives an instance- and horizon-independent breakpoint set | WP1 | NOVELTY_MATRIX with theorem numbers; specialist review | open |
+| B2 | Same-law chance constraints have belief-dependent breakpoints; no universal finite exact grid | WP2 | exact rational proof + HMM instance | open |
+| B3 | Each lattice assumption is necessary, with minimal counterexamples surviving convexification | WP2 | exact rational checks | open |
+| B4 | Δ_G for stake-1 grows linearly in B; ρ_G ≥ 1/2 asymptotically | WP6 | independent derivation + finite-horizon check | open (source: drafts/app_evidence_v2.tex) |
+| B5 | Broadest gate class with nonvanishing asymptotic gap | WP6 | proof + counterexamples | open |
+| B6 | RB-DP ≥10× faster at matched certified accuracy in a stated regime | WP4 | registered benchmark | open (aspirational) |
+| B7 | Two-price regime map with certified separations | WP5 | L_G − U_A > 0 rule | open |
+| B8 | Lattice extends to fixed categorical nulls | WP7 | exact rational LP check K = 3–5 | open |

@@ -1,0 +1,176 @@
+# ICML structural extension: tracker
+
+Branch `research/icml-structural-extension`, cut from `main` at `3fd10d2`, tag `ref-v1-8page` (the frozen
+reference). Companion files in `docs/paper4_continuation/rbdp/icml_extension/`: `CLAIMS.md` (claim–evidence
+registry), `DEV_EVIDENCE.md` (what counts as development evidence), `registrations/` (grids frozen before they run).
+
+Status: `[ ]` open, `[~]` in progress, `[x]` done (evidence linked), `[!]` blocked or failed (finding recorded),
+`[U]` needs the user. A task is `[x]` only when its output file exists and is linked here. A claim is "verified"
+only when its WP3 check passes; nothing is marked verified on the strength of an earlier audit alone.
+
+Rules for every task: no push without the user's OK; no Claude attribution; one local commit per finished task or
+coherent group; fresh grids are registered in `registrations/` before they run; unfavourable and failed results are
+kept and reported; the 8-page fallback (`paper/fallback_8page/main.pdf`, tag `ref-v1-8page`) is never edited.
+Phase 15 (Colab plans A and C) runs alongside and is reported on `main`.
+
+Priority order (user's recommendation): WP0 → WP1, WP3, WP6 (P0) → WP2 → WP4, WP5 → WP7 → WP8 → WP9.
+
+## Estimands (use everywhere)
+
+- Γ = V_A − V_I (price of adaptive safety)
+- Δ_G = V_G − V_A (price of restricting to gate class G)
+- ρ_G = (V_G − V_A) / (C_0 − V_A) (share of RB-DP's achievable value of information lost to the restriction)
+- Always say whether V_G is the optimum of a class (provably optimal restricted policy) or the best comparator found
+  by numerical search (an upper bound on the class optimum).
+- A separation is certified only when L_G − U_A > 0. Zero-compatible and unresolved cells are reported too.
+
+## WP0. Freeze and infrastructure (P0)
+
+- [x] 0.1 Freeze reference: tag `ref-v1-8page` at `3fd10d2`.
+- [x] 0.2 Branch `research/icml-structural-extension`.
+- [x] 0.3 This tracker.
+- [x] 0.4 Claim–evidence registry: `icml_extension/CLAIMS.md`.
+- [x] 0.5 Development-evidence designation: `icml_extension/DEV_EVIDENCE.md`.
+- [x] 0.6 Registration protocol: `icml_extension/registrations/README.md`.
+- [x] 0.7 Fallback: `paper/fallback_8page/main.pdf` and tag `ref-v1-8page`.
+
+## WP1. Novelty audit against constrained-POMDP work (P0)
+
+1A literature audit (full formulations and theorem proofs, not abstracts):
+- [ ] 1.1 Families: budgeted MDPs (Boutilier & Lu; Carrara et al.); constrained POMDPs (Isom et al.; Kim et al.);
+  recursively constrained POMDPs (Ho et al.); chance-constrained planning (Santana et al.; Ono et al.); robust DP
+  (Iyengar; Nilim & El Ghaoui); robust constrained MDPs (Kitamura et al.; Ganguly et al.); minimax sequential testing
+  (Fauss et al.); active sequential testing (Naghshvar & Javidi; Nitinawarat et al.); one-sided POSGs.
+- [ ] 1.2 Wider search: multi-environment MDPs, multi-objective reachability, robust chance constraints, parametric
+  LP, partially observable stochastic games.
+- [ ] 1.3 Forward and backward citation search from the five closest papers.
+- [ ] 1.4 Does any work give a breakpoint set independent of the planning model and horizon?
+- [ ] 1.5 Does an existing theorem imply our lattice as a special case?
+- [ ] 1.6 Work with distinct laws for objective and constraint.
+- [ ] 1.7 Is the minimal-supermartingale result a direct consequence of a Snell-envelope or game-theoretic
+  probability theorem?
+1B theorem-level comparison matrix (output `icml_extension/NOVELTY_MATRIX.md`):
+- [ ] 1.8 One column per close prior work over the fields: objective law; constraint law; constraint quantity;
+  information acquisition; constraint-state update; value convex in risk budget; breakpoints known in advance;
+  dependence of risk grid on belief; certified bounds; link to anytime-valid testing.
+- [ ] 1.9 Equation and theorem numbers for every cell.
+- [ ] 1.10 Rewrite the novelty statement: inherited machinery vs our contribution.
+- [ ] 1.11 Adversarial review as a constrained-POMDP specialist.
+Decision rule: no equivalent lattice → keep as principal novelty; implied by a general result → find a stronger
+property (cardinality bound, explicit representation, faster algorithm); large overlap → lead with the statistical
+decision and evidence-restriction results. Gate: we can say exactly why the closest theorem does not give our result.
+
+## WP2. Structural separation from conventional planning (P0)
+
+2A moving-breakpoint counterexample (output `icml_extension/wp2/`):
+- [ ] 2.1 Keep the existing exact rational counterexample.
+- [ ] 2.2 Fully specified two-state HMM realising G(w) = g1·min(w, p) inside the promotion problem.
+- [ ] 2.3 Prove an interval of beliefs gives uncountably many breakpoint locations.
+- [ ] 2.4 Explain why no universal finite risk grid is exact for the same-law formulation.
+- [ ] 2.5 Contrast directly with Theorem `thm:lattice`.
+2B the four structural assumptions (belief-dependent null weights; robust objective; multiple outcomes; non-binary
+terminal risk charges):
+- [ ] 2.6 Reproduce all four in exact rational arithmetic.
+- [ ] 2.7 Each violates only the intended assumption.
+- [ ] 2.8 The bad breakpoint survives randomisation and convexification.
+- [ ] 2.9 Smallest counterexample per assumption.
+- [ ] 2.10 Separate "outside our lattice" from "no instance-independent finite representation exists".
+Target: a structural separation proposition (same-law breakpoints move with the belief; ours lie in a finite set
+fixed by the null and the remaining labels).
+
+## WP3. Independent theoretical verification (P0)
+
+Build on `PROOF_REVIEW.md`; do not repeat it. Output `icml_extension/wp3/`.
+- [ ] 3.1 Adaptive-null risk recursion under rectangularity
+- [ ] 3.2 State sufficiency and behavioural-strategy equivalence
+- [ ] 3.3 Convexification with private randomisation
+- [ ] 3.4 Dyadic lattice theorem
+- [ ] 3.5 Rational binary caps
+- [ ] 3.6 Off-grid risk-budget interpolation
+- [ ] 3.7 Belief-interpolation lower bound
+- [ ] 3.8 Extracted-policy upper bound and exact risk evaluation
+- [ ] 3.9 Minimal certifying supermartingale proposition
+- [ ] 3.10 Evidence-automaton lattice extension
+- [ ] 3.11 Complexity bounds
+- [ ] 3.12 General-budget evidence separation theorems (WP6)
+- [ ] 3.13 Adversarial cases: beliefs 0 and 1; zero-probability branches; (near-)deterministic transitions; tied
+  continuation values; off-grid α; rational caps with nontrivial denominators; B = 0, 1, label exhaustion; alternatives
+  incompatible with the null; randomising before any evidence; automata with impossible admission states.
+- [ ] 3.14 Numerical gates on small rational instances: full strategy-tree LP with L_RB ≤ V*_LP ≤ U_RB; exact
+  agreement for exact-rational code; tolerance 1e-10 otherwise; zero unexplained violations of the label budget,
+  the risk cap, the sandwich and the lattice breakpoint property.
+- [U] 3.15 Independent human proof review (FINALISATION_CHECKLIST 1.5).
+
+## WP4. Computational significance (P1)
+
+Solvers: sequence-form LP; dense RB-DP; sparse RB-DP; uniform-grid risk DP; adaptively refined risk grid; generic
+parametric risk-split LP. Reuse `risk_budget_dp.py`, `risk_budget_dp_fast.py`, `risk_budget_dp_sparse.py`,
+`evidence_gap_v2/exact_lp.py`. Register the grid first. Common timeout and memory cap fixed in the registration.
+- [ ] 4.1 Panel 1, correctness: T ≤ 16, B ≤ 4.
+- [ ] 4.2 Panel 2, matched accuracy: T ≤ 128, B ≤ 8.
+- [ ] 4.3 Panel 3, envelope: selected T ≤ 256, B ≤ 16.
+- [ ] 4.4–4.11 Metrics: wall time, peak RSS, retained breakpoints, states, U − L, risk-cap deviation, relative VOI
+  loss vs reference, time/memory to accuracy targets, timeouts and memory failures (kept).
+Axes: T ∈ {4,…,256}; B ∈ {1,2,3,4,6,8,12,16}; α ∈ {0.01,0.05,0.1,0.2}; K ∈ {2,3,4}; persistent / independent /
+anti-persistent; G ∈ {51,101,201,401}; risk resolution coarse / matched-states / matched-accuracy.
+Decision rule: much faster → headline; similar speed, stronger certificates → lead with certificates; similar →
+appendix; grids win → no computational-dominance claim.
+
+## WP5. Mechanism map of the two prices (P1)
+
+Extend `phase13/two_price.py`. Axes: dependence, emission separation, B, T, α, c, k (single-factor sweeps first).
+- [ ] 5.1 RB-DP vs exact i.i.d.-optimal  - [ ] 5.2 vs P5r  - [ ] 5.3 evidence-bar optima  - [ ] 5.4 stake-1 optima
+- [ ] 5.5 contemporary gates  - [ ] 5.6 adaptive betting schedules  - [ ] 5.7 matched evidence requirements
+- [ ] 5.8 identical post-promotion controller
+- [ ] 5.9 Γ vs dependence  - [ ] 5.10 Δ_G vs B and T  - [ ] 5.11–5.14 regime classes (both vanish; safety only;
+  restriction > safety; both large)  - [ ] 5.15 stability under c > 0, k > 0. Certification rule as above.
+
+## WP6. Price-of-restriction theorem (P0, main mathematical effort)
+
+Source: `drafts/app_evidence_v2.tex`, `evidence_gap_v2/`, `EVIDENCE_SEPARATION_V2.md`.
+6A validate:
+- [ ] 6.1 Independent derivation  - [ ] 6.2 posterior contraction and LR bounds  - [ ] 6.3 finite-horizon construction
+  and order of limits  - [ ] 6.4 randomised policies in the comparator class  - [ ] 6.5 restricted-gate upper bound
+  via an independent optimiser  - [ ] 6.6 asymptotic gap vs exact finite-horizon values  - [ ] 6.7 explicit
+  finite-horizon lower bound  - [ ] 6.8 minimum operationally meaningful horizon.
+6B comparator hierarchy G1 batch; G2 stake-1; G3 fixed fraction; G4 mixtures; G5 adaptive predictable betting with
+first-crossing promotion; G6 optimal queries under a prescribed evidence rule; G7 RB-DP:
+- [ ] 6.9 definitions  - [ ] 6.10 inclusions  - [ ] 6.11 optimisers for G3–G6  - [ ] 6.12 which give a provable gap
+- [ ] 6.13 broadest class with a nonvanishing asymptotic gap  - [ ] 6.14 counterexamples to overgeneralisation.
+Constraint: Proposition `prop:supermart` means no universal gap against all e-process decisions; separations are
+against named architectures only.
+6C evidence-free promotion:
+- [ ] 6.15 reproduce E1, W1, M2, LW  - [ ] 6.16 ≥1 observed label for both  - [ ] 6.17 ≥1 observed win for both
+- [ ] 6.18 does the theoretical gap persist  - [ ] 6.19 early promotion vs later acquisition decomposition
+- [ ] 6.20 c > 0, k > 0  - [ ] 6.21 asymmetric chains.
+Target: Δ_G(B,T) ≥ f(B,T,r,g,α,c,k) > 0 on a stated region; ideally liminf_B Δ_G / VOI_A > 0 for a practical class.
+
+## WP7. Generalising the lattice (P2)
+
+- [ ] 7.1–7.5 Fixed categorical null (K outcomes, rational p): infimal-convolution argument, candidate set,
+  denominator dependence, exact query update, LP check for K = 3, 4, 5.
+- [ ] 7.6–7.13 Rational polytope nulls (candidate direction only): parametric polyhedral representation, vertex
+  characterisation, independence from alternative and horizon, recursion, denominator bounds, algorithm vs existence;
+  prove exact representation and lossless discretisation separately.
+- [ ] 7.14–7.19 Tractability: compact classes, growth in K, M, B, hard examples, certified fallback.
+Panel: K ∈ {2,3,4,5}, M ∈ {1,2,4,8}, B ≤ 4, denominators {2,3,4,8,16}, 2–3 regimes; exact rationals vs enumeration.
+
+## WP8. External validity (P1, conditional)
+
+- [ ] 8.1 dependence from fit-period data only  - [ ] 8.2 prospective prediction of restriction price
+- [ ] 8.3 validate without selecting on realised RB-DP performance  - [ ] 8.4 predicted vs observed by regime
+- [ ] 8.5 leave-one-source-family-out  - [ ] 8.6 fresh datasets if feasible  - [ ] 8.7 stationary / changing /
+  misspecified  - [ ] 8.8 report no-advantage cases  - [ ] 8.9 primary comparison unchanged.
+
+## WP9. Manuscript rebuild (after results)
+
+- [x] 9.1 Cost-gain figure out of the abstract (done on `main`, `3014f46`; 1.09% never appeared in the manuscript).
+- [ ] 9.2 Lead with exact risk representation and two prices  - [ ] 9.3 moving-breakpoint counterexample in the body
+- [ ] 9.4 why constrained-planning results do not imply the lattice  - [ ] 9.5 validated separation theorem
+- [ ] 9.6 scalability figure  - [ ] 9.7 regime map  - [ ] 9.8 synthetic vs real distinguished
+- [ ] 9.9 regenerate every number from committed results  - [ ] 9.10 three reviewer audits (math, empirical, novelty).
+Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget Planning under Adaptive Nulls".
+
+## Log
+
+- 2026-12-20: WP0 complete (tag, branch, tracker, registry, evidence designation, registration protocol, fallback).
