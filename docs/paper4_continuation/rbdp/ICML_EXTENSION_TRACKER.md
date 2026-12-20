@@ -96,7 +96,7 @@ Build on `PROOF_REVIEW.md`; do not repeat it. Output `icml_extension/wp3/`.
 - [~] 3.13 (R01: beliefs 0/1, deterministic transitions, ties, alpha=1/64 pass; fully revealing labels pass in R02, 20 cells, though none had a positive restriction price) Adversarial cases: beliefs 0 and 1; zero-probability branches; (near-)deterministic transitions; tied
   continuation values; off-grid α; rational caps with nontrivial denominators; B = 0, 1, label exhaustion; alternatives
   incompatible with the null; randomising before any evidence; automata with impossible admission states.
-- [~] 3.14 (R01 passed on 76/80 fresh cells, max deviation 1.5e-14; 4 reference refusals kept as failures; q≠1/2 and evidence automaton not yet gated) Numerical gates on small rational instances: full strategy-tree LP with L_RB ≤ V*_LP ≤ U_RB; exact
+- [x] 3.14 (R01: 76/80 fresh cells pass, max deviation 1.5e-14, 4 reference refusals kept as failures; q≠1/2 gated by R02 against the sequence-form LP: 60 cells, 8 caps, max |V_DP − V_LP| 8.9e-16; evidence automaton gated by R03 against the strategy-tree LP: 170 cells, q ∈ {1/3, 2/5, 1/2, 3/5, 3/4}, max 1.3e-15) Numerical gates on small rational instances: full strategy-tree LP with L_RB ≤ V*_LP ≤ U_RB; exact
   agreement for exact-rational code; tolerance 1e-10 otherwise; zero unexplained violations of the label budget,
   the risk cap, the sandwich and the lattice breakpoint property.
 - [U] 3.15 Independent human proof review (FINALISATION_CHECKLIST 1.5).
@@ -246,3 +246,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP5.11–5.14: R20 outcome: 18 cells near η=9/10, safety only 9, unclassified 9, both large 0 (max Δ_G share 0.040 < 0.05; Γ share 0.05–0.24). Not extended, as registered. Across R08+R20 (37 cells) Δ_G never exceeds 5.1% of VOI. R05 ~450/500.
 - 2026-12-20: WP4.4–4.11: R21 registered (1e31ac3) and running: sparse structural counts (max_vertices, states) on the 48 R07 + 13 solved R16 cells, U/L must reproduce. R05 451/500.
 - 2026-12-20: WP4.4–4.11: R21 outcome: 58/59 ok, U/L reproduce exactly; one memory failure at B=16 (kept). Retained breakpoints independent of T; persistent chain 5→950 (12%→2.3% of lattice, ~n_w^0.76), other chains 2–8. States ~linear in T. R05 ~458/500.
+- 2026-12-20: 3.14 marked done: the 'q≠1/2 and evidence automaton not yet gated' note was stale. R02 (q-caps, LP reference) and R03 (evidence automaton, LP reference) already ran these gates and pass. R05 460/500.
