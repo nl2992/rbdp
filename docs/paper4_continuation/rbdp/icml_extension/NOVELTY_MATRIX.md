@@ -54,19 +54,65 @@ the only slack (`cor:sandwich`). F10 risk-to-go/α is a test supermartingale (`p
   `tab:derand`); Theorem 2, Bellman optimality with the recursive constraint.
 - Verdict: closest in spirit (history-wise constraint), different constrained quantity and update; no lattice.
 
+## Chow & Pavone (ACC 2013; arXiv 1511.06980) — checked 2026-12-20
+
+- F1 one fully observed MDP with kernel Q; objective expected cost J_N (Eq. 5).
+- F2/F3 constraint R_N ≤ r on a Markov dynamic coherent risk measure of a constraint cost (Defs. II.1, II.5, Eq. 3:
+  ρ_k(V) = σ_k(V, x_k, Q(·|x_k,u_k)), so the risk envelope is defined relative to the model's kernel Q).
+- F5 the threshold r is carried as a state and the controller chooses a next-state threshold function r'(·),
+  subject to d(x,u) + σ_k(r'(x_{k+1}), x_k, Q) ≤ r (feasible set F_k, Eq. 7); Theorem IV.1 proves the DP.
+- F6 no convexity or piecewise-linearity result in r; deterministic policies over (x, r).
+- F7/F8 none; the follow-up (arXiv 1501.02024) discretises r on a uniform grid.
+- F9/F10 none.
+- Verdict, important for 1.5 and 1.10: this is the closest precedent for our reduction. RB-DP's split
+  w ≥ max{w0, (1−q)w0+qw1} = sup_{p∈[0,q]} (1−p)w0 + p w1 is a one-step coherent risk measure with envelope
+  {Bernoulli(p): p ≤ q}. Theorem `thm:reduction` is therefore close to an instance of the threshold-state DP of
+  Theorem IV.1, adapted to partial observability, a query budget and randomised (convexified) policies. What is not
+  in Chow & Pavone: an envelope independent of the model, the resulting instance-free breakpoint lattice, exact
+  finite discretisation and certified bounds. The novelty statement must credit Theorem IV.1 for the threshold-state
+  recursion.
+
+## Fauss, Poor & Zoubir (Ann. Statist. 2020; arXiv 1811.04286) — checked 2026-12-20
+
+- F1 expected run length under the worst case over an uncertainty set P_0 (Eqs. 2.13, 2.17).
+- F2 error probabilities under the worst case over separate sets P_k (Eqs. 2.14, 2.17); sets are rectangular
+  products of conditional families (Eq. 2.6), the same structural type as our adaptive null.
+- F3 error probabilities of a sequential test (stopping and deciding), K + 1 hypotheses.
+- F4 none: every sample is observed; no query decisions or label budget; no hidden-state alternative beyond a
+  time-homogeneous Markov representation.
+- F5 Lagrangian/weighted-cost form (2.16); the optimal statistic is a generalised f-dissimilarity ρ_λ
+  (Thm 1, Lemma 1: concave, homogeneous); least favourable distributions (Thms 5–9, Cor. 3).
+- F6–F8 ρ_λ concave in the likelihood-ratio state; no breakpoint result in an error budget; numerics on a uniform
+  grid of the likelihood-ratio plane with interpolation (Section 5).
+- F9/F10 none.
+- Verdict for task 1.6: separate laws for objective and constraint already appear here (objective over P_0,
+  constraints over P_k, both worst case). RB-DP's difference: the objective is a single Bayesian alternative (not a
+  worst case), with query and promotion decisions under a budget, and a first-promotion constraint. "Separate laws"
+  alone is not a novelty claim; it must be paired with the lattice and the certificate.
+
+## Horák, Bošanský, Kovařík & Kiekintveld (AIJ 2023; arXiv 2010.11243) — checked 2026-12-20
+
+- One-sided POSGs: the uninformed player's belief is the state; Lemma 5.5 value convex in the belief;
+  Prop. 5.8 Lipschitz; Props. 5.9–5.12 PWLC representation; HSVI with PWLC bounds.
+- No budget or risk coordinate, no breakpoint lattice. Relevance: our null is an adversary that sees the history;
+  convexity in the scalar risk budget plays the role of their convexity in belief. No overlap with `thm:lattice`.
+
+## Carrara et al. (NeurIPS 2019; arXiv 1903.01004) — checked 2026-12-20
+
+- Budgeted MDPs with an expected-cost budget β as part of an augmented state (Props. 1–2, Thm 1 budgeted Bellman
+  optimality; Thm 2 non-contractivity); solution set concave and increasing in β, exploited by a convex-hull policy
+  (Prop. 3, Algorithm 2); continuous states, learned with function approximation.
+- Same law for value and budget; breakpoints learned, not fixed; no certificate. No overlap with `thm:lattice`.
+
 ## Pending (citation-level only so far)
 
 | Paper | Status | Note to check |
 |---|---|---|
 | Isom, Meyn & Braatz (AAAI 2008) | checked 2026-12-01 (earlier) | constraint value as a second vector over the belief simplex; re-record equation numbers |
 | Kim et al. (IJCAI 2011) | checked 2026-12-01 (earlier) | point-based CPOMDP; approximate; re-record numbers |
-| Carrara et al. (NeurIPS 2019) | ? | budgeted RL; PWLC in budget, learned |
 | Santana et al. RAO* (AAAI 2016) | ? | chance constraint under one model; how risk is allocated to children |
 | Ono, Pavone et al. (2015) | ? | risk allocation; dual/Lagrangian |
-| Chow et al. (2013/2015) | ? | CVaR / chance constraint as state |
 | Iyengar (2005); Nilim & El Ghaoui (2005) | ? | rectangularity; worst case on the cost law |
 | Kitamura et al. (2025); Ganguly et al. (2025) | ? | robust constrained MDPs; both laws worst case |
-| Fauss et al. (2020) | ? | minimax sequential tests over rectangular families; any planning of samples? |
 | Naghshvar & Javidi (2013); Nitinawarat et al. (2013) | ? | active sequential testing; single law |
-| Horák et al. (2023) one-sided POSGs | ? | scalarised belief of the uninformed player; PWLC structure |
 | Snell envelope / game-theoretic probability (Shafer–Vovk; Ramdas et al. 2023) | ? | task 1.7: is `prop:supermart` an instance of the Snell envelope of the promotion indicator under the null class? |
