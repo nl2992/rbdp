@@ -141,8 +141,8 @@ Constraint: Proposition `prop:supermart` means no universal gap against all e-pr
 against named architectures only.
 6C evidence-free promotion:
 - [x] 6.15 reproduce E1, W1, M2, LW (summarize.py byte-identical; 28/28 tab:evrules cells match)  - [~] 6.16 ≥1 observed label for both (B ≤ 6 complete; B = 8 mSPRT and P5r only)  - [~] 6.17 ≥1 observed win for both (R05 running: 500 tasks)
-- [ ] 6.18 does the theoretical gap persist  - [ ] 6.19 early promotion vs later acquisition decomposition
-- [ ] 6.20 c > 0, k > 0  - [ ] 6.21 asymmetric chains.
+- [ ] 6.18 does the theoretical gap persist  - [~] 6.19 early promotion vs later acquisition decomposition (WP6C_DECOMPOSITION.md; dev evidence)
+- [~] 6.20 c > 0, k > 0 (dev evidence; fresh grid pending)  - [~] 6.21 asymmetric chains (dev evidence; fresh grid pending).
 Target: Δ_G(B,T) ≥ f(B,T,r,g,α,c,k) > 0 on a stated region; ideally liminf_B Δ_G / VOI_A > 0 for a practical class.
 
 ## WP7. Generalising the lattice (P2)
@@ -200,3 +200,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP6.6-6.8: explicit finite-T bound Delta_1(T) >= alpha[Bv1(1-r^L)^2 - A1] (T >= BL+1, under E.8); on 249 certified sweep cells it is positive everywhere and equal to the exact gap at the median; one cell exceeds the bracket's lower end by 7.2e-9 but lies inside the bracket (kept). T* = 5-33 rounds for B <= 8, r <= 0.4, g = 0.5. Phase 15 Plan C ~49/100 (10:20 UTC).
 - 2026-12-20: WP6B (6.9-6.14) written: G1-G7 definitions, inclusion chain G3 ⊆ G4 ⊆ G5 ⊆ G6(BAR1) ⊆ G7 (G2 ⊆ conv G5, G1 ⊆ G6(BAR_B)), gap table by class, new proposition: a cap pi_bar < 1 on alternative promotion probability gives liminf share >= 1 - pi_bar; counterexamples incl. zero gap for model-based e-process gates (prop:supermart). Phase 15 Plan C ~50/100 (10:40 UTC).
 - 2026-12-20: WP6.15 reproduced (byte-identical summary; 28/28 table cells). 6.16 status recorded. R05 registered (c1241fc) and started: W1 imposed on HZ/CR/WSR/SMT/P5r at T >= 64, B = 6 (500 tasks, 1 worker, ~3.4 GB free).
+- 2026-12-20: WP6.19-6.21 on 192 stored adversarial cells: symmetric chains' evidence-bar price is entirely the latest-win part (M1 gap 0 in 97/97); boundary/asymmetric chains' is mostly early promotion (mean share 0.74-1.0); evidence-free promotion by RB-DP => certified positive M1 gap in 28/28; asymmetric BAR1 gap zero in 38/52. R05 running (~15/500 at 11:01 UTC).

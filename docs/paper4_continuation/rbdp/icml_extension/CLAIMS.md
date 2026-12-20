@@ -62,3 +62,4 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 - 2026-12-20 WP6.6-6.8: proposed claim: explicit finite-horizon evidence-bar gap bound with minimum horizon T*; checked on development sweep (249 cells). Status open (draft, review pending).
 | B9 | Alternative-promotion cap pi_bar < 1 implies liminf_B share of VOI lost >= 1 - pi_bar | WP6B | WP6B_HIERARCHY.md (self-derived) | open |
 - 2026-12-20 WP6.15: evidence-ablation numbers in app:evablation reproduced exactly from stored stage A/B rows.
+- 2026-12-20 WP6.19: mechanism finding (dev evidence): evidence-bar price on symmetric chains = no-promotion-after-loss; on asymmetric/boundary chains = early promotion. Not in paper; fresh grid needed before use.
