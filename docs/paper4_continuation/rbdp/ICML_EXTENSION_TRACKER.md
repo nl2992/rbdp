@@ -142,7 +142,7 @@ against named architectures only.
 6C evidence-free promotion:
 - [x] 6.15 reproduce E1, W1, M2, LW (summarize.py byte-identical; 28/28 tab:evrules cells match)  - [~] 6.16 ≥1 observed label for both (B ≤ 6 complete; B = 8 mSPRT and P5r only)  - [~] 6.17 ≥1 observed win for both (R05 running: 500 tasks)
 - [ ] 6.18 does the theoretical gap persist  - [~] 6.19 early promotion vs later acquisition decomposition (WP6C_DECOMPOSITION.md; dev evidence)
-- [~] 6.20 c > 0, k > 0 (dev evidence; fresh grid pending)  - [~] 6.21 asymmetric chains (dev evidence; fresh grid pending).
+- [x] 6.20 c > 0, k > 0 (R18 fresh 120 cells: sym M1 gap never positive, certified 0 in 29/36; evidence-free ⇒ M1 gap > 0 in all)  - [x] 6.21 asymmetric chains (R18: BAR1 free in 65/97; early share 0.55–0.73, pooled 0.65, below the registered 0.7: prediction P3 failed).
 Target: Δ_G(B,T) ≥ f(B,T,r,g,α,c,k) > 0 on a stated region; ideally liminf_B Δ_G / VOI_A > 0 for a practical class.
 
 ## WP7. Generalising the lattice (P2)
@@ -236,3 +236,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP5.2 done (R17 outcome). P5r costs Γ + Π_R; Π_R/Γ 1.1–7.9 and Π_R/VOI_A 0.18–0.67 on all 16 anti-persistent cells; Π_R = Γ = 0 on persistent/independent chains; P5r risk ≤ α everywhere. R05 430/500.
 - 2026-12-20: WP4.3 done (R16 outcome): sparse envelope under 1 h / 3 GB is B≤12 at T≤256 on both chains and B=16 at T=128 on the anti-persistent chain; B=16 persistent times out, B=16 T=256 anti-persistent hits memory. G=401 halves U-L on the persistent chain at T=128. 4.4–4.11 set to [~].
 - 2026-12-20: WP6.20–6.21: R18 registered (f4e69a2) and running: fresh 240-cell grid (seeds 70000+), part A all-positive costs, part B asymmetric; four pre-stated predictions from the dev evidence. Runner RNG-patch recursion fixed before any result (5aa4664). R05 ~435/500.
+- 2026-12-20: WP6.20–6.21 done (R18 outcome, 240 fresh cells, 0 assertion failures). P2 holds 23/23; P1 holds with 7 unresolved brackets; P4 holds pooled; P3 FAILS (asym early share 0.59/0.55 in part B, pooled 0.65 < 0.7). The dev estimate 0.74–1.0 is replaced by 0.55–0.73.
