@@ -28,3 +28,30 @@ x_y ∈ L_{n−1}.
 The full multi-step programme with K-outcome emissions and the adaptive (polytope) null; those are WP7.6–7.13.
 
 Output: `results/icml_extension/wp7_categorical.json`.
+
+## Amendment (2026-12-20, after 40 of 720 instances, before any analysis)
+Vertex enumeration over all constraint subsets is infeasible at K = 5: C(30, 9) is about 1.4e7 subsets per point.
+Method (b) is now basic-solution enumeration, which is the same LP optimality characterisation. An optimal split has
+every w_y at a breakpoint of V_y except at most one coordinate, and the equality constraint fixes that one. It
+shares no code with the slope merge. The 12-point limit for K = 5 is dropped. The run restarts from scratch, and
+the first 40 instances (0 mismatches, 0 off-lattice) are not used.
+Second implementation fix, also before any results: L_n is now built as a sumset one coordinate at a time. This is
+the same set; the K-fold product would have needed up to 65^5 terms at d = 8, n = 3.
+
+## Outcome (2026-12-20)
+- 360 instances ran. 360 more were skipped as registered, because K > d leaves no strictly positive p with
+  denominator d.
+- 10,540 evaluation points: 0 value mismatches between the slope merge and the basic-solution LP, and 0 breakpoints
+  outside L_n.
+- Output: `results/icml_extension/wp7_categorical.json`.
+
+Reading:
+- 7.1: the infimal-convolution step holds for a fixed K-outcome law, and the argument above is the proof.
+- 7.2: the candidate set is L_n = Σ_y p_y L_{n−1}.
+- 7.3: it lies in d^{−n}Z, so |L_n| ≤ d^n + 1 for any K, with d the common denominator of p. For K = 2, p = (1/2, 1/2)
+  this is the dyadic lattice of `thm:lattice`.
+- 7.4: the exact query update is the slope merge.
+- 7.5: this checks the one-step lemma for K = 3, 4, 5. The full multi-step programme with K-outcome labels is not
+  run.
+- The minimum with the no-query branch and the hull add no breakpoints (app:lattice step iv), so the induction
+  carries over; the self-derived step is pending the 3.15 review.

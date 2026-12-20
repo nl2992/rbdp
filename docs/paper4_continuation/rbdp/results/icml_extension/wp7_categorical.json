@@ -1,0 +1,9 @@
+{
+ "instances": 360,
+ "skipped_K_gt_d": 360,
+ "value_mismatch": [],
+ "off_lattice": [],
+ "points": 10540,
+ "n_value_mismatch": 0,
+ "n_off_lattice": 0
+}

@@ -9,8 +9,11 @@ rng = random.Random(20261224)
 
 def lattice(p, n):
     L = {F(0), F(1)}
-    for _ in range(n):
-        L = {sum(pi * x for pi, x in zip(p, xs)) for xs in itertools.product(sorted(L), repeat=len(p))}
+    for _ in range(n):  # sumset one coordinate at a time (deduplicated), same set as the K-fold product
+        S = {F(0)}
+        for pi in p:
+            S = {s + pi * x for s in S for x in L}
+        L = S
     return L
 
 
@@ -64,23 +67,18 @@ def solve(A, b):
 
 
 def lp_G(p, fs, w):
-    """min sum_y p_y t_y s.t. t_y >= piece_j(w_y) for each linear piece, sum p_y w_y = w, 0 <= w_y <= 1; vertices."""
-    K = len(p); nv = 2 * K  # variables w_1..w_K, t_1..t_K
-    A, b = [], []  # rows a.x <= b
-    for y, (pts, v) in enumerate(fs):
-        for i in range(len(pts) - 1):
-            s = (v[i + 1] - v[i]) / (pts[i + 1] - pts[i]); c0 = v[i] - s * pts[i]
-            r = [F(0)] * nv; r[y] = s; r[K + y] = F(-1); A.append(r); b.append(-c0)  # s w - t <= -c0
-        r = [F(0)] * nv; r[y] = F(1); A.append(r); b.append(F(1))
-        r = [F(0)] * nv; r[y] = F(-1); A.append(r); b.append(F(0))
-    eq = [pi for pi in p] + [F(0)] * K
-    best = None
-    for S in itertools.combinations(range(len(A)), nv - 1):
-        x = solve([A[i] for i in S] + [eq], [b[i] for i in S] + [w])
-        if x is None or any(sum(a * xi for a, xi in zip(A[i], x)) > b[i] for i in range(len(A))):
-            continue
-        val = sum(pi * x[K + y] for y, pi in enumerate(p))
-        best = val if best is None or val < best else best
+    """Exact LP optimum by basic-solution enumeration: an optimal split has every w_y at a breakpoint of V_y except at
+    most one free coordinate, which the constraint sum_y p_y w_y = w then fixes. Shares no code with merge()."""
+    K, best = len(p), None
+    for free in range(K):
+        others = [y for y in range(K) if y != free]
+        for xs in itertools.product(*[fs[y][0] for y in others]):
+            rest = w - sum(p[y] * x for y, x in zip(others, xs))
+            wf = rest / p[free]
+            if not 0 <= wf <= 1:
+                continue
+            val = p[free] * ev(fs[free], wf) + sum(p[y] * ev(fs[y], x) for y, x in zip(others, xs))
+            best = val if best is None or val < best else best
     return best
 
 
@@ -100,8 +98,6 @@ for K, d, n in itertools.product((3, 4, 5), (2, 3, 4, 8), (1, 2, 3)):
         Gm = lambda w: ev((bp, val), w)  # noqa: E731
         ws = [F(j, d ** n) for j in range(d ** n + 1)] if K * d ** n <= 300 else [F(j, d ** n) for j in rng.sample(range(d ** n + 1), 25)]
         ws += [F(rng.randint(1, 997), 997) for _ in range(3)]
-        if K >= 5:
-            ws = ws[:12]
         for w in ws:
             res["points"] += 1
             g = lp_G(p, fs, w)
