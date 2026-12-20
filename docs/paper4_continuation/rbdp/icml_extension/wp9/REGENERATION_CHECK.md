@@ -112,3 +112,8 @@ tables beyond the regenerated JSONs.
    - primary_stats "family" gives [−1.194, −0.087].
    Each comes from a different bootstrap run. Fix: print the primary_stats interval in the table cell, or note that
    the table uses the stage-4 bootstrap. No conclusion changes: every interval excludes 0.
+- Stream domain split (Section 7), from the 44 chain ids of the panel files. Every count matches the paper:
+  - 23 texts: T 10, L 6, L2 2, E 5.
+  - 5 proteins: S 2, S2 1, S3 2.
+  - 4 geysers: D 2, F 2.
+  - 12 challenger-wins streams: A 10, plus covtype and electricity.
