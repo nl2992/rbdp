@@ -258,3 +258,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: 9.9 closed: the per-number source map (REGENERATION_CHECK.md) replaces the uninformative global audit, and the approved fixes are in the paper. R09b 5 cells done.
 - 2026-12-20: R09b done: 8/10 solved, 2 failures kept (B=8, T=128: one over the 8 GB cap, one empty-message error at 6.3 GB, likely an OS memory kill). Trend rule holds at η=9/10 for B≤6. Δ_G(opt)=Δ_G(all) everywhere; fixed schedules leave 8–35% of VOI at η=9/10. 'Both large' at η=9/10, B=6, T∈{64,128}: all four classes reached. Memory freed; 6.16 at B=8 can be registered next.
 - 2026-12-20: R23 registered (200bcba) and started: E1 and W1 head-to-head at B=8, T=128 on the 31/32 datasets with stored Phase 13 rows (CR, WSR, SMT, best, mSPRT; HZ excluded for memory).
+- 2026-12-20: R23 amended by user decision: E1 (label rule) only; W1 at B=8 dropped (not run). Restarted at 10/63 E1 tasks done, no W1 started.
