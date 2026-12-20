@@ -1,0 +1,1460 @@
+{
+ "seed": 20261221,
+ "registration": "R22",
+ "script_sha256": "e963bed53e79d412729b2371f26e86755b108f03ded38fbbf4563c57389a42b7",
+ "cells": [
+  {
+   "cell": {
+    "T": "4",
+    "B": "0",
+    "t01": "3/20",
+    "t10": "3/4",
+    "e0": "9/20",
+    "e1": "3/5",
+    "prior": "0",
+    "c": "0",
+    "k": "0",
+    "alpha": "1/10"
+   },
+   "ref_s": 0.0046901702880859375,
+   "causal": {
+    "L_ref": 1.8972225,
+    "U_ref": 1.8972225,
+    "L": 1.8972225000000003,
+    "U": 1.8972225000000003,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "iid": {
+    "L_ref": 1.8972225,
+    "U_ref": 1.8972225,
+    "L": 1.8972225000000003,
+    "U": 1.8972225000000003,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "kind": "Z",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "5",
+    "B": "0",
+    "t01": "17/20",
+    "t10": "17/20",
+    "e0": "1/5",
+    "e1": "3/5",
+    "prior": "0",
+    "c": "1/100",
+    "k": "0",
+    "alpha": "1/4"
+   },
+   "ref_s": 0.004342079162597656,
+   "causal": {
+    "L_ref": 2.076194,
+    "U_ref": 2.076194,
+    "L": 2.0761939999999997,
+    "U": 2.0761939999999997,
+    "risk_causal": 0.25,
+    "risk_iid": 0.25
+   },
+   "iid": {
+    "L_ref": 2.076194,
+    "U_ref": 2.076194,
+    "L": 2.0761939999999997,
+    "U": 2.0761939999999997,
+    "risk_causal": 0.25,
+    "risk_iid": 0.25
+   },
+   "kind": "Z",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "6",
+    "B": "0",
+    "t01": "3/20",
+    "t10": "3/10",
+    "e0": "7/20",
+    "e1": "13/20",
+    "prior": "1/2",
+    "c": "1/100",
+    "k": "0",
+    "alpha": "1/20"
+   },
+   "ref_s": 0.004626274108886719,
+   "causal": {
+    "L_ref": 2.75941951640625,
+    "U_ref": 2.75941951640625,
+    "L": 2.75941951640625,
+    "U": 2.75941951640625,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "iid": {
+    "L_ref": 2.75941951640625,
+    "U_ref": 2.75941951640625,
+    "L": 2.75941951640625,
+    "U": 2.75941951640625,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "kind": "Z",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "5",
+    "B": "0",
+    "t01": "2/5",
+    "t10": "1/20",
+    "e0": "1/20",
+    "e1": "3/4",
+    "prior": "1/2",
+    "c": "0",
+    "k": "0",
+    "alpha": "1/7"
+   },
+   "ref_s": 0.004021883010864258,
+   "causal": {
+    "L_ref": 2.889385814732143,
+    "U_ref": 2.889385814732143,
+    "L": 2.8893858147321425,
+    "U": 2.8893858147321425,
+    "risk_causal": 0.14285714285714285,
+    "risk_iid": 0.14285714285714285
+   },
+   "iid": {
+    "L_ref": 2.889385814732143,
+    "U_ref": 2.889385814732143,
+    "L": 2.8893858147321425,
+    "U": 2.8893858147321425,
+    "risk_causal": 0.14285714285714285,
+    "risk_iid": 0.14285714285714285
+   },
+   "kind": "Z",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "6",
+    "B": "0",
+    "t01": "1/4",
+    "t10": "1/2",
+    "e0": "3/20",
+    "e1": "3/5",
+    "prior": "0",
+    "c": "1/100",
+    "k": "1/20",
+    "alpha": "3/20"
+   },
+   "ref_s": 0.00442194938659668,
+   "causal": {
+    "L_ref": 1.75001220703125,
+    "U_ref": 1.75001220703125,
+    "L": 1.7500122070312496,
+    "U": 1.7500122070312496,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "iid": {
+    "L_ref": 1.75001220703125,
+    "U_ref": 1.75001220703125,
+    "L": 1.7500122070312496,
+    "U": 1.7500122070312496,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "kind": "Z",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "6",
+    "B": "0",
+    "t01": "1/2",
+    "t10": "3/10",
+    "e0": "1/4",
+    "e1": "17/20",
+    "prior": "1/3",
+    "c": "1/100",
+    "k": "0",
+    "alpha": "1/7"
+   },
+   "ref_s": 0.005093097686767578,
+   "causal": {
+    "L_ref": 3.504466285714286,
+    "U_ref": 3.504466285714286,
+    "L": 3.504466285714285,
+    "U": 3.5044662857142854,
+    "risk_causal": 0.14285714285714285,
+    "risk_iid": 0.14285714285714285
+   },
+   "iid": {
+    "L_ref": 3.504466285714286,
+    "U_ref": 3.504466285714286,
+    "L": 3.504466285714285,
+    "U": 3.5044662857142854,
+    "risk_causal": 0.14285714285714285,
+    "risk_iid": 0.14285714285714285
+   },
+   "kind": "Z",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "7",
+    "B": "0",
+    "t01": "9/10",
+    "t10": "9/10",
+    "e0": "1/10",
+    "e1": "11/20",
+    "prior": "0",
+    "c": "1/100",
+    "k": "1/20",
+    "alpha": "1/10"
+   },
+   "ref_s": 0.005045890808105469,
+   "causal": {
+    "L_ref": 2.39597152,
+    "U_ref": 2.39597152,
+    "L": 2.3959715200000002,
+    "U": 2.3959715200000002,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "iid": {
+    "L_ref": 2.39597152,
+    "U_ref": 2.39597152,
+    "L": 2.3959715200000002,
+    "U": 2.3959715200000002,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "kind": "Z",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "4",
+    "B": "0",
+    "t01": "19/20",
+    "t10": "3/4",
+    "e0": "1/5",
+    "e1": "17/20",
+    "prior": "0",
+    "c": "0",
+    "k": "0",
+    "alpha": "3/20"
+   },
+   "ref_s": 0.0032608509063720703,
+   "causal": {
+    "L_ref": 2.215,
+    "U_ref": 2.215,
+    "L": 2.215,
+    "U": 2.215,
+    "risk_causal": 0.15,
+    "risk_iid": 0.15
+   },
+   "iid": {
+    "L_ref": 2.215,
+    "U_ref": 2.215,
+    "L": 2.215,
+    "U": 2.215,
+    "risk_causal": 0.15,
+    "risk_iid": 0.15
+   },
+   "kind": "Z",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "6",
+    "B": "1",
+    "t01": "2/5",
+    "t10": "1/10",
+    "e0": "2/5",
+    "e1": "7/10",
+    "prior": "1/3",
+    "c": "1/100",
+    "k": "1/20",
+    "alpha": "1/10"
+   },
+   "ref_s": 0.018229961395263672,
+   "causal": {
+    "L_ref": 3.557185,
+    "U_ref": 3.557185,
+    "L": 3.557185,
+    "U": 3.5571850000000005,
+    "risk_causal": 0.1,
+    "risk_iid": 0.1
+   },
+   "iid": {
+    "L_ref": 3.557185,
+    "U_ref": 3.557185,
+    "L": 3.557185,
+    "U": 3.5571850000000005,
+    "risk_causal": 0.1,
+    "risk_iid": 0.1
+   },
+   "kind": "X",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "6",
+    "B": "1",
+    "t01": "17/20",
+    "t10": "3/10",
+    "e0": "1/10",
+    "e1": "3/4",
+    "prior": "1/2",
+    "c": "0",
+    "k": "0",
+    "alpha": "1/7"
+   },
+   "ref_s": 0.01726698875427246,
+   "causal": {
+    "L_ref": 3.3592018334263383,
+    "U_ref": 3.359201833426339,
+    "L": 3.359201833426339,
+    "U": 3.359201833426339,
+    "risk_causal": 0.14285714285714285,
+    "risk_iid": 0.14285714285714285
+   },
+   "iid": {
+    "L_ref": 3.3592018334263383,
+    "U_ref": 3.359201833426339,
+    "L": 3.359201833426339,
+    "U": 3.359201833426339,
+    "risk_causal": 0.14285714285714285,
+    "risk_iid": 0.14285714285714285
+   },
+   "kind": "X",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "6",
+    "B": "1",
+    "t01": "13/20",
+    "t10": "1/5",
+    "e0": "1/10",
+    "e1": "3/5",
+    "prior": "1/3",
+    "c": "0",
+    "k": "0",
+    "alpha": "1/7"
+   },
+   "ref_s": 0.01608419418334961,
+   "causal": {
+    "L_ref": 2.8560557968749984,
+    "U_ref": 2.856055796875,
+    "L": 2.856055796875,
+    "U": 2.856055796875,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "iid": {
+    "L_ref": 2.8560557968749984,
+    "U_ref": 2.856055796875,
+    "L": 2.856055796875,
+    "U": 2.856055796875,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "kind": "X",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "6",
+    "B": "1",
+    "t01": "7/20",
+    "t10": "13/20",
+    "e0": "7/20",
+    "e1": "19/20",
+    "prior": "1/3",
+    "c": "0",
+    "k": "0",
+    "alpha": "1/20"
+   },
+   "ref_s": 0.014188051223754883,
+   "causal": {
+    "L_ref": 3.324,
+    "U_ref": 3.324,
+    "L": 3.324,
+    "U": 3.324,
+    "risk_causal": 0.05,
+    "risk_iid": 0.05
+   },
+   "iid": {
+    "L_ref": 3.324,
+    "U_ref": 3.324,
+    "L": 3.324,
+    "U": 3.324,
+    "risk_causal": 0.05,
+    "risk_iid": 0.05
+   },
+   "kind": "X",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "6",
+    "B": "1",
+    "t01": "17/20",
+    "t10": "3/4",
+    "e0": "3/10",
+    "e1": "3/4",
+    "prior": "1/3",
+    "c": "0",
+    "k": "1/20",
+    "alpha": "1/7"
+   },
+   "ref_s": 0.01704692840576172,
+   "causal": {
+    "L_ref": 3.197296571428571,
+    "U_ref": 3.1972965714285713,
+    "L": 3.1972965714285717,
+    "U": 3.1972965714285717,
+    "risk_causal": 0.14285714285714285,
+    "risk_iid": 0.14285714285714285
+   },
+   "iid": {
+    "L_ref": 3.197296571428571,
+    "U_ref": 3.1972965714285713,
+    "L": 3.1972965714285717,
+    "U": 3.1972965714285717,
+    "risk_causal": 0.14285714285714285,
+    "risk_iid": 0.14285714285714285
+   },
+   "kind": "X",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "7",
+    "B": "1",
+    "t01": "1/10",
+    "t10": "1/5",
+    "e0": "1/10",
+    "e1": "11/20",
+    "prior": "1/2",
+    "c": "1/100",
+    "k": "1/20",
+    "alpha": "1/4"
+   },
+   "ref_s": 0.027833223342895508,
+   "causal": {
+    "L_ref": 1.9105879974999997,
+    "U_ref": 1.9105879975,
+    "L": 1.9105879975000002,
+    "U": 1.9105879975000002,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "iid": {
+    "L_ref": 1.9105879974999997,
+    "U_ref": 1.9105879975,
+    "L": 1.9105879975000002,
+    "U": 1.9105879975000002,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "kind": "X",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "7",
+    "B": "2",
+    "t01": "13/20",
+    "t10": "3/20",
+    "e0": "2/5",
+    "e1": "19/20",
+    "prior": "1/3",
+    "c": "0",
+    "k": "0",
+    "alpha": "1/10"
+   },
+   "ref_s": 0.13289117813110352,
+   "causal": {
+    "L_ref": 4.915923302513329,
+    "U_ref": 4.915923302513334,
+    "L": 4.915923302513333,
+    "U": 4.915923302513333,
+    "risk_causal": 0.1,
+    "risk_iid": 0.1
+   },
+   "iid": {
+    "L_ref": 4.915923302513329,
+    "U_ref": 4.915923302513334,
+    "L": 4.915923302513333,
+    "U": 4.915923302513333,
+    "risk_causal": 0.1,
+    "risk_iid": 0.1
+   },
+   "kind": "X",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "7",
+    "B": "2",
+    "t01": "3/10",
+    "t10": "3/20",
+    "e0": "3/20",
+    "e1": "3/4",
+    "prior": "0",
+    "c": "1/100",
+    "k": "1/20",
+    "alpha": "3/20"
+   },
+   "ref_s": 0.15653514862060547,
+   "causal": {
+    "L_ref": 3.2678429591240614,
+    "U_ref": 3.2678429591240623,
+    "L": 3.267842959124062,
+    "U": 3.267842959124062,
+    "risk_causal": 0.15000000000000002,
+    "risk_iid": 0.15000000000000002
+   },
+   "iid": {
+    "L_ref": 3.2678429591240614,
+    "U_ref": 3.2678429591240623,
+    "L": 3.267842959124062,
+    "U": 3.267842959124062,
+    "risk_causal": 0.15000000000000002,
+    "risk_iid": 0.15000000000000002
+   },
+   "kind": "X",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "7",
+    "B": "2",
+    "t01": "19/20",
+    "t10": "7/10",
+    "e0": "2/5",
+    "e1": "13/20",
+    "prior": "1/3",
+    "c": "1/100",
+    "k": "1/20",
+    "alpha": "1/20"
+   },
+   "ref_s": 0.13243889808654785,
+   "causal": {
+    "L_ref": 3.8018591564062483,
+    "U_ref": 3.80185915640625,
+    "L": 3.8018591564062505,
+    "U": 3.8018591564062505,
+    "risk_causal": 0.05,
+    "risk_iid": 0.05
+   },
+   "iid": {
+    "L_ref": 3.8018591564062483,
+    "U_ref": 3.80185915640625,
+    "L": 3.8018591564062505,
+    "U": 3.8018591564062505,
+    "risk_causal": 0.05,
+    "risk_iid": 0.05
+   },
+   "kind": "X",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "7",
+    "B": "2",
+    "t01": "17/20",
+    "t10": "7/20",
+    "e0": "7/20",
+    "e1": "3/5",
+    "prior": "0",
+    "c": "1/100",
+    "k": "1/20",
+    "alpha": "1/10"
+   },
+   "ref_s": 0.13057208061218262,
+   "causal": {
+    "L_ref": 3.680278079999999,
+    "U_ref": 3.68027808,
+    "L": 3.68027808,
+    "U": 3.6802780800000003,
+    "risk_causal": 0.1,
+    "risk_iid": 0.1
+   },
+   "iid": {
+    "L_ref": 3.680278079999999,
+    "U_ref": 3.68027808,
+    "L": 3.68027808,
+    "U": 3.6802780800000003,
+    "risk_causal": 0.1,
+    "risk_iid": 0.1
+   },
+   "kind": "X",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "5",
+    "B": "2",
+    "t01": "7/10",
+    "t10": "7/10",
+    "e0": "1/4",
+    "e1": "9/20",
+    "prior": "1/2",
+    "c": "0",
+    "k": "1/20",
+    "alpha": "3/20"
+   },
+   "ref_error": "Traceback (most recent call last):\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/rbdp/icml_extension/wp3_gate.py\", line 68, in run\n    ref = gamma_cell(cell[\"T\"], cell[\"B\"], 1, cell[\"t01\"], cell[\"t10\"], cell[\"e0\"], cell[\"e1\"],\n                     cell[\"prior\"], cell[\"c\"], cell[\"k\"], cell[\"alpha\"])  # fmt: skip\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 121, in gamma_cell\n    config, model = make(T, B, d, t01, t10, e0, e1, prior, c, k, alpha)\n                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 47, in make\n    model = RegimeModel(\n        transition01=F(t01),\n    ...<3 lines>...\n        prior1=F(prior),\n    )\nValueError: emissions must straddle 1/2 and lie strictly inside (0,1)\n",
+   "kind": "N",
+   "fails": [
+    "ref_error"
+   ]
+  },
+  {
+   "cell": {
+    "T": "6",
+    "B": "3",
+    "t01": "1/2",
+    "t10": "11/20",
+    "e0": "3/10",
+    "e1": "2/5",
+    "prior": "1/2",
+    "c": "1/100",
+    "k": "0",
+    "alpha": "1/10"
+   },
+   "ref_error": "Traceback (most recent call last):\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/rbdp/icml_extension/wp3_gate.py\", line 68, in run\n    ref = gamma_cell(cell[\"T\"], cell[\"B\"], 1, cell[\"t01\"], cell[\"t10\"], cell[\"e0\"], cell[\"e1\"],\n                     cell[\"prior\"], cell[\"c\"], cell[\"k\"], cell[\"alpha\"])  # fmt: skip\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 121, in gamma_cell\n    config, model = make(T, B, d, t01, t10, e0, e1, prior, c, k, alpha)\n                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 47, in make\n    model = RegimeModel(\n        transition01=F(t01),\n    ...<3 lines>...\n        prior1=F(prior),\n    )\nValueError: emissions must straddle 1/2 and lie strictly inside (0,1)\n",
+   "kind": "N",
+   "fails": [
+    "ref_error"
+   ]
+  },
+  {
+   "cell": {
+    "T": "4",
+    "B": "1",
+    "t01": "2/5",
+    "t10": "4/5",
+    "e0": "3/10",
+    "e1": "3/10",
+    "prior": "1/3",
+    "c": "0",
+    "k": "1/20",
+    "alpha": "1/4"
+   },
+   "ref_error": "Traceback (most recent call last):\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/rbdp/icml_extension/wp3_gate.py\", line 68, in run\n    ref = gamma_cell(cell[\"T\"], cell[\"B\"], 1, cell[\"t01\"], cell[\"t10\"], cell[\"e0\"], cell[\"e1\"],\n                     cell[\"prior\"], cell[\"c\"], cell[\"k\"], cell[\"alpha\"])  # fmt: skip\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 121, in gamma_cell\n    config, model = make(T, B, d, t01, t10, e0, e1, prior, c, k, alpha)\n                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 47, in make\n    model = RegimeModel(\n        transition01=F(t01),\n    ...<3 lines>...\n        prior1=F(prior),\n    )\nValueError: emissions must straddle 1/2 and lie strictly inside (0,1)\n",
+   "kind": "N",
+   "fails": [
+    "ref_error"
+   ]
+  },
+  {
+   "cell": {
+    "T": "7",
+    "B": "3",
+    "t01": "13/20",
+    "t10": "4/5",
+    "e0": "1/20",
+    "e1": "3/10",
+    "prior": "0",
+    "c": "0",
+    "k": "1/20",
+    "alpha": "1/4"
+   },
+   "ref_error": "Traceback (most recent call last):\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/rbdp/icml_extension/wp3_gate.py\", line 68, in run\n    ref = gamma_cell(cell[\"T\"], cell[\"B\"], 1, cell[\"t01\"], cell[\"t10\"], cell[\"e0\"], cell[\"e1\"],\n                     cell[\"prior\"], cell[\"c\"], cell[\"k\"], cell[\"alpha\"])  # fmt: skip\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 121, in gamma_cell\n    config, model = make(T, B, d, t01, t10, e0, e1, prior, c, k, alpha)\n                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 47, in make\n    model = RegimeModel(\n        transition01=F(t01),\n    ...<3 lines>...\n        prior1=F(prior),\n    )\nValueError: emissions must straddle 1/2 and lie strictly inside (0,1)\n",
+   "kind": "N",
+   "fails": [
+    "ref_error"
+   ]
+  },
+  {
+   "cell": {
+    "T": "4",
+    "B": "1",
+    "t01": "13/20",
+    "t10": "17/20",
+    "e0": "2/5",
+    "e1": "1/2",
+    "prior": "1/3",
+    "c": "1/100",
+    "k": "0",
+    "alpha": "1/20"
+   },
+   "ref_error": "Traceback (most recent call last):\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/rbdp/icml_extension/wp3_gate.py\", line 68, in run\n    ref = gamma_cell(cell[\"T\"], cell[\"B\"], 1, cell[\"t01\"], cell[\"t10\"], cell[\"e0\"], cell[\"e1\"],\n                     cell[\"prior\"], cell[\"c\"], cell[\"k\"], cell[\"alpha\"])  # fmt: skip\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 121, in gamma_cell\n    config, model = make(T, B, d, t01, t10, e0, e1, prior, c, k, alpha)\n                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 47, in make\n    model = RegimeModel(\n        transition01=F(t01),\n    ...<3 lines>...\n        prior1=F(prior),\n    )\nValueError: emissions must straddle 1/2 and lie strictly inside (0,1)\n",
+   "kind": "N",
+   "fails": [
+    "ref_error"
+   ]
+  },
+  {
+   "cell": {
+    "T": "4",
+    "B": "3",
+    "t01": "3/10",
+    "t10": "3/10",
+    "e0": "3/10",
+    "e1": "1/10",
+    "prior": "1/3",
+    "c": "1/100",
+    "k": "1/20",
+    "alpha": "3/20"
+   },
+   "ref_error": "Traceback (most recent call last):\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/rbdp/icml_extension/wp3_gate.py\", line 68, in run\n    ref = gamma_cell(cell[\"T\"], cell[\"B\"], 1, cell[\"t01\"], cell[\"t10\"], cell[\"e0\"], cell[\"e1\"],\n                     cell[\"prior\"], cell[\"c\"], cell[\"k\"], cell[\"alpha\"])  # fmt: skip\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 121, in gamma_cell\n    config, model = make(T, B, d, t01, t10, e0, e1, prior, c, k, alpha)\n                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 47, in make\n    model = RegimeModel(\n        transition01=F(t01),\n    ...<3 lines>...\n        prior1=F(prior),\n    )\nValueError: emissions must straddle 1/2 and lie strictly inside (0,1)\n",
+   "kind": "N",
+   "fails": [
+    "ref_error"
+   ]
+  },
+  {
+   "cell": {
+    "T": "7",
+    "B": "1",
+    "t01": "1/2",
+    "t10": "1/20",
+    "e0": "3/20",
+    "e1": "1/5",
+    "prior": "1/3",
+    "c": "1/100",
+    "k": "1/20",
+    "alpha": "3/20"
+   },
+   "ref_error": "Traceback (most recent call last):\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/rbdp/icml_extension/wp3_gate.py\", line 68, in run\n    ref = gamma_cell(cell[\"T\"], cell[\"B\"], 1, cell[\"t01\"], cell[\"t10\"], cell[\"e0\"], cell[\"e1\"],\n                     cell[\"prior\"], cell[\"c\"], cell[\"k\"], cell[\"alpha\"])  # fmt: skip\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 121, in gamma_cell\n    config, model = make(T, B, d, t01, t10, e0, e1, prior, c, k, alpha)\n                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 47, in make\n    model = RegimeModel(\n        transition01=F(t01),\n    ...<3 lines>...\n        prior1=F(prior),\n    )\nValueError: emissions must straddle 1/2 and lie strictly inside (0,1)\n",
+   "kind": "N",
+   "fails": [
+    "ref_error"
+   ]
+  },
+  {
+   "cell": {
+    "T": "5",
+    "B": "3",
+    "t01": "1/5",
+    "t10": "11/20",
+    "e0": "1/2",
+    "e1": "1/20",
+    "prior": "0",
+    "c": "0",
+    "k": "1/20",
+    "alpha": "1/20"
+   },
+   "ref_error": "Traceback (most recent call last):\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/rbdp/icml_extension/wp3_gate.py\", line 68, in run\n    ref = gamma_cell(cell[\"T\"], cell[\"B\"], 1, cell[\"t01\"], cell[\"t10\"], cell[\"e0\"], cell[\"e1\"],\n                     cell[\"prior\"], cell[\"c\"], cell[\"k\"], cell[\"alpha\"])  # fmt: skip\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 121, in gamma_cell\n    config, model = make(T, B, d, t01, t10, e0, e1, prior, c, k, alpha)\n                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 47, in make\n    model = RegimeModel(\n        transition01=F(t01),\n    ...<3 lines>...\n        prior1=F(prior),\n    )\nValueError: emissions must straddle 1/2 and lie strictly inside (0,1)\n",
+   "kind": "N",
+   "fails": [
+    "ref_error"
+   ]
+  },
+  {
+   "cell": {
+    "T": "5",
+    "B": "1",
+    "t01": "4/5",
+    "t10": "9/10",
+    "e0": "3/10",
+    "e1": "1/5",
+    "prior": "1/2",
+    "c": "1/100",
+    "k": "1/20",
+    "alpha": "1/10"
+   },
+   "ref_error": "Traceback (most recent call last):\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/rbdp/icml_extension/wp3_gate.py\", line 68, in run\n    ref = gamma_cell(cell[\"T\"], cell[\"B\"], 1, cell[\"t01\"], cell[\"t10\"], cell[\"e0\"], cell[\"e1\"],\n                     cell[\"prior\"], cell[\"c\"], cell[\"k\"], cell[\"alpha\"])  # fmt: skip\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 121, in gamma_cell\n    config, model = make(T, B, d, t01, t10, e0, e1, prior, c, k, alpha)\n                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 47, in make\n    model = RegimeModel(\n        transition01=F(t01),\n    ...<3 lines>...\n        prior1=F(prior),\n    )\nValueError: emissions must straddle 1/2 and lie strictly inside (0,1)\n",
+   "kind": "N",
+   "fails": [
+    "ref_error"
+   ]
+  },
+  {
+   "cell": {
+    "T": "6",
+    "B": "3",
+    "t01": "1/5",
+    "t10": "19/20",
+    "e0": "9/20",
+    "e1": "1/10",
+    "prior": "1/2",
+    "c": "0",
+    "k": "1/20",
+    "alpha": "1/20"
+   },
+   "ref_error": "Traceback (most recent call last):\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/rbdp/icml_extension/wp3_gate.py\", line 68, in run\n    ref = gamma_cell(cell[\"T\"], cell[\"B\"], 1, cell[\"t01\"], cell[\"t10\"], cell[\"e0\"], cell[\"e1\"],\n                     cell[\"prior\"], cell[\"c\"], cell[\"k\"], cell[\"alpha\"])  # fmt: skip\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 121, in gamma_cell\n    config, model = make(T, B, d, t01, t10, e0, e1, prior, c, k, alpha)\n                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/nigelli/Desktop/Research/ICML/repos/rbdp-v3/scripts/paper4_continuation/theory_C/gamma_lib.py\", line 47, in make\n    model = RegimeModel(\n        transition01=F(t01),\n    ...<3 lines>...\n        prior1=F(prior),\n    )\nValueError: emissions must straddle 1/2 and lie strictly inside (0,1)\n",
+   "kind": "N",
+   "fails": [
+    "ref_error"
+   ]
+  },
+  {
+   "cell": {
+    "T": "5",
+    "B": "1",
+    "t01": "9/10",
+    "t10": "19/20",
+    "e0": "3/10",
+    "e1": "11/20",
+    "prior": "1/2",
+    "c": "0",
+    "k": "1/20",
+    "alpha": "1/3"
+   },
+   "ref_s": 0.010493040084838867,
+   "causal": {
+    "L_ref": 2.1058671484375,
+    "U_ref": 2.1058671484375,
+    "L": 2.1058671484375,
+    "U": 2.1058671484375,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "iid": {
+    "L_ref": 2.1058671484375,
+    "U_ref": 2.1058671484375,
+    "L": 2.1058671484375,
+    "U": 2.1058671484375,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "kind": "P",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "5",
+    "B": "2",
+    "t01": "1/4",
+    "t10": "11/20",
+    "e0": "3/20",
+    "e1": "7/10",
+    "prior": "1/2",
+    "c": "1/100",
+    "k": "0",
+    "alpha": "1/3"
+   },
+   "ref_s": 0.027380943298339844,
+   "causal": {
+    "L_ref": 1.6351479999999996,
+    "U_ref": 1.635148,
+    "L": 1.6351479999999996,
+    "U": 1.635148,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "iid": {
+    "L_ref": 1.6351479999999996,
+    "U_ref": 1.635148,
+    "L": 1.6351479999999996,
+    "U": 1.635148,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "kind": "P",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "5",
+    "B": "1",
+    "t01": "1/10",
+    "t10": "1/20",
+    "e0": "1/5",
+    "e1": "3/5",
+    "prior": "1/2",
+    "c": "1/100",
+    "k": "1/20",
+    "alpha": "1/2"
+   },
+   "ref_s": 0.009991884231567383,
+   "causal": {
+    "L_ref": 2.1231775625,
+    "U_ref": 2.1231775625,
+    "L": 2.1231775625,
+    "U": 2.1231775625,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "iid": {
+    "L_ref": 2.1231775625,
+    "U_ref": 2.1231775625,
+    "L": 2.1231775625,
+    "U": 2.1231775625,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "kind": "P",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "7",
+    "B": "2",
+    "t01": "9/20",
+    "t10": "4/5",
+    "e0": "3/20",
+    "e1": "3/4",
+    "prior": "2/3",
+    "c": "0",
+    "k": "1/20",
+    "alpha": "1/2"
+   },
+   "ref_s": 0.1277298927307129,
+   "causal": {
+    "L_ref": 2.5251977539062467,
+    "U_ref": 2.52519775390625,
+    "L": 2.5251977539062493,
+    "U": 2.52519775390625,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "iid": {
+    "L_ref": 2.5251977539062467,
+    "U_ref": 2.52519775390625,
+    "L": 2.5251977539062493,
+    "U": 2.52519775390625,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "kind": "P",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "4",
+    "B": "3",
+    "t01": "11/20",
+    "t10": "1/4",
+    "e0": "3/20",
+    "e1": "13/20",
+    "prior": "1/2",
+    "c": "0",
+    "k": "0",
+    "alpha": "3/4"
+   },
+   "ref_s": 0.018456220626831055,
+   "causal": {
+    "L_ref": 1.9116700812499998,
+    "U_ref": 1.91167008125,
+    "L": 1.91167008125,
+    "U": 1.91167008125,
+    "risk_causal": 0.75,
+    "risk_iid": 0.75
+   },
+   "iid": {
+    "L_ref": 1.9116700812499998,
+    "U_ref": 1.91167008125,
+    "L": 1.91167008125,
+    "U": 1.91167008125,
+    "risk_causal": 0.75,
+    "risk_iid": 0.75
+   },
+   "kind": "P",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "5",
+    "B": "2",
+    "t01": "1/10",
+    "t10": "17/20",
+    "e0": "7/20",
+    "e1": "13/20",
+    "prior": "1/2",
+    "c": "0",
+    "k": "1/20",
+    "alpha": "3/4"
+   },
+   "ref_s": 0.02646493911743164,
+   "causal": {
+    "L_ref": 1.914127421874999,
+    "U_ref": 1.914127421875,
+    "L": 1.9141274218749997,
+    "U": 1.9141274218749997,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "iid": {
+    "L_ref": 1.914127421874999,
+    "U_ref": 1.914127421875,
+    "L": 1.9141274218749997,
+    "U": 1.9141274218749997,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "kind": "P",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "4",
+    "B": "2",
+    "t01": "11/20",
+    "t10": "3/20",
+    "e0": "1/20",
+    "e1": "3/4",
+    "prior": "2/3",
+    "c": "0",
+    "k": "0",
+    "alpha": "3/4"
+   },
+   "ref_s": 0.013479948043823242,
+   "causal": {
+    "L_ref": 1.7951824999999997,
+    "U_ref": 1.7951825,
+    "L": 1.7951825000000001,
+    "U": 1.7951825,
+    "risk_causal": 0.75,
+    "risk_iid": 0.75
+   },
+   "iid": {
+    "L_ref": 1.7951824999999997,
+    "U_ref": 1.7951825,
+    "L": 1.7951825000000001,
+    "U": 1.7951825,
+    "risk_causal": 0.75,
+    "risk_iid": 0.75
+   },
+   "kind": "P",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "7",
+    "B": "3",
+    "t01": "9/10",
+    "t10": "1/5",
+    "e0": "1/4",
+    "e1": "7/10",
+    "prior": "2/3",
+    "c": "0",
+    "k": "0",
+    "alpha": "1/2"
+   },
+   "ref_s": 0.36896777153015137,
+   "causal": {
+    "L_ref": 3.4529958624999915,
+    "U_ref": 3.4529958625,
+    "L": 3.4529958625,
+    "U": 3.4529958625,
+    "risk_causal": 0.5,
+    "risk_iid": 0.5
+   },
+   "iid": {
+    "L_ref": 3.4529958624999915,
+    "U_ref": 3.4529958625,
+    "L": 3.4529958625,
+    "U": 3.4529958625,
+    "risk_causal": 0.5,
+    "risk_iid": 0.5
+   },
+   "kind": "P",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "5",
+    "B": "1",
+    "t01": "1/20",
+    "t10": "3/4",
+    "e0": "1/10",
+    "e1": "7/10",
+    "prior": "1/2",
+    "c": "0",
+    "k": "1/20",
+    "alpha": "1/3"
+   },
+   "ref_s": 0.010213136672973633,
+   "causal": {
+    "L_ref": 0.753104,
+    "U_ref": 0.753104,
+    "L": 0.753104,
+    "U": 0.753104,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "iid": {
+    "L_ref": 0.753104,
+    "U_ref": 0.753104,
+    "L": 0.753104,
+    "U": 0.753104,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "kind": "P",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "5",
+    "B": "1",
+    "t01": "7/10",
+    "t10": "1/2",
+    "e0": "9/20",
+    "e1": "4/5",
+    "prior": "1/2",
+    "c": "0",
+    "k": "1/20",
+    "alpha": "3/4"
+   },
+   "ref_s": 0.010879993438720703,
+   "causal": {
+    "L_ref": 2.1400328,
+    "U_ref": 2.1400328,
+    "L": 2.1400327999999997,
+    "U": 2.1400328,
+    "risk_causal": 0.75,
+    "risk_iid": 0.75
+   },
+   "iid": {
+    "L_ref": 2.1400328,
+    "U_ref": 2.1400328,
+    "L": 2.1400327999999997,
+    "U": 2.1400328,
+    "risk_causal": 0.75,
+    "risk_iid": 0.75
+   },
+   "kind": "P",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "4",
+    "B": "3",
+    "t01": "3/4",
+    "t10": "3/10",
+    "e0": "9/20",
+    "e1": "17/20",
+    "prior": "1/2",
+    "c": "0",
+    "k": "0",
+    "alpha": "7/17"
+   },
+   "ref_s": 0.017889976501464844,
+   "causal": {
+    "L_ref": 2.0878074411764684,
+    "U_ref": 2.0878074411764707,
+    "L": 2.08780744117647,
+    "U": 2.0878074411764707,
+    "risk_causal": 0.411764705882353,
+    "risk_iid": 0.411764705882353
+   },
+   "iid": {
+    "L_ref": 2.0878074411764684,
+    "U_ref": 2.0878074411764707,
+    "L": 2.08780744117647,
+    "U": 2.0878074411764707,
+    "risk_causal": 0.411764705882353,
+    "risk_iid": 0.411764705882353
+   },
+   "kind": "O",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "5",
+    "B": "1",
+    "t01": "9/20",
+    "t10": "1/4",
+    "e0": "9/20",
+    "e1": "4/5",
+    "prior": "1/3",
+    "c": "0",
+    "k": "0",
+    "alpha": "3/11"
+   },
+   "ref_s": 0.010952234268188477,
+   "causal": {
+    "L_ref": 2.8336712886363635,
+    "U_ref": 2.8336712886363635,
+    "L": 2.8336712886363635,
+    "U": 2.8336712886363635,
+    "risk_causal": 0.2727272727272727,
+    "risk_iid": 0.2727272727272727
+   },
+   "iid": {
+    "L_ref": 2.8336712886363635,
+    "U_ref": 2.8336712886363635,
+    "L": 2.8336712886363635,
+    "U": 2.8336712886363635,
+    "risk_causal": 0.2727272727272727,
+    "risk_iid": 0.2727272727272727
+   },
+   "kind": "O",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "7",
+    "B": "3",
+    "t01": "1/5",
+    "t10": "1/20",
+    "e0": "3/20",
+    "e1": "13/20",
+    "prior": "0",
+    "c": "1/100",
+    "k": "0",
+    "alpha": "3/11"
+   },
+   "ref_s": 0.3814699649810791,
+   "causal": {
+    "L_ref": 2.7028656194513467,
+    "U_ref": 2.7028656194513494,
+    "L": 2.7028656194513494,
+    "U": 2.7028656194513494,
+    "risk_causal": 0.2727272727272727,
+    "risk_iid": 0.2727272727272727
+   },
+   "iid": {
+    "L_ref": 2.7028656194513467,
+    "U_ref": 2.7028656194513494,
+    "L": 2.7028656194513494,
+    "U": 2.7028656194513494,
+    "risk_causal": 0.2727272727272727,
+    "risk_iid": 0.2727272727272727
+   },
+   "kind": "O",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "6",
+    "B": "3",
+    "t01": "13/20",
+    "t10": "9/20",
+    "e0": "3/20",
+    "e1": "3/5",
+    "prior": "1/3",
+    "c": "0",
+    "k": "1/20",
+    "alpha": "3/11"
+   },
+   "ref_s": 0.14007282257080078,
+   "causal": {
+    "L_ref": 2.5059917249999946,
+    "U_ref": 2.505991725,
+    "L": 2.5059917249999994,
+    "U": 2.5059917249999994,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "iid": {
+    "L_ref": 2.5059917249999946,
+    "U_ref": 2.505991725,
+    "L": 2.5059917249999994,
+    "U": 2.5059917249999994,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "kind": "O",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "4",
+    "B": "2",
+    "t01": "1/2",
+    "t10": "17/20",
+    "e0": "2/5",
+    "e1": "11/20",
+    "prior": "1/3",
+    "c": "0",
+    "k": "0",
+    "alpha": "2/9"
+   },
+   "ref_s": 0.012480735778808594,
+   "causal": {
+    "L_ref": 1.8236409374999996,
+    "U_ref": 1.8236409375,
+    "L": 1.8236409375,
+    "U": 1.8236409375,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "iid": {
+    "L_ref": 1.8236409374999996,
+    "U_ref": 1.8236409375,
+    "L": 1.8236409375,
+    "U": 1.8236409375,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "kind": "O",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "5",
+    "B": "1",
+    "t01": "7/20",
+    "t10": "1/20",
+    "e0": "1/10",
+    "e1": "19/20",
+    "prior": "0",
+    "c": "0",
+    "k": "1/20",
+    "alpha": "3/11"
+   },
+   "ref_s": 0.010868072509765625,
+   "causal": {
+    "L_ref": 2.527051854545454,
+    "U_ref": 2.5270518545454546,
+    "L": 2.527051854545454,
+    "U": 2.527051854545454,
+    "risk_causal": 0.2727272727272727,
+    "risk_iid": 0.2727272727272727
+   },
+   "iid": {
+    "L_ref": 2.527051854545454,
+    "U_ref": 2.5270518545454546,
+    "L": 2.527051854545454,
+    "U": 2.527051854545454,
+    "risk_causal": 0.2727272727272727,
+    "risk_iid": 0.2727272727272727
+   },
+   "kind": "O",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "7",
+    "B": "1",
+    "t01": "13/20",
+    "t10": "1/10",
+    "e0": "1/4",
+    "e1": "3/5",
+    "prior": "1/3",
+    "c": "0",
+    "k": "0",
+    "alpha": "2/9"
+   },
+   "ref_s": 0.02968287467956543,
+   "causal": {
+    "L_ref": 3.666904231770832,
+    "U_ref": 3.6669042317708334,
+    "L": 3.666904231770833,
+    "U": 3.6669042317708334,
+    "risk_causal": 0.2222222222222222,
+    "risk_iid": 0.2222222222222222
+   },
+   "iid": {
+    "L_ref": 3.666904231770832,
+    "U_ref": 3.6669042317708334,
+    "L": 3.666904231770833,
+    "U": 3.6669042317708334,
+    "risk_causal": 0.2222222222222222,
+    "risk_iid": 0.2222222222222222
+   },
+   "kind": "O",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "5",
+    "B": "1",
+    "t01": "3/20",
+    "t10": "13/20",
+    "e0": "1/4",
+    "e1": "3/4",
+    "prior": "0",
+    "c": "1/100",
+    "k": "0",
+    "alpha": "7/17"
+   },
+   "ref_s": 0.00984811782836914,
+   "causal": {
+    "L_ref": 1.69532,
+    "U_ref": 1.69532,
+    "L": 1.69532,
+    "U": 1.69532,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "iid": {
+    "L_ref": 1.69532,
+    "U_ref": 1.69532,
+    "L": 1.69532,
+    "U": 1.69532,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "kind": "O",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "4",
+    "B": "2",
+    "t01": "1/4",
+    "t10": "1/20",
+    "e0": "1/5",
+    "e1": "17/20",
+    "prior": "0",
+    "c": "0",
+    "k": "0",
+    "alpha": "5/13"
+   },
+   "ref_s": 0.01380610466003418,
+   "causal": {
+    "L_ref": 1.6766930841346148,
+    "U_ref": 1.6766930841346155,
+    "L": 1.6766930841346153,
+    "U": 1.6766930841346155,
+    "risk_causal": 0.3846153846153846,
+    "risk_iid": 0.3846153846153846
+   },
+   "iid": {
+    "L_ref": 1.6766930841346148,
+    "U_ref": 1.6766930841346155,
+    "L": 1.6766930841346153,
+    "U": 1.6766930841346155,
+    "risk_causal": 0.3846153846153846,
+    "risk_iid": 0.3846153846153846
+   },
+   "kind": "O",
+   "fails": []
+  },
+  {
+   "cell": {
+    "T": "5",
+    "B": "1",
+    "t01": "1/5",
+    "t10": "9/10",
+    "e0": "7/20",
+    "e1": "17/20",
+    "prior": "1/2",
+    "c": "0",
+    "k": "1/20",
+    "alpha": "2/9"
+   },
+   "ref_s": 0.010204792022705078,
+   "causal": {
+    "L_ref": 2.1900825,
+    "U_ref": 2.1900825,
+    "L": 2.1900824999999995,
+    "U": 2.1900825,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "iid": {
+    "L_ref": 2.1900825,
+    "U_ref": 2.1900825,
+    "L": 2.1900824999999995,
+    "U": 2.1900825,
+    "risk_causal": 0.0,
+    "risk_iid": 0.0
+   },
+   "kind": "O",
+   "fails": []
+  }
+ ],
+ "summary": {
+  "Z": {},
+  "X": {},
+  "N": {
+   "ref_error": 10
+  },
+  "P": {},
+  "O": {}
+ }
+}

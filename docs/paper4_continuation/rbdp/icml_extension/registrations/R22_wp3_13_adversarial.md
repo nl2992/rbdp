@@ -19,3 +19,22 @@ Every other parameter is drawn as in R01's generic group.
 Pass counts per kind and criterion. Reference refusals are kept as failures. The automaton case "impossible
 admission states" belongs to the evidence code (R03) and is not in this run.
 Runner: `icml_extension/wp3_adversarial.py`. Output: `results/icml_extension/wp3_adversarial_R22.json`.
+
+## Outcome (2026-12-20)
+38/38 in-domain cells pass C1–C4 in both modes. Max |U_RB − U_ref| by kind: Z (B = 0) 4.4e-16, X (label
+exhaustion) 8.9e-16, P (blind randomisation, α up to 3/4) 2.2e-16, O (off-grid α) 4.4e-16.
+
+N (alternative inside the null), 10 cells: both codes refuse the input. The reference raises "emissions must straddle
+1/2", and RB-DP's `RBDPConfig` raises the same check. C5 could not be evaluated. These are kept as 10 reference
+failures.
+- The model assumes e0 < 1/2 < e1 (the paper's setup), so this case lies outside the stated domain. The codes enforce
+  that by validation, not by returning C0.
+- Whether the theorems extend to e1 ≤ 1/2 is not tested here. The case is outside the paper's claims.
+
+Status: 3.13 stays [~]. One case is untested: automata with impossible admission states. Covered cases: Sources:
+- R01: beliefs 0/1, deterministic transitions, ties, α = 1/64.
+- R02: rational caps.
+- R22: B = 0, exhaustion, blind randomisation, off-grid α.
+- R03: evidence automata.
+- Domain-excluded and enforced by validation: alternatives incompatible with the null.
+- Not covered: automata with impossible admission states. Neither R03 nor its generator mentions them.
