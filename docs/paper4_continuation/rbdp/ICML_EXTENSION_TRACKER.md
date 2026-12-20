@@ -44,13 +44,13 @@ Priority order (user's recommendation): WP0 → WP1, WP3, WP6 (P0) → WP2 → W
 - [ ] 1.2 Wider search: multi-environment MDPs, multi-objective reachability, robust chance constraints, parametric
   LP, partially observable stochastic games.
 - [ ] 1.3 Forward and backward citation search from the five closest papers.
-- [ ] 1.4 Does any work give a breakpoint set independent of the planning model and horizon?
+- [~] 1.4 Does any work give a breakpoint set independent of the planning model and horizon?
 - [ ] 1.5 Does an existing theorem imply our lattice as a special case?
 - [ ] 1.6 Work with distinct laws for objective and constraint.
 - [ ] 1.7 Is the minimal-supermartingale result a direct consequence of a Snell-envelope or game-theoretic
   probability theorem?
 1B theorem-level comparison matrix (output `icml_extension/NOVELTY_MATRIX.md`):
-- [ ] 1.8 One column per close prior work over the fields: objective law; constraint law; constraint quantity;
+- [~] 1.8 One column per close prior work (`icml_extension/NOVELTY_MATRIX.md`: Boutilier & Lu and Ho et al. checked; 12 pending) over the fields: objective law; constraint law; constraint quantity;
   information acquisition; constraint-state update; value convex in risk budget; breakpoints known in advance;
   dependence of risk grid on belief; certified bounds; link to anytime-valid testing.
 - [ ] 1.9 Equation and theorem numbers for every cell.
@@ -174,3 +174,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 ## Log
 
 - 2026-12-20: WP0 complete (tag, branch, tracker, registry, evidence designation, registration protocol, fallback).
+- 2026-12-20: WP1 started. Boutilier & Lu (UAI 2016) read in full: PWLC in budget is theirs (Thm 4), useful budget levels are instance- and horizon-dependent (Sec. 3, Prop. 2). Ho et al. (UAI 2024) read: expected-cost recursive constraint, no budget-structure result. Recorded in NOVELTY_MATRIX.md.
