@@ -65,14 +65,14 @@ decision and evidence-restriction results. Gate: we can say exactly why the clos
 2A moving-breakpoint counterexample (output `icml_extension/wp2/`):
 - [x] 2.1 Keep the existing exact rational counterexample.
 - [x] 2.2 Fully specified two-state HMM realising G(w) = g1·min(w, p) inside the promotion problem.
-- [x] 2.3 Prove an interval of beliefs gives uncountably many breakpoint locations.
-- [x] 2.4 Explain why no universal finite risk grid is exact for the same-law formulation.
+- [~] 2.3 Prove an interval of beliefs gives uncountably many breakpoint locations.
+- [~] 2.4 Explain why no universal finite risk grid is exact for the same-law formulation.
 - [x] 2.5 Contrast directly with Theorem `thm:lattice`. (2.1-2.5, 2.8: icml_extension/wp2/WP2A_MOVING_BREAKPOINT.md)
 2B the four structural assumptions (belief-dependent null weights; robust objective; multiple outcomes; non-binary
 terminal risk charges):
 - [ ] 2.6 Reproduce all four in exact rational arithmetic.
 - [ ] 2.7 Each violates only the intended assumption.
-- [x] 2.8 The bad breakpoint survives randomisation and convexification.
+- [~] 2.8 The bad breakpoint survives randomisation and convexification. (H1 only; H2-H4 open)
 - [ ] 2.9 Smallest counterexample per assumption.
 - [ ] 2.10 Separate "outside our lattice" from "no instance-independent finite representation exists".
 Target: a structural separation proposition (same-law breakpoints move with the belief; ours lie in a finite set
@@ -199,6 +199,7 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: R04 outcome: draft thm:evidence2(1) gate bound holds in 332 checks against the independent strategy-tree LP (both the win and the new loss-allowed versions), 13 tight; 0 errors. 6.5 done; 6.4 audited.
 - 2026-12-20: WP6.6-6.8: explicit finite-T bound Delta_1(T) >= alpha[Bv1(1-r^L)^2 - A1] (T >= BL+1, under E.8); on 249 certified sweep cells it is positive everywhere and equal to the exact gap at the median; one cell exceeds the bracket's lower end by 7.2e-9 but lies inside the bracket (kept). T* = 5-33 rounds for B <= 8, r <= 0.4, g = 0.5. Phase 15 Plan C ~49/100 (10:20 UTC).
 - 2026-12-20: WP6B (6.9-6.14) written: G1-G7 definitions, inclusion chain G3 ⊆ G4 ⊆ G5 ⊆ G6(BAR1) ⊆ G7 (G2 ⊆ conv G5, G1 ⊆ G6(BAR_B)), gap table by class, new proposition: a cap pi_bar < 1 on alternative promotion probability gives liminf share >= 1 - pi_bar; counterexamples incl. zero gap for model-based e-process gates (prop:supermart). Phase 15 Plan C ~50/100 (10:40 UTC).
-- 2026-12-20: WP6.15 reproduced (byte-identical summary; 28/28 table cells). 6.16 status recorded. R05 registered (c1241fc) and started: W1 imposed on HZ/CR/WSR/SMT/P5r at T >= 64, B = 6 (500 tasks, 1 worker, ~3.4 GB free).
+- 2026-12-20: WP6.15 reproduced (byte-identical summary; 28/28 table cells). 6.16 status recorded. R05 registered (c1241fc) and started: W1 imposed on HZ/CR/WSR/SMT at T >= 64 (P5r under W1 is not produced by this pipeline: summarize.py computes P5r only for E1 and LW), B = 6 (500 tasks, 1 worker, ~3.4 GB free).
 - 2026-12-20: WP6.19-6.21 on 192 stored adversarial cells: symmetric chains' evidence-bar price is entirely the latest-win part (M1 gap 0 in 97/97); boundary/asymmetric chains' is mostly early promotion (mean share 0.74-1.0); evidence-free promotion by RB-DP => certified positive M1 gap in 28/28; asymmetric BAR1 gap zero in 38/52. R05 running (~15/500 at 11:01 UTC).
 - 2026-12-20: WP2A: explicit two-state HMM (T=2, B=1) where the same-law value's hull vertex is exactly p(beta1) = 1/5 + 3 beta1/5 for every beta1 in (1/5, 1/2) (300/300 exact checks), while the adaptive null on the same instance keeps vertices in D_1 (309/309). R05 at ~40/500.
+- 2026-12-20: corrections: 2.3/2.4 to [~] (self-derived, pending 3.15 review); 2.8 to [~] (H1 only). R05 cost: 400 T-part tasks + 100 H-part tasks (not ~40) at ~131 s, ~7 h total; HZ at (128, 6, 0.1) may finish partial (LW@H left 39/100), to be reported as n of 100.
