@@ -133,13 +133,26 @@ the only slack (`cor:sandwich`). F10 risk-to-go/α is a test supermartingale (`p
   stage. RB-DP inherits this for the risk recursion (`lem:risk`: supremum of a linear function of p over [0,q]).
   Not read in full in this audit; the inheritance is standard and already credited in the paper.
 
+## Santana, Thiébaux & Williams, RAO* (AAAI 2016) — checked 2026-12-20 (proceedings PDF supplied by the user)
+
+- F1/F2 one finite-horizon POMDP for reward and constraint (Def. 2).
+- F3 execution risk: probability of entering a constraint-violating state over the execution, er(b_0|π) ≤ Δ
+  (Eq. 13); safe-prior belief and observation law on non-violating paths (Eqs. 10–11).
+- F5 recursion er(b_k|π) = r_b(b_k) + (1 − r_b(b_k)) Σ_o Pr^sa(o | π(b_k), b_k) er(b_{k+1}|π) (Eq. 12); the
+  child bound propagated forward divides by the observation probability and subtracts the siblings' risks
+  (Eqs. 14–15). The split weights are the model's observation probabilities under the current belief.
+- F6–F8 no convexity or breakpoint result; risk bounds are propagated numerically with an admissible heuristic.
+- Policies: optimal deterministic policies (Section 4); Lemma 2, risk-based pruning is sound.
+- F9 none beyond optimality of the search on termination. F10 none.
+- Verdict: RAO*'s Eq. 12 is the same-law split whose weights move with the belief. It is the concrete
+  constrained-planning instance of the WP2 moving-breakpoint counterexample, and the right reference for 2.5.
+
 ## Pending (citation-level only so far)
 
 | Paper | Status | Note to check |
 |---|---|---|
 | Isom, Meyn & Braatz (AAAI 2008) | checked 2026-12-01 (earlier) | constraint value as a second vector over the belief simplex; re-record equation numbers |
 | Kim et al. (IJCAI 2011) | checked 2026-12-01 (earlier) | point-based CPOMDP; approximate; re-record numbers |
-| Santana et al. RAO* (AAAI 2016) | ? (AAAI and MIT hosts block automated fetch; ask the user for the PDF) | chance constraint under one model; how risk is allocated to children |
 | Ganguly et al. (2025) | ? | robust constrained MDP; not located by search yet |
 | Snell envelope / game-theoretic probability (Shafer–Vovk; Ramdas et al. 2023) | ? | task 1.7: is `prop:supermart` an instance of the Snell envelope of the promotion indicator under the null class? |
 | Nitinawarat, Atia & Veeravalli (2013) | ? | controlled sensing; not located by search yet |
