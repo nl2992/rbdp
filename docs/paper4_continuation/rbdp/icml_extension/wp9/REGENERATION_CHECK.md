@@ -75,3 +75,10 @@ Still to compare: REAL_CHAINS.md-sourced replay rows (main.tex 351, 354, 555) an
     14.0%, 2.1% and 3.9% over HZ, CR, WSR and SMT.
   - Price of safety 0.023; ratio 0.587/0.0228 ≈ 26.
   All match.
+- "Repaired i.i.d. planner at longer horizons" (appendix), against `phase14/summary.md` (G = 201 blocks):
+  - The four RB-DP − P5r_lex intervals match: −0.039 [−0.073, −0.009], −0.035 [−0.084, 0.008],
+    −0.318 [−0.810, −0.015] and −0.462 [−1.012, −0.073].
+  - The largest G = 401 − G = 201 shift in RB-DP's held-out cost is 0.0249, within the stated "at most 0.025", and
+    all four intervals cover 0.
+  - Unrepaired P5 breaks the budget on 11, 15, 23 and 24 datasets, at most 20α.
+  All match.

@@ -87,3 +87,4 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 - 2026-12-20 WP9.9 (checked): tab:envelope and the app:grid paragraph reproduce; app:grid medians use the upper-middle convention (n=40).
 - 2026-12-20 WP9.9 (checked): tab:largeB reproduces except one rounding slip (Γ 1.328 -> 1.327 at η=9/10, B=12), pending the user's go-ahead.
 - 2026-12-20 WP9.9 (checked): appendix primary and pooled comparison numbers reproduce from primary_stats.json.
+- 2026-12-20 WP9.9 (checked): P5r longer-horizon numbers (4 intervals, 0.025 grid shift, 11-24 datasets up to 20α) reproduce from phase14/summary.md.
