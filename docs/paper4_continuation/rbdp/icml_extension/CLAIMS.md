@@ -55,3 +55,4 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 - 2026-12-20 WP3.6-3.8: `cor:finite`, `cor:sandwich` self-audited against code; no breaking gap; float tolerance now stated. Status open pending 3.15.
 - 2026-12-20 WP3.9: `prop:supermart` self-audited; no breaking gap; status open pending 3.15.
 - 2026-12-20 WP3.10/R03: `thm:evlattice` self-audited; 170 fresh cells match the strategy-tree LP to 1.3e-15 with 0 off-lattice breakpoints. Numerical support; status open pending 3.15.
+- 2026-12-20 WP3.11: complexity of the DP checked against code; evaluation-cost bound added (counting argument, checked).

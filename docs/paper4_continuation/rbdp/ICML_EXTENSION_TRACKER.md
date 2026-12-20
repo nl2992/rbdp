@@ -91,7 +91,7 @@ Build on `PROOF_REVIEW.md`; do not repeat it. Output `icml_extension/wp3/`.
 - [~] 3.8 (self-audit: holds; float tolerance stated in app proof) Extracted-policy upper bound and exact risk evaluation
 - [~] 3.9 (self-audit WP3_9_SUPERMART_AUDIT.md: holds; timing of M_t at promotion clarified in statement) Minimal certifying supermartingale proposition
 - [~] 3.10 (self-audit WP3_10_EVIDENCE_AUDIT.md: holds; R03 170/170 fresh cells pass; review 3.15 outstanding) Evidence-automaton lattice extension
-- [ ] 3.11 Complexity bounds
+- [x] 3.11 (WP3_11_COMPLEXITY_AUDIT.md; DP bound checked against code; evaluation bound added to app proof of cor:sandwich) Complexity bounds
 - [ ] 3.12 General-budget evidence separation theorems (WP6)
 - [~] 3.13 (R01: beliefs 0/1, deterministic transitions, ties, alpha=1/64 pass; fully revealing labels pass in R02, 20 cells, though none had a positive restriction price) Adversarial cases: beliefs 0 and 1; zero-probability branches; (near-)deterministic transitions; tied
   continuation values; off-grid α; rational caps with nontrivial denominators; B = 0, 1, label exhaustion; alternatives
@@ -193,3 +193,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP3.6-3.8 self-audit against the code: off-grid interpolation, belief-interpolation lower bound and extracted-policy upper bound hold; lattice mode uses N = d*2^B and reports L from the same DP (valid by cor:finite). Stated in the sandwich proof that risk is evaluated in double precision (max excess over alpha 3e-17 in R01) with a root-mixture repair.
 - 2026-12-20: WP3.9 self-audit of prop:supermart (a)-(c) and the gate corollary: holds; statement now says M_t = 1 after (not from) the first promotion.
 - 2026-12-20: R03 outcome: 170/170 fresh evidence-automaton cells pass (DP = LP to 1.3e-15; 0 off-lattice in 8,886 rows; rule binds in 54, cap in 37, both in 16; solver bracket and executed-policy checks pass on 30 cells). Registration miscounted 200; corrected in the outcome. Phase 15 Plan C ~46/100 (09:25 UTC); Plan A stalled.
+- 2026-12-20: WP3.11: DP cost O(T B G N log N) confirmed against the code (argsort in the slope merge); added the exact-evaluation bound (B+1)(N+1) sum_t sum_k C(t-1,k) 2^k, polynomial in T for fixed B. WP3 remaining: 3.12 (with WP6), 3.14 residual, 3.15 user review.
