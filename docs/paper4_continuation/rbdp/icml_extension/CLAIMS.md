@@ -57,3 +57,4 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 - 2026-12-20 WP3.10/R03: `thm:evlattice` self-audited; 170 fresh cells match the strategy-tree LP to 1.3e-15 with 0 off-lattice breakpoints. Numerical support; status open pending 3.15.
 - 2026-12-20 WP3.11: complexity of the DP checked against code; evaluation-cost bound added (counting argument, checked).
 - 2026-12-20 WP6.1: draft theorems evidence2/evidence3 (B-claims, not in paper) re-derived; algebra checked symbolically; open: order of limits in evidence3(1). Status open.
+- 2026-12-20 WP6.3: evidence3(1) order-of-limits gap closed by a finite-L conditional lemma (self-derived, numerically checked). Status open pending review.

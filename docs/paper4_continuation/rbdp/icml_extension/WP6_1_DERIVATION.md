@@ -44,3 +44,31 @@ A1 − A2 = v1 − κ(B − 2)v1 − κ r²/(1 − r²);  (E.8)/(1 − r²) ⇔ 
 6.1: re-derived, no error found; one open point (6.3, order of limits / finite-L bound). 6.2: posterior and
 likelihood-ratio bounds re-derived (ξ recursion, a|x_i| ≤ κ, D_m ≤ (1 + κ)^{m−1}); the earlier
 `exact_validation.py` checks of 400,000 patterns remain the numerical support.
+
+## WP6.3: finite-L replacement for the limit-law step in thm:evidence3(1) (2026-12-20)
+
+The draft takes T → ∞, then L → ∞, and applies Wald to asymptotically independent pairs. A conditional bound at
+finite L removes the need for independence and for the limit law.
+
+**Lemma (conditional win probability).** Let L be even with r^L ≤ 1 − r, and put ε = r^L a/(1 − r) (≤ a). Before the
+first label of every pair the spin mean x0 satisfies |x0| ≤ r^L ξ ≤ ε, since ξ ≤ a/(1 − r) and the pair starts L
+rounds after the last released label. Given the whole past, the bet label wins with probability at least
+p_L = (1 + λ_L)/2, where λ_L = g r²(1 − r^L/(1 − r)).
+*Proof.* ψ_+(x) = (x + a)/(1 + a x) is increasing, so ψ_+(x0) ≥ (a − ε)/(1 − aε) ≥ a − ε when ε ≤ a. After a win
+the second label is two rounds later, at spin mean r²ψ_+(x0) ≥ r²(a − ε). After a loss it is one round later, at
+−rψ_−(x0) ≥ r(a − ε) ≥ r²(a − ε). The win probability is (1 + a x2)/2 ≥ (1 + g r² − a r² ε)/2 = p_L. ∎
+
+**Consequence.** With f(p) = p log(1 + λ) + (1 − p) log(1 − λ) and λ = g r²,
+γ_L := f(p_L) ≥ λ²/2 − (g r^{L+2}/(2(1 − r))) log((1 + λ)/(1 − λ)).
+log M_k − kγ_L is a submartingale with bounded increments. Optional stopping at N ∧ n, with M < 1 before stopping
+and M ≤ 1 + λ at stopping, followed by monotone convergence, gives E N ≤ log((1 + λ)/α)/γ_L ≤ log(2/α)/γ_L whenever
+γ_L > 0. This holds at every finite L with no independence assumption. Hence
+liminf_T VOI_causal ≥ (B − 2 log(2/α)/γ_L) v1 (1 − r^L)², and letting L → ∞ recovers (B − N_α) v1.
+
+**Checks** (`icml_extension/wp6_3_finiteL.py`, results/icml_extension/wp6_3_finiteL.txt): 3,553,278 (r, g, L, x0)
+points, 0 violations of the win-probability bound (min slack −1.1e-16) and 0 of the log-growth bound. **Kept
+failure:** the first run omitted the condition r^L ≤ 1 − r and found 15,609 violations, all with ε > a. The
+condition is necessary for this proof step; it is the same condition as (E.10).
+
+6.3 status: the order-of-limits gap is closed by this lemma (self-derived; review pending). The written proof of
+thm:evidence3(1) should be replaced by this finite-L version.
