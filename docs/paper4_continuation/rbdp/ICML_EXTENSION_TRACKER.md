@@ -157,10 +157,10 @@ Panel: K ∈ {2,3,4,5}, M ∈ {1,2,4,8}, B ≤ 4, denominators {2,3,4,8,16}, 2�
 
 ## WP8. External validity (P1, conditional)
 
-- [ ] 8.1 dependence from fit-period data only  - [ ] 8.2 prospective prediction of restriction price
-- [ ] 8.3 validate without selecting on realised RB-DP performance  - [ ] 8.4 predicted vs observed by regime
-- [ ] 8.5 leave-one-source-family-out  - [ ] 8.6 fresh datasets if feasible  - [ ] 8.7 stationary / changing /
-  misspecified  - [ ] 8.8 report no-advantage cases  - [ ] 8.9 primary comparison unchanged.
+- [x] 8.1 dependence from fit-period data only (fitted lam)  - [x] 8.2 prospective prediction of restriction price (R15: registered rule FAILS, acc 0.57 vs base 0.81)
+- [x] 8.3 validate without selecting on realised RB-DP performance  - [x] 8.4 predicted vs observed by regime
+- [x] 8.5 leave-one-source-family-out (fixed rule: per-family accuracy)  - [ ] 8.6 fresh datasets if feasible  - [ ] 8.7 stationary / changing /
+  misspecified  - [x] 8.8 report no-advantage cases (80 misses listed)  - [x] 8.9 primary comparison unchanged.
 
 ## WP9. Manuscript rebuild (after results)
 
@@ -215,3 +215,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP7.9: R12 closure: hull(min(f,g), promotion at 1) keeps breakpoints in any finite S (2,000 trials, 0 off-S; 611 crossing vertices of the min, all removed by the hull). With R11 this gives null-determined candidate sets over the whole programme for rational polytope nulls (proof self-derived). Panel 2 at 39/48; R05 at 238/500.
 - 2026-12-20: WP7.10-7.13: R13 growth on 5 nulls, n <= 4: q=1/2 cap gives 2^n+1 (thm:lattice check); q=1/3 cap and uniform categorical fill 3^-n Z; H3 and a 3-vertex K=3 null have denominators 8^n and 4*12^(n-1), sizes 3,837 and 9,877 at n=4. Exact representation holds; size grows like D^B with D set by the null's vertex system.
 - 2026-12-20: WP7.14-7.19: R14 on 72 random nulls (K 2-4, M 1-3): median |C_2| 5-36, max 183; one-vertex nulls stay at d^2+1; vertices drive the tail. WP7 now has exact one-step results (R10, R11), closure (R12), growth (R13, R14); all proofs self-derived, pending 3.15. Panel 2 at 42/48; R05 260/500.
+- 2026-12-20: WP8: R15 prediction of the restriction price from fitted |lambda| >= 0.65 (rule from R08) fails on the 528 settings: acc 0.57 vs base 0.81, Spearman(|lambda|, share) = -0.11. On the panel the price sits at B >= 3 on moderately anti-persistent chains (lambda in [-0.55, -0.21]); 88/384 anti-persistent vs 14/144 persistent settings. Flag: intro phrase 'most of all under strong dependence' needs checking against this. Panel 2 at 45/48; R05 272/500.

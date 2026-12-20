@@ -28,3 +28,26 @@ The rule has no parameter fitted on the panel, so every evaluation below is out 
 - 8.8: every setting with a positive restriction price that the rule misses is listed.
 
 Output: `results/icml_extension/wp8_predict.json`.
+
+## Outcome (2026-12-20): the registered rule fails
+- 528 settings, none excluded. 102 have Δ_G / VOI_I ≥ 1%.
+- The rule |λ| ≥ 0.65 gets accuracy 0.57. Predicting "absent" everywhere gets 0.81.
+- Confusion: 22 TP, 280 TN, 146 FP, 80 FN.
+- Spearman correlation of |λ| with Δ_G / VOI_I: −0.11 overall, −0.22 at B = 3, −0.24 at B = 4.
+
+Where the restriction price is on the panel:
+- By the sign of λ:
+  - anti-persistent chains (λ < 0): 88 of 384 settings;
+  - persistent chains (λ > 0): 14 of 144.
+- The 80 misses all have λ between −0.55 and −0.21 (median −0.39), and all have B ≥ 3 (18 at B = 3, 62 at B = 4).
+- By B: 4 of 176 settings at B = 2, 24 of 176 at B = 3, 74 of 176 at B = 4.
+- By family: positive cases cluster in a few families (E:lang 15, F:geyser 8, screen100 8, the L/L2 language pairs).
+  atlas_v2, sprint_fresh and geyser (D) have none.
+
+Reading (8.2–8.5, 8.8):
+- The synthetic R08 pattern does not transfer. Strong dependence of either sign does not predict the restriction
+  price on fitted chains.
+- On the panel the price is a B ≥ 3 phenomenon, concentrated on moderately anti-persistent chains.
+- B is the strongest single predictor seen here. That was not registered, so it is a description, not a validated
+  prediction.
+- 8.9: the primary comparison is unchanged; this run touches no comparator or cost.
