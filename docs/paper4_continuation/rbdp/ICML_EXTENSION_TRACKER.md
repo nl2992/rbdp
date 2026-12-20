@@ -54,7 +54,7 @@ Priority order (user's recommendation): WP0 → WP1, WP3, WP6 (P0) → WP2 → W
   information acquisition; constraint-state update; value convex in risk budget; breakpoints known in advance;
   dependence of risk grid on belief; certified bounds; link to anytime-valid testing.
 - [x] 1.9 Equation and theorem numbers for every cell.
-- [ ] 1.10 Rewrite the novelty statement: inherited machinery vs our contribution.
+- [x] 1.10 (branch paper: intro 'Formally' paragraph, `prop:supermart` remark, `app:related`, `tab:novelty`) Rewrite the novelty statement: inherited machinery vs our contribution.
 - [ ] 1.11 Adversarial review as a constrained-POMDP specialist.
 Decision rule: no equivalent lattice → keep as principal novelty; implied by a general result → find a stronger
 property (cardinality bound, explicit representation, faster algorithm); large overlap → lead with the statistical
@@ -182,3 +182,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: Ganguly et al. (NeurIPS 2025) and Nitinawarat et al. (TAC 2013) read from user-supplied PDFs: neither has a budget state or breakpoint result.
 - 2026-12-20: Isom et al. and Kim et al. re-recorded with equation numbers. Isom's quickest-detection example is a false-alarm probability constraint under one law: the closest earlier first-action probability constraint. 1.1, 1.8, 1.9 done.
 - 2026-12-20: WP1.4–1.5 verdict: no instance-free breakpoint result in prior work, but the i.i.d. half of the lattice is close to a corollary of Boutilier & Lu's level construction with fixed rational weights. Novelty centres on the adaptive cap and uniformity over beliefs/horizon. Phase 15: Plan C ~41/100 (file growing); Plan A file unchanged since 01:56 UTC (stalled).
+- 2026-12-20: WP1.10 done on the branch's paper: intro now credits Chow & Pavone (threshold state), constrained POMDP planners, Boutilier & Lu (PWLC, instance levels), Fauss et al. (separate laws), and claims (a) null-fixed split weights giving an instance-free lattice with the adaptive cap, (b) the cap as the price of safety, (c) the certificate via the Shafer–Vovk duality. app:related notes the i.i.d. lattice follows from Boutilier & Lu's construction with fixed weights. Body still ends on p. 8.
