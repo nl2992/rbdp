@@ -39,3 +39,7 @@ rerun. Those need a number-by-number comparison.
 - tab:e4 (VOI, repair share, e-gate share, i.i.d.-optimal risk/α): 8/8 rows match `results/e4_baselines.jsonl`.
   Shares are (C0 − cost)/VOI and the e-gate uses `e_best_cost`. The row "asym" is asym(9/10, 2/3).
 Still to compare: REAL_CHAINS.md-sourced replay rows (main.tex 351, 354, 555) and the appendix tables.
+- tab:replay: all 13 rows reproduce from `real_data/results/phase9_replay.jsonl` (P1–P7, P3c, P4c, P5r, never)
+  and `phase11_msprt_replay.jsonl` (P8, P8c). The checks: 100 datasets, 9,525 windows, mean realised cost to 3
+  decimals, paired mean difference to RB-DP, and dataset counts with exact adaptive risk > α (21, 12 and 5 for P3,
+  P4 and P5; 0 elsewhere). The bootstrap intervals were not recomputed.
