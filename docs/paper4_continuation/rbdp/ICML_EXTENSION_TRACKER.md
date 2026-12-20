@@ -119,7 +119,7 @@ appendix; grids win → no computational-dominance claim.
 ## WP5. Mechanism map of the two prices (P1)
 
 Extend `phase13/two_price.py`. Axes: dependence, emission separation, B, T, α, c, k (single-factor sweeps first).
-- [x] 5.1 RB-DP vs exact i.i.d.-optimal (R08)  - [~] 5.2 vs P5r (R17 registered eacd098; running)  - [ ] 5.3 evidence-bar optima  - [ ] 5.4 stake-1 optima
+- [x] 5.1 RB-DP vs exact i.i.d.-optimal (R08)  - [x] 5.2 vs P5r (R17: repair premium Π_R > Γ in 16/16 anti-persistent cells, Π_R/VOI 0.18–0.67; 0 on persistent/independent)  - [ ] 5.3 evidence-bar optima  - [ ] 5.4 stake-1 optima
 - [x] 5.5 contemporary gates (R08, min over 42 calibrated variants)  - [ ] 5.6 adaptive betting schedules  - [ ] 5.7 matched evidence requirements
 - [ ] 5.8 identical post-promotion controller
 - [x] 5.9 Γ vs dependence (R08)  - [x] 5.10 Δ_G vs B and T (R08: 0 at B=1..6, T=16..64 on base chain)  - [~] 5.11–5.14 regime classes (R08: 3 of 4 reached; 'both large' not reached) (both vanish; safety only;
@@ -233,3 +233,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP9.9: stream domain split 23/5/4/12 matches the panel chain ids. Only figure-embedded numbers remain unchecked. R05 414/500.
 - 2026-12-20: WP9.9: six data figures regenerate pixel-identically. Number-check coverage complete; five findings await the user's decision. R05 414/500.
 - 2026-12-20: WP5.2: R17 registered and started (P5r vs RB-DP on the 19 R08 cells, G=401). V_A reproduces R08. First anti-persistent cell (η=2/3): P5r loses 44% of VOI_A where Γ is 0.007. WP4.4–4.11 metrics are covered by Panels 1–3 (to be marked when Panel 3 ends).
+- 2026-12-20: WP5.2 done (R17 outcome). P5r costs Γ + Π_R; Π_R/Γ 1.1–7.9 and Π_R/VOI_A 0.18–0.67 on all 16 anti-persistent cells; Π_R = Γ = 0 on persistent/independent chains; P5r risk ≤ α everywhere. R05 430/500.

@@ -92,3 +92,4 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 - 2026-12-20 WP9.9 (checked): tab:sota64 reproduces from stage4_summary.json; the (128,6,0.1) best-of-all interval should be made identical to the primary paragraph's (pending the user).
 - 2026-12-20 WP9.9 (checked): the 44-stream domain split (23 texts, 5 proteins, 4 geysers, 12 challenger-wins) matches the panel.
 - 2026-12-20 WP9.9 (checked): all six data figures reproduce from their scripts and committed results.
+- 2026-12-20 WP5.2 (checked, R17, 19 in-model cells): repairing the i.i.d.-optimal policy after the fact (P5r) costs more than planning for the adaptive null in every anti-persistent cell (16/16), by 1.1–7.9 times the price of safety and 18–67% of RB-DP's value of information; on persistent and independent chains both are zero. Candidate sentence for the two-prices discussion, pending the user.
