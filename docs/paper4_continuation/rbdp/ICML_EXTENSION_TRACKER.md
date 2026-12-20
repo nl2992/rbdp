@@ -108,7 +108,7 @@ parametric risk-split LP. Reuse `risk_budget_dp.py`, `risk_budget_dp_fast.py`, `
 `evidence_gap_v2/exact_lp.py`. Register the grid first. Common timeout and memory cap fixed in the registration.
 - [x] 4.1 Panel 1, correctness: T ≤ 16, B ≤ 4. (R06: 96/96 pass for dense and sparse vs LP; grids match value, gap up to 0.80)
 - [x] 4.2 Panel 2, matched accuracy: T ≤ 128, B ≤ 8. (R07: sparse certifies <=1e-3 in 30/32 non-trivial cells, median 0.97 s; refine-to-K=64 reaches it in 0/32, median gap 0.084 after 64 s; grids-win false)
-- [ ] 4.3 Panel 3, envelope: selected T ≤ 256, B ≤ 16.
+- [~] 4.3 Panel 3, envelope: selected T ≤ 256, B ≤ 16. (R16 registered 3a45e10; running)
 - [ ] 4.4–4.11 Metrics: wall time, peak RSS, retained breakpoints, states, U − L, risk-cap deviation, relative VOI
   loss vs reference, time/memory to accuracy targets, timeouts and memory failures (kept).
 Axes: T ∈ {4,…,256}; B ∈ {1,2,3,4,6,8,12,16}; α ∈ {0.01,0.05,0.1,0.2}; K ∈ {2,3,4}; persistent / independent /
@@ -219,3 +219,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP9.9 first attempt: a global match of the 180 main-body numbers against all committed result files matched 180/180, but random numbers of the same digit pattern match 89% of the time, so the audit certifies nothing. Kept (wp9_number_audit.py/json). Next: a per-number source map (number -> file -> key). WP8.6/8.7 bookkept. Panel 2 at 45/48; R05 285/500.
 - 2026-12-20: WP9.9 per-number map, first finding: the intro claim 'exact sequence-form solver timed out at 3,600 s with T=16, B=3' (old exact-arithmetic game solver, not re-run) is undercut: the float strategy-tree LP solves that exact cell in 2.3 s, V* = 7.99940725806453 = RB-DP to 1e-14. Write-up icml_extension/wp9/TIMEOUT_CLAIM_CHECK.md; flagged for the user. Panel 2 at 47/48; R05 ~300/500.
 - 2026-12-20: WP4.2 done (R07 outcome). Sparse 48/48 ok, max 22 s / 324 MB; dense 6 memory/timeout failures at B=8; LP memory at T=16, B>=6; refine never certifies 1e-3 on non-trivial cells; grid policies lose up to 0.22% VOI (K=10). Lattice U-L up to 3.8e-3 at T=128 from the belief grid (G=201). Scoring-script lookup fixed before reading results. R05 ~300/500; R09b can start when R05 ends.
+- 2026-12-20: WP4.3: R16 registered and started (sparse, T 128/256, B 8/12/16, eta 0.1/0.75; G=401 at B=8; 3 GB / 1 h caps). First rows: T=256, B=8 in 7-42 s, <= 333 MB. R05 311/500.
