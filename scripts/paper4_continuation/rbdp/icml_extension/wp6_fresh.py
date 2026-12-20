@@ -9,12 +9,13 @@ import counterexample_search as cs  # noqa: E402
 
 OUT = ROOT / "docs/paper4_continuation/rbdp/results/icml_extension/wp6_fresh.jsonl"
 N, SEED0 = 240, 70000
+_DEFAULT_RNG = np.random.default_rng
 
 
 class _RNG:
     """Wraps numpy's Generator so cs.task draws from the fresh seed, with R18's cost and kind overrides."""
     def __init__(self, i):
-        self.g, self.i, self.calls = np.random.default_rng(SEED0 + i), i, 0
+        self.g, self.i, self.calls = _DEFAULT_RNG(SEED0 + i), i, 0
 
     def choice(self, xs):
         self.calls += 1
@@ -32,7 +33,6 @@ class _RNG:
 def one(i):
     orig = cs.np.random.default_rng
     cs.np.random.default_rng = lambda s: _RNG(i)
-    kinds = cs.task.__globals__
     try:
         # Part B forces the asymmetric branch: cs.task picks kind = [...][i % 3]; index 1 is asym.
         j = i if i < 120 else 3 * i + 1
