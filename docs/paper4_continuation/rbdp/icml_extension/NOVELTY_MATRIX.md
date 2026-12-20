@@ -167,10 +167,29 @@ the only slack (`cor:sandwich`). F10 risk-to-go/α is a test supermartingale (`p
 - No finite-horizon exact programme, no label budget, no cost under a separate alternative, no breakpoint result.
   Relevance: closest testing-side precedent for choosing what to observe under error constraints.
 
+## Isom, Meyn & Braatz (AAAI 2008) — re-checked 2026-12-20 (cdn.aaai.org/AAAI/2008/AAAI08-046.pdf)
+
+- One POMDP; constraint on expected (discounted) cumulative cost, E[Σ c] ≤ α for every initial state (Eqs. 4, 6).
+- Example of note: quickest change detection with a false-alarm probability bound p(alarm before change) < α,
+  written as an expected cost under the same Bayesian change-point model. This is the closest earlier
+  "first-action probability" constraint, but under one law, not an adaptive null class.
+- Each value vector carries a pair (objective, constraint) over the belief simplex; exact PWL DP update with
+  pruning picks the best objective vector that meets the constraint (Section "Dynamic programming", vector
+  updates v^{a,z,i}, Eq. 16 belief update). Deterministic policies; no randomisation, no budget-level structure.
+- No breakpoint result in a scalar budget; constraint values live on the belief simplex, not as a state.
+
+## Kim, Lee, Kim & Poupart (IJCAI 2011) — re-checked 2026-12-20 (author copy, cs.uwaterloo.ca/~ppoupart)
+
+- One POMDP; expected cumulative cost budget; shows optimal CPOMDP policies can need randomisation.
+- Exact update: deterministic via a mixed-integer programme (Eqn. 3), randomised via a minimax quadratically
+  constrained programme (Eqn. 5); approximate point-based update with an LP over convex combinations (Eqn. 7);
+  remaining budget updated as d_{t+1} = γ^{-1}(d_t − C(b_t, a_t)).
+- Value pairs (α_r, α_c) and convex combinations; no breakpoint set in the budget; approximate in practice.
+- Verdict for both: same-law constraint; the convex-combination (randomisation) machinery is inherited by RB-DP's
+  lower convex hull; no lattice.
+
 ## Pending (citation-level only so far)
 
 | Paper | Status | Note to check |
 |---|---|---|
-| Isom, Meyn & Braatz (AAAI 2008) | checked 2026-12-01 (earlier) | constraint value as a second vector over the belief simplex; re-record equation numbers |
-| Kim et al. (IJCAI 2011) | checked 2026-12-01 (earlier) | point-based CPOMDP; approximate; re-record numbers |
 | Snell envelope / game-theoretic probability (Shafer–Vovk; Ramdas et al. 2023) | ? | task 1.7: is `prop:supermart` an instance of the Snell envelope of the promotion indicator under the null class? |
