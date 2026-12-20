@@ -27,3 +27,8 @@ Decision rule as in the tracker. "Grids win" means a grid reaches U − L ≤ 1e
 on a majority of cells.
 
 Output: `results/icml_extension/wp4_panel2.jsonl`.
+
+## Amendment (2026-12-20, after 15 rows, before any analysis)
+psutil polling every 0.2 s misses solves shorter than the poll interval (a B0 row recorded 0.5 MB). Peak memory is now
+max(polled RSS, the child's own ru_maxrss). The memory cap still uses the polled value. The 15 rows of the first
+start are kept in `wp4_panel2_aborted_rss_poll.jsonl` and the run restarted from scratch.

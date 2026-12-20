@@ -22,6 +22,7 @@ else:
     s = (sparse if kind == "sparse" else dense)(cfg)
     r = dict(U=float(s["U"]), L=float(s["L"]), risk=float(s["risk_causal"]), n_w=int(s.get("n_w", -1)))
 r["secs"] = time.perf_counter() - t0
+r["ru_maxrss_mb"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024 * 1024 if sys.platform == "darwin" else 1024)
 print(json.dumps(r))
 """
 LPDIR = str(ROOT / "scripts/paper4_continuation/rbdp/evidence_gap_v2")
@@ -50,7 +51,7 @@ def run(kind, T, B, eta, K=0):
     if p.returncode:
         return dict(status="error", err=err[-300:], peak_mb=peak)
     r = json.loads(out.strip().splitlines()[-1])
-    r.update(status="ok", peak_mb=peak)
+    r.update(status="ok", peak_mb=max(peak, r["ru_maxrss_mb"]))
     return r
 
 
