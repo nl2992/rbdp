@@ -20,3 +20,11 @@ Seed 20261221 (unused). Output: `docs/paper4_continuation/rbdp/results/icml_exte
 2. No breakpoint of any value row off L_n (exact hull vertices) and no failed chord test.
 3. Every exception is recorded as a failure with its traceback.
 A violation of 1 or 2 is a falsification event for `thm:reduction` or `thm:lattice` at that q.
+
+## Outcome (run 2026-12-20, results/icml_extension/wp3_qcap_R02.json)
+
+- 80 of 80 cells ran; no failure of any criterion.
+- Q (60 cells; q = 3/4: 14, 3/7: 10, 1/2: 9, 1/3: 8, 2/3: 8, 1/4: 4, 5/6: 4, 4/7: 3): max |V_DP − V_LP| = 8.9e-16
+  in both modes; 4,474 value rows, 46,392 chord tests, 0 breakpoints off L_n; 14 cells with positive restriction price.
+- R (20 fully revealing cells): max |V_DP − V_LP| = 4.4e-16; 980 rows, 4,872 chord tests, 0 off L_n. No cell had a
+  positive restriction price, so the cap step itself is not exercised by this group.

@@ -85,7 +85,7 @@ Build on `PROOF_REVIEW.md`; do not repeat it. Output `icml_extension/wp3/`.
 - [~] 3.2 (self-audit: holds; G5 monotonicity of m and G6 closed hull added to app:proofs; Chow & Pavone credit added) State sufficiency and behavioural-strategy equivalence
 - [~] 3.3 (self-audit WP3_3_CONVEX_AUDIT.md: holds; no text change) Convexification with private randomisation
 - [~] 3.4 (self-audit `icml_extension/WP3_4_LATTICE_AUDIT.md`: no gap breaking the theorem; 4 presentation gaps closed in the branch appendix; independent review 3.15 outstanding) Dyadic lattice theorem
-- [ ] 3.5 Rational binary caps
+- [~] 3.5 (R02: 60 fresh cells, 8 caps incl. 1/4, 3/7, 4/7, 5/6, all pass; proof step (vi) audited in WP3_4; review 3.15 outstanding) Rational binary caps
 - [ ] 3.6 Off-grid risk-budget interpolation
 - [ ] 3.7 Belief-interpolation lower bound
 - [ ] 3.8 Extracted-policy upper bound and exact risk evaluation
@@ -93,7 +93,7 @@ Build on `PROOF_REVIEW.md`; do not repeat it. Output `icml_extension/wp3/`.
 - [ ] 3.10 Evidence-automaton lattice extension
 - [ ] 3.11 Complexity bounds
 - [ ] 3.12 General-budget evidence separation theorems (WP6)
-- [~] 3.13 (R01: beliefs 0/1, deterministic transitions, ties, alpha=1/64 pass; fully revealing labels unchecked, reference rejects them) Adversarial cases: beliefs 0 and 1; zero-probability branches; (near-)deterministic transitions; tied
+- [~] 3.13 (R01: beliefs 0/1, deterministic transitions, ties, alpha=1/64 pass; fully revealing labels pass in R02, 20 cells, though none had a positive restriction price) Adversarial cases: beliefs 0 and 1; zero-probability branches; (near-)deterministic transitions; tied
   continuation values; off-grid α; rational caps with nontrivial denominators; B = 0, 1, label exhaustion; alternatives
   incompatible with the null; randomising before any evidence; automata with impossible admission states.
 - [~] 3.14 (R01 passed on 76/80 fresh cells, max deviation 1.5e-14; 4 reference refusals kept as failures; q≠1/2 and evidence automaton not yet gated) Numerical gates on small rational instances: full strategy-tree LP with L_RB ≤ V*_LP ≤ U_RB; exact
@@ -189,3 +189,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP3.4 self-audit of app:lattice: steps (i)-(vi) hold; adaptive-cap step (iii) checked (m = max over p linear; cap never empties the feasible line; A is a finite union of intervals with endpoints in L_{n-1}). Closed G1-G4 in the appendix (full induction hypothesis, staircase continuity, A as union of intervals, crossing-at-breakpoint case). Phase 15 Plan C unchanged since 08:26 UTC.
 - 2026-12-20: WP3.1-3.2 self-audit of lem:risk and thm:reduction: both hold. Added to app:proofs: monotonicity of m in the successor decomposition, closed hull for attainment, and the Chow & Pavone credit sentence (O1). Phase 15 Plan C ~44/100 (last write 08:46 UTC); Plan A stalled since 01:56 UTC.
 - 2026-12-20: WP3.3 self-audit (hull attained by one fresh private coin; optimal via Kuhn; privacy necessary per the 5/8 example). R02 registered (2a455f4): caps q in {1/4,...,5/6} incl. four new values, plus fully revealing labels; running.
+- 2026-12-20: R02 outcome: 80/80 pass. Rational caps (8 values, 4 new): DP = sequence-form LP to 8.9e-16, 0 off-lattice breakpoints in 4,474 rows, 14 cells with positive restriction price. Fully revealing labels (20 cells): pass, closing the R01 gap; no positive restriction price there.
