@@ -67,3 +67,4 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 - 2026-12-20 WP2B: prop:needed (H2)-(H4) slopes and breakpoints re-verified in exact LP arithmetic (wp2b_assumptions.py). The paper's statement matches. Possible refinement: H3 kink is null-determined (open whether a finer null lattice is exact).
 - 2026-12-20 WP4.1: Panel 1 correctness run in progress (R06); no computational claim yet.
 - 2026-12-20 WP4.1 (checked, R06): lattice RB-DP certifies the LP optimum (U - L <= 3.6e-15) on 96/96 small cells; uniform grids reach the same value with loose certificates. No speed-dominance claim from Panel 1 alone.
+- 2026-12-20 WP4.2: Panel 2 running (R07); no claim yet.

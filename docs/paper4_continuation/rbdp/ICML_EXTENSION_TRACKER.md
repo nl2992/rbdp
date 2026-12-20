@@ -107,7 +107,7 @@ Solvers: sequence-form LP; dense RB-DP; sparse RB-DP; uniform-grid risk DP; adap
 parametric risk-split LP. Reuse `risk_budget_dp.py`, `risk_budget_dp_fast.py`, `risk_budget_dp_sparse.py`,
 `evidence_gap_v2/exact_lp.py`. Register the grid first. Common timeout and memory cap fixed in the registration.
 - [x] 4.1 Panel 1, correctness: T ≤ 16, B ≤ 4. (R06: 96/96 pass for dense and sparse vs LP; grids match value, gap up to 0.80)
-- [ ] 4.2 Panel 2, matched accuracy: T ≤ 128, B ≤ 8.
+- [~] 4.2 Panel 2, matched accuracy: T ≤ 128, B ≤ 8. (R07 registered a13fcea, amended ebfd195; running)
 - [ ] 4.3 Panel 3, envelope: selected T ≤ 256, B ≤ 16.
 - [ ] 4.4–4.11 Metrics: wall time, peak RSS, retained breakpoints, states, U − L, risk-cap deviation, relative VOI
   loss vs reference, time/memory to accuracy targets, timeouts and memory failures (kept).
@@ -206,3 +206,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP2B: H2 (kink 2/3, 3/2->0), H3 (5/8, 12/5->8/5), H4 (kappa/2 for 4 kappas) reproduced exactly; restoring H2/H4 returns kinks to D_1. Classification: H1 and belief-dependent H4 have a continuum of breakpoints; H2 is finite per instance and set by the costs; H3 is fixed by the null (a finer null lattice is open). R05 at ~50/500.
 - 2026-12-20: WP4.1: R06 registered (LP reference, dense, sparse, uniform grid K = 2/10/50; 96 cells) and started. First cells: dense/sparse U = L = LP to print precision; grid K = 2 has U - L = 0.034 at T = 4. R05 at ~75/500.
 - 2026-12-20: WP4.1 done (R06 outcome): dense/sparse = LP in 96/96 cells with U - L <= 3.6e-15; uniform grids' policies also optimal (|U - LP| <= 4.4e-15) but certificates loose (mean U - L 0.136/0.034/0.0072 for K = 2/10/50). Sparse at T=16, B=4: 0.59 s, 53 MB; grid K=50: 30 s, 664 MB; LP: 58 s, 804 MB. Reading: certificates, not value, separate the methods at this size. R05 at ~90/500.
+- 2026-12-20: WP4.2: R07 registered (48 cells; dense, sparse, grid K = 10/50, refine-until-U-L<=1e-3, LP at T = 16; caps 600 s, 2 GB). First start stopped after 15 rows because polled RSS missed short solves; amended to also use child ru_maxrss, old rows kept, restarted. R05 at ~110/500.
