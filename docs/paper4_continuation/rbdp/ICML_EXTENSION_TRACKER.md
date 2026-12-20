@@ -121,7 +121,7 @@ appendix; grids win → no computational-dominance claim.
 Extend `phase13/two_price.py`. Axes: dependence, emission separation, B, T, α, c, k (single-factor sweeps first).
 - [x] 5.1 RB-DP vs exact i.i.d.-optimal (R08)  - [x] 5.2 vs P5r (R17: repair premium Π_R > Γ in 16/16 anti-persistent cells, Π_R/VOI 0.18–0.67; 0 on persistent/independent)  - [x] 5.3 evidence-bar optima (R19: BAR1 0.08–0.38 of VOI on anti-persistent cells, 0 on persistent; M1 free everywhere)  - [x] 5.4 stake-1 optima (R19: S1 ≥ BAR1 always, 0.05–0.38 of VOI on anti-persistent cells)
 - [x] 5.5 contemporary gates (R08, min over 42 calibrated variants)  - [ ] 5.6 adaptive betting schedules  - [ ] 5.7 matched evidence requirements
-- [ ] 5.8 identical post-promotion controller
+- [x] 5.8 identical post-promotion controller (WP5_8_POST_CONTROLLER.md: shared iidlib.Post = RB-DP's own _build_post/_promote_exact; latent get_post cache-key bug (c, k omitted) fixed, no committed result affected)
 - [x] 5.9 Γ vs dependence (R08)  - [x] 5.10 Δ_G vs B and T (R08: 0 at B=1..6, T=16..64 on base chain)  - [~] 5.11–5.14 regime classes (R08: 3 of 4 reached; 'both large' not reached) (both vanish; safety only;
   restriction > safety; both large)  - [x] 5.15 stability under c > 0, k > 0 (R08). Certification rule as above.
 
@@ -239,3 +239,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP6.20–6.21 done (R18 outcome, 240 fresh cells, 0 assertion failures). P2 holds 23/23; P1 holds with 7 unresolved brackets; P4 holds pooled; P3 FAILS (asym early share 0.59/0.55 in part B, pooled 0.65 < 0.7). The dev estimate 0.74–1.0 is replaced by 0.55–0.73.
 - 2026-12-20: WP5.3–5.4: R19 registered (1e8ca44) and running: BAR1–3, S1–3, M1 optima at G=401 on the 19 R08 cells, to be compared with Γ, Δ_G and Π_R. R05 438/500.
 - 2026-12-20: WP5.3–5.4 done (R19). Evidence architectures: free on persistent/independent chains; BAR1 / S1 cost 0.05–0.38 of VOI on anti-persistent chains; M1 free in 19/19; ordering on the base anti-persistent cell Δ_G 0 < BAR1 = S1 0.095 < Γ 0.13 < S2 0.25 < Π_R 0.43. R05 ~440/500.
+- 2026-12-20: WP5.8 done: every comparator prices promotion with RB-DP's own post-promotion routines. Found and fixed a latent cache-key bug in runner.get_post (c and k omitted); all callers used default c, k, so no result changes. R05 441/500.

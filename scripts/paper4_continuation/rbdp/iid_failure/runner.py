@@ -10,7 +10,7 @@ _POST = {}
 
 
 def get_post(ch):
-    key = (ch.t01, ch.t10, ch.e0, ch.e1, ch.prior1, ch.T, ch.B)
+    key = (ch.t01, ch.t10, ch.e0, ch.e1, ch.prior1, ch.T, ch.B, ch.c, ch.k)  # Post depends on c and k
     if key not in _POST:
         if len(_POST) > 6:
             _POST.clear()
