@@ -55,3 +55,13 @@ Still to compare: REAL_CHAINS.md-sourced replay rows (main.tex 351, 354, 555) an
   44-chain one.
   Not checked: the domain split (23 texts, 5 proteins, 4 geysers, 12 challenger-wins). The chain-id prefixes alone
   do not settle it.
+- tab:envelope (T = 32, B = 1…12): 7/7 rows match `results/envelope_v1.json` (dense and sparse time and memory,
+  sparse U − L).
+- Appendix uniform-grid paragraph, from `uniform_grid_baseline_random_v1.jsonl` (40 cells):
+  - The counts of cells where the grid policy costs more (4, 7, 4, 4) match, and so do the maxima (2.0%, 19.0%,
+    0.6% and 4.7% of VOI).
+  - RB-DP's gap matches: median 1.8e-15, max 3.9e-7. So do the maximum grid gaps, 3.0 to 0.53.
+  - The quoted medians are the upper middle value, the 21st of 40: time ratios 0.44, 0.71, 1.28 and 2.82, and grid
+    gaps 0.13, 0.083, 0.045 and 0.023. The mean of the two middle values would give 0.42, 0.69, 1.25 and 2.76, and
+    0.12, 0.079, 0.042 and 0.022.
+  - Optional fix: say "median (upper)" or switch to the averaged medians. Nothing claimed changes.

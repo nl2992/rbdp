@@ -84,3 +84,4 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 - 2026-12-20 WP9.9 (checked): tab:e3 (36 cells) and tab:e4 (8 rows) reproduce from e2e3_fast_cells.jsonl and e4_baselines.jsonl.
 - 2026-12-20 WP9.9 (checked): tab:replay reproduces from raw replay files (13 rows; bootstrap CIs not recomputed).
 - 2026-12-20 WP9.9 (checked): RQ1/RQ3 numbers in Section 7 reproduce from the 528-setting panel files.
+- 2026-12-20 WP9.9 (checked): tab:envelope and the app:grid paragraph reproduce; app:grid medians use the upper-middle convention (n=40).
