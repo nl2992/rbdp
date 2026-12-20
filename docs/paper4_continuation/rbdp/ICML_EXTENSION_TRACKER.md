@@ -90,7 +90,7 @@ Build on `PROOF_REVIEW.md`; do not repeat it. Output `icml_extension/wp3/`.
 - [~] 3.7 (self-audit: holds) Belief-interpolation lower bound
 - [~] 3.8 (self-audit: holds; float tolerance stated in app proof) Extracted-policy upper bound and exact risk evaluation
 - [~] 3.9 (self-audit WP3_9_SUPERMART_AUDIT.md: holds; timing of M_t at promotion clarified in statement) Minimal certifying supermartingale proposition
-- [ ] 3.10 Evidence-automaton lattice extension
+- [~] 3.10 (self-audit WP3_10_EVIDENCE_AUDIT.md: holds; R03 170/170 fresh cells pass; review 3.15 outstanding) Evidence-automaton lattice extension
 - [ ] 3.11 Complexity bounds
 - [ ] 3.12 General-budget evidence separation theorems (WP6)
 - [~] 3.13 (R01: beliefs 0/1, deterministic transitions, ties, alpha=1/64 pass; fully revealing labels pass in R02, 20 cells, though none had a positive restriction price) Adversarial cases: beliefs 0 and 1; zero-probability branches; (near-)deterministic transitions; tied
@@ -192,3 +192,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: R02 outcome: 80/80 pass. Rational caps (8 values, 4 new): DP = sequence-form LP to 8.9e-16, 0 off-lattice breakpoints in 4,474 rows, 14 cells with positive restriction price. Fully revealing labels (20 cells): pass, closing the R01 gap; no positive restriction price there.
 - 2026-12-20: WP3.6-3.8 self-audit against the code: off-grid interpolation, belief-interpolation lower bound and extracted-policy upper bound hold; lattice mode uses N = d*2^B and reports L from the same DP (valid by cor:finite). Stated in the sandwich proof that risk is evaluated in double precision (max excess over alpha 3e-17 in R01) with a root-mixture repair.
 - 2026-12-20: WP3.9 self-audit of prop:supermart (a)-(c) and the gate corollary: holds; statement now says M_t = 1 after (not from) the first promotion.
+- 2026-12-20: R03 outcome: 170/170 fresh evidence-automaton cells pass (DP = LP to 1.3e-15; 0 off-lattice in 8,886 rows; rule binds in 54, cap in 37, both in 16; solver bracket and executed-policy checks pass on 30 cells). Registration miscounted 200; corrected in the outcome. Phase 15 Plan C ~46/100 (09:25 UTC); Plan A stalled.
