@@ -47,7 +47,7 @@ Priority order (user's recommendation): WP0 → WP1, WP3, WP6 (P0) → WP2 → W
 - [~] 1.4 Does any work give a breakpoint set independent of the planning model and horizon?
 - [ ] 1.5 Does an existing theorem imply our lattice as a special case?
 - [x] 1.6 Work with distinct laws (found: Fauss et al. 2020, Eq. 2.17 — objective and constraints over different rectangular sets; NOVELTY_MATRIX) for objective and constraint.
-- [ ] 1.7 Is the minimal-supermartingale result a direct consequence of a Snell-envelope or game-theoretic
+- [x] 1.7 (answer: largely yes, an instance of the game-theoretic upper-probability / robust Snell-envelope duality; see `icml_extension/WP1_7_SNELL.md`) Is the minimal-supermartingale result a direct consequence of a Snell-envelope or game-theoretic
   probability theorem?
 1B theorem-level comparison matrix (output `icml_extension/NOVELTY_MATRIX.md`):
 - [~] 1.8 One column per close prior work (`icml_extension/NOVELTY_MATRIX.md`: 9 papers checked; RAO*, Isom, Kim (re-record), Ganguly, Nitinawarat pending) over the fields: objective law; constraint law; constraint quantity;
@@ -177,3 +177,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP1 started. Boutilier & Lu (UAI 2016) read in full: PWLC in budget is theirs (Thm 4), useful budget levels are instance- and horizon-dependent (Sec. 3, Prop. 2). Ho et al. (UAI 2024) read: expected-cost recursive constraint, no budget-structure result. Recorded in NOVELTY_MATRIX.md.
 - 2026-12-20: WP1 cont. Chow & Pavone Thm IV.1 / Eq. 7 is the closest precedent for the threshold-state reduction (the adaptive-null split is a one-step coherent risk measure with a model-free envelope); Fauss et al. Eq. 2.17 already separates objective and constraint laws. Consequence for 1.10: credit both; the lattice (model-free envelope ⇒ instance-free breakpoints) and the certificate carry the novelty. Horák et al. and Carrara et al.: no overlap with the lattice.
 - 2026-12-20: WP1 cont. Ono et al. (Lagrangian, duality gap), Kitamura et al. (one worst-case set for both terms), Naghshvar & Javidi (single-law active testing) checked: none has a budget-structure result. RAO* PDF blocked to automated fetch.
+- 2026-12-20: WP1.7 answered: `prop:supermart` (a)–(c) is the upper-probability/super-replication duality under a rectangular null; the paper should cite it and claim the use (optimising over strategies with the certificate attached), not the minimality.

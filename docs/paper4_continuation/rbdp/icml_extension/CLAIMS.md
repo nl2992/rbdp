@@ -11,7 +11,7 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 |---|---|---|---|---|---|---|---|
 | A1 | Two prices: V_I ≤ V_A ≤ V_G | `prop` Two prices (P/main.tex §3) | inline | — | — | PROOF_REVIEW | open (3.x) |
 | A2 | Adaptive-null risk recursion | `lem:risk` | `app:proofs` | src/shiftlab/paper4/risk_budget_dp.py | R/proof_stress_v1.json | FC 1.1 | open (3.1) |
-| A3 | Risk-to-go is a test supermartingale; every feasible policy certified | `prop:supermart` | `app:proofs` | — | — | FC 1.4 | open (3.9) |
+| A3 | Risk-to-go is a test supermartingale; every feasible policy certified | `prop:supermart` | `app:proofs` | — | — | FC 1.4; WP1.7: instance of known duality, cite it | open (3.9) |
 | A4 | Exact reduction, d = 1 | `thm:reduction` | `app:proofs` | risk_budget_dp.py, _fast.py | R/proof_stress_v1.json | FC 1.2 | open (3.2, 3.3) |
 | A5 | Premium is one constraint (w0 ≤ w') | `cor:oneconstraint` | from A4 | — | — | FC 1.2 | open (3.2) |
 | A6 | Risk lattice, rational cap | `thm:lattice` | `app:lattice` | risk_budget_dp.py; S/review/check_qcap.py | R/review/check_qcap_results.json | FC 1.2 | open (3.4, 3.5) |
