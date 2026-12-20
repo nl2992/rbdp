@@ -650,7 +650,7 @@ because $(1-p)a+pb\le m(a,b)$ for $p\in[0,q]$ and by Lemma~\ref{lem:risk}. After
 
 (b) \emph{State.} For a fixed continuation strategy, the expected alternative cost from $h$ depends on $h$ only through $(t,\beta(h),n(h))$, because the forward filter is a sufficient statistic for the alternative law of the future, and the risk-to-go does not depend on $\beta$ at all. Two histories with the same $(t,n)$ admit the same continuation strategies. So $W_X$ is well defined, and $V^\star_X=W_X(1,\beta_1,B,\alpha)$ by Lemma~\ref{lem:risk} at the root.
 
-(c) \emph{Bellman equation.} By Lemma~\ref{lem:risk}, a continuation from $(t,\beta,n)$ is a choice of $\pi$, $\kappa$ and continuations at the successors with risk-to-go values $w_\varnothing,w_0,w_1$; successors are distinct histories, so their continuations are chosen independently. Its cost is
+(c) \emph{Bellman equation.} By Lemma~\ref{lem:risk}, a continuation from $(t,\beta,n)$ is a choice of $\pi$, $\kappa$ and continuations at the successors with risk-to-go values $w_\varnothing,w_0,w_1$; successors are distinct histories, so their continuations are chosen independently, and since $m$ is nondecreasing in both arguments a successor continuation can be replaced by any other of no larger risk-to-go without breaking the parent's constraint. Its cost is
 \[
 \pi P+(1-\pi)\Big[\pos(\beta)+(1-\kappa)W(t+1,\beta',n,w_\varnothing)+\kappa\big(c+\textstyle\sum_y\PP(y\mid\beta)W(t+1,\beta_y,n-1,w_y)\big)\Big]
 \]
@@ -660,7 +660,7 @@ and its risk-to-go is $\pi+(1-\pi)[(1-\kappa)w_\varnothing+\kappa\,m(w_0,w_1)]$.
 
 (e) \emph{Concavity in $\beta$.} For a fixed continuation strategy the cost is linear in the initial state distribution and the feasible set does not depend on $\beta$; an infimum of linear functions is concave.
 
-The infimum in the definition of $W_X$ is attained (finite tree, compact control sets), and the post-promotion cost $P$ is concave in $\beta$. \hfill$\square$
+The infimum in the definition of $W_X$ is attained (finite tree, compact control sets; the hull is the closed lower convex envelope), and the post-promotion cost $P$ is concave in $\beta$. Steps (b)--(c) carry the threshold-state recursion of~\citet{chow2013stochastic} to partial observability, a label budget, private randomisation and a one-round delay. \hfill$\square$
 
 \section{Proof of Theorem~\ref{thm:lattice} and Corollary~\ref{cor:finite}}
 \label{app:lattice}

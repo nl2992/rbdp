@@ -81,8 +81,8 @@ fixed by the null and the remaining labels).
 ## WP3. Independent theoretical verification (P0)
 
 Build on `PROOF_REVIEW.md`; do not repeat it. Output `icml_extension/wp3/`.
-- [ ] 3.1 Adaptive-null risk recursion under rectangularity
-- [ ] 3.2 State sufficiency and behavioural-strategy equivalence
+- [~] 3.1 (self-audit WP3_1_2_REDUCTION_AUDIT.md: holds; review 3.15 outstanding) Adaptive-null risk recursion under rectangularity
+- [~] 3.2 (self-audit: holds; G5 monotonicity of m and G6 closed hull added to app:proofs; Chow & Pavone credit added) State sufficiency and behavioural-strategy equivalence
 - [ ] 3.3 Convexification with private randomisation
 - [~] 3.4 (self-audit `icml_extension/WP3_4_LATTICE_AUDIT.md`: no gap breaking the theorem; 4 presentation gaps closed in the branch appendix; independent review 3.15 outstanding) Dyadic lattice theorem
 - [ ] 3.5 Rational binary caps
@@ -187,3 +187,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP1.2 done (Chow et al. uniform grid, Chatterjee et al., Vulcan read; none has an exact risk representation). WP1 is complete except the residual forward-citation sweep. Moving to WP3.
 - 2026-12-20: R01 registered (e1c4edb) then run: 76/80 fresh cells pass all four criteria (sandwich, tight sandwich, U−L ≤ 1e-6, risk ≤ α) in both modes; max |RB-DP − exact reference| 1.5e-14; 5 cells with positive restriction price. 4 failures: fully revealing labels, which the reference model refuses. Phase 15: Plan C ~43/100 (last write 08:26 UTC); Plan A stalled since 01:56 UTC.
 - 2026-12-20: WP3.4 self-audit of app:lattice: steps (i)-(vi) hold; adaptive-cap step (iii) checked (m = max over p linear; cap never empties the feasible line; A is a finite union of intervals with endpoints in L_{n-1}). Closed G1-G4 in the appendix (full induction hypothesis, staircase continuity, A as union of intervals, crossing-at-breakpoint case). Phase 15 Plan C unchanged since 08:26 UTC.
+- 2026-12-20: WP3.1-3.2 self-audit of lem:risk and thm:reduction: both hold. Added to app:proofs: monotonicity of m in the successor decomposition, closed hull for attainment, and the Chow & Pavone credit sentence (O1). Phase 15 Plan C ~44/100 (last write 08:46 UTC); Plan A stalled since 01:56 UTC.

@@ -50,3 +50,4 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 
 - 2026-12-20 R01: lattice exactness (A-claims on `thm:lattice`, the reduction and certified bounds) agree with the exact strategy-tree reference to 1.5e-14 on 76 fresh cells, q = 1/2, d = 1, T ≤ 7, B ≤ 3. Numerical support only; proof status unchanged (open). Fully revealing labels and q ≠ 1/2 untested.
 - 2026-12-20 WP3.4: `thm:lattice` proof self-audited step by step (WP3_4_LATTICE_AUDIT.md); no gap that breaks the theorem; proof status remains open pending independent review (3.15).
+- 2026-12-20 WP3.1-3.2: `lem:risk` and `thm:reduction` self-audited (WP3_1_2_REDUCTION_AUDIT.md); no breaking gap; status open pending 3.15.
