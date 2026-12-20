@@ -129,7 +129,7 @@ Extend `phase13/two_price.py`. Axes: dependence, emission separation, B, T, α, 
 
 Source: `drafts/app_evidence_v2.tex`, `evidence_gap_v2/`, `EVIDENCE_SEPARATION_V2.md`.
 6A validate:
-- [ ] 6.1 Independent derivation  - [ ] 6.2 posterior contraction and LR bounds  - [ ] 6.3 finite-horizon construction
+- [~] 6.1 Independent derivation (WP6_1_DERIVATION.md: no error; open point is 6.3)  - [~] 6.2 posterior contraction and LR bounds (re-derived)  - [ ] 6.3 finite-horizon construction
   and order of limits  - [ ] 6.4 randomised policies in the comparator class  - [ ] 6.5 restricted-gate upper bound
   via an independent optimiser  - [ ] 6.6 asymptotic gap vs exact finite-horizon values  - [ ] 6.7 explicit
   finite-horizon lower bound  - [ ] 6.8 minimum operationally meaningful horizon.
@@ -194,3 +194,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP3.9 self-audit of prop:supermart (a)-(c) and the gate corollary: holds; statement now says M_t = 1 after (not from) the first promotion.
 - 2026-12-20: R03 outcome: 170/170 fresh evidence-automaton cells pass (DP = LP to 1.3e-15; 0 off-lattice in 8,886 rows; rule binds in 54, cap in 37, both in 16; solver bracket and executed-policy checks pass on 30 cells). Registration miscounted 200; corrected in the outcome. Phase 15 Plan C ~46/100 (09:25 UTC); Plan A stalled.
 - 2026-12-20: WP3.11: DP cost O(T B G N log N) confirmed against the code (argsort in the slope merge); added the exact-evaluation bound (B+1)(N+1) sum_t sum_k C(t-1,k) 2^k, polynomial in T for fixed B. WP3 remaining: 3.12 (with WP6), 3.14 residual, 3.15 user review.
+- 2026-12-20: WP6.1-6.2: independent re-derivation of thm:evidence2/evidence3; all algebra symbolic-checked and inequalities checked on 20,000 random draws (0 violations). Open: 6.3 order of limits and a finite-L bound for the betting gate.

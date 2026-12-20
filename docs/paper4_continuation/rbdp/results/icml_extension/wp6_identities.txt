@@ -1,0 +1,2 @@
+{'G0+G1=2v1': True, 'v1-G1': True, 'A_n factorisation': True, 'A2<=A1 <=> kap(B-2)v1+kap r^2/(1-r^2)<=v1': True, '(E.8)/(1-r^2) == 2(B-2)v1 <= 1-2r^2/(1-r^2)': True}
+{'E8=>E9': 0, 'kap h<=2r^2/(1-r^2)': 0, 'A monotone under E8': 0, 'log growth>=lam^2/2': 0, 'pstar form': 0}
