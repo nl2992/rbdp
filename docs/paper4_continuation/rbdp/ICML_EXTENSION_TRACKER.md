@@ -55,7 +55,7 @@ Priority order (user's recommendation): WP0 → WP1, WP3, WP6 (P0) → WP2 → W
   dependence of risk grid on belief; certified bounds; link to anytime-valid testing.
 - [x] 1.9 Equation and theorem numbers for every cell.
 - [x] 1.10 (branch paper: intro 'Formally' paragraph, `prop:supermart` remark, `app:related`, `tab:novelty`) Rewrite the novelty statement: inherited machinery vs our contribution.
-- [ ] 1.11 Adversarial review as a constrained-POMDP specialist.
+- [x] 1.11 (`icml_extension/WP1_11_REVIEW.md`; actions feed WP2, WP3.2, WP3.5, WP4, WP6) Adversarial review as a constrained-POMDP specialist.
 Decision rule: no equivalent lattice → keep as principal novelty; implied by a general result → find a stronger
 property (cardinality bound, explicit representation, faster algorithm); large overlap → lead with the statistical
 decision and evidence-restriction results. Gate: we can say exactly why the closest theorem does not give our result.
@@ -183,3 +183,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: Isom et al. and Kim et al. re-recorded with equation numbers. Isom's quickest-detection example is a false-alarm probability constraint under one law: the closest earlier first-action probability constraint. 1.1, 1.8, 1.9 done.
 - 2026-12-20: WP1.4–1.5 verdict: no instance-free breakpoint result in prior work, but the i.i.d. half of the lattice is close to a corollary of Boutilier & Lu's level construction with fixed rational weights. Novelty centres on the adaptive cap and uniformity over beliefs/horizon. Phase 15: Plan C ~41/100 (file growing); Plan A file unchanged since 01:56 UTC (stalled).
 - 2026-12-20: WP1.10 done on the branch's paper: intro now credits Chow & Pavone (threshold state), constrained POMDP planners, Boutilier & Lu (PWLC, instance levels), Fauss et al. (separate laws), and claims (a) null-fixed split weights giving an instance-free lattice with the adaptive cap, (b) the cap as the price of safety, (c) the certificate via the Shafer–Vovk duality. app:related notes the i.i.d. lattice follows from Boutilier & Lu's construction with fixed weights. Body still ends on p. 8.
+- 2026-12-20: WP1.11 done: 8 specialist objections; two majors (reduction ≈ Chow & Pavone; i.i.d. lattice ≈ Boutilier & Lu) are conceded in the text; surviving novelty is the adaptive-cap lattice. Actions: cardinality corollary + minimal adaptive-cap example; WP2 separation proposition. WP1 remaining: 1.2/1.3 citation pass (3 queued papers).
