@@ -245,3 +245,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP5.11–5.14: R20 registered (e8f4154) and running: 18-cell targeted search for 'both large' near η=9/10 (η 0.85/0.9/0.95, e 0.1/0.2, B 2–4). R05 448/500.
 - 2026-12-20: WP5.11–5.14: R20 outcome: 18 cells near η=9/10, safety only 9, unclassified 9, both large 0 (max Δ_G share 0.040 < 0.05; Γ share 0.05–0.24). Not extended, as registered. Across R08+R20 (37 cells) Δ_G never exceeds 5.1% of VOI. R05 ~450/500.
 - 2026-12-20: WP4.4–4.11: R21 registered (1e31ac3) and running: sparse structural counts (max_vertices, states) on the 48 R07 + 13 solved R16 cells, U/L must reproduce. R05 451/500.
+- 2026-12-20: WP4.4–4.11: R21 outcome: 58/59 ok, U/L reproduce exactly; one memory failure at B=16 (kept). Retained breakpoints independent of T; persistent chain 5→950 (12%→2.3% of lattice, ~n_w^0.76), other chains 2–8. States ~linear in T. R05 ~458/500.
