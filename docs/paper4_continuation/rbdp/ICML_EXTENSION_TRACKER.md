@@ -119,11 +119,11 @@ appendix; grids win → no computational-dominance claim.
 ## WP5. Mechanism map of the two prices (P1)
 
 Extend `phase13/two_price.py`. Axes: dependence, emission separation, B, T, α, c, k (single-factor sweeps first).
-- [ ] 5.1 RB-DP vs exact i.i.d.-optimal  - [ ] 5.2 vs P5r  - [ ] 5.3 evidence-bar optima  - [ ] 5.4 stake-1 optima
-- [ ] 5.5 contemporary gates  - [ ] 5.6 adaptive betting schedules  - [ ] 5.7 matched evidence requirements
+- [x] 5.1 RB-DP vs exact i.i.d.-optimal (R08)  - [ ] 5.2 vs P5r  - [ ] 5.3 evidence-bar optima  - [ ] 5.4 stake-1 optima
+- [x] 5.5 contemporary gates (R08, min over 42 calibrated variants)  - [ ] 5.6 adaptive betting schedules  - [ ] 5.7 matched evidence requirements
 - [ ] 5.8 identical post-promotion controller
-- [ ] 5.9 Γ vs dependence  - [ ] 5.10 Δ_G vs B and T  - [ ] 5.11–5.14 regime classes (both vanish; safety only;
-  restriction > safety; both large)  - [ ] 5.15 stability under c > 0, k > 0. Certification rule as above.
+- [x] 5.9 Γ vs dependence (R08)  - [x] 5.10 Δ_G vs B and T (R08: 0 at B=1..6, T=16..64 on base chain)  - [~] 5.11–5.14 regime classes (R08: 3 of 4 reached; 'both large' not reached) (both vanish; safety only;
+  restriction > safety; both large)  - [x] 5.15 stability under c > 0, k > 0 (R08). Certification rule as above.
 
 ## WP6. Price-of-restriction theorem (P0, main mathematical effort)
 
@@ -208,3 +208,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP4.1 done (R06 outcome): dense/sparse = LP in 96/96 cells with U - L <= 3.6e-15; uniform grids' policies also optimal (|U - LP| <= 4.4e-15) but certificates loose (mean U - L 0.136/0.034/0.0072 for K = 2/10/50). Sparse at T=16, B=4: 0.59 s, 53 MB; grid K=50: 30 s, 664 MB; LP: 58 s, 804 MB. Reading: certificates, not value, separate the methods at this size. R05 at ~90/500.
 - 2026-12-20: WP4.2: R07 registered (48 cells; dense, sparse, grid K = 10/50, refine-until-U-L<=1e-3, LP at T = 16; caps 600 s, 2 GB). First start stopped after 15 rows because polled RSS missed short solves; amended to also use child ru_maxrss, old rows kept, restarted. R05 at ~110/500.
 - 2026-12-20: WP5: R08 registered (ba334e2; 19 single-factor cells around eta=3/4, e=0.1, B=4, T=32) and started; ~30 s per cell. Panel 2 (R07) at 9/48 cells, 4 memory-cap rows so far (kept). R05 at ~135/500.
+- 2026-12-20: WP5 R08 outcome: 18/19 cells (alpha=0.2 KeyError kept). Gamma: 0 on persistent/independent chains, 10-26% of VOI on anti-persistent ones, stable in c, k, alpha, B, T. Delta_G = 0 in 15/18 (calibrated opt-schedule gate matches RB-DP), positive only at eta = 0.1 (1.7%) and 0.9 (3.9%). Registered U-L <= 1e-9 met in 5/18 (max 1.7e-5, belief grid); ordering and risk hold in 18/18. Panel 2 at 21/48 cells. R05 ~160/500.
