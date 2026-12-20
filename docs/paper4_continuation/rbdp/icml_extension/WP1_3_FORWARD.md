@@ -23,15 +23,14 @@ No citing paper gives an exact finite representation of the risk-budget or thres
   and time-consistent risk measures. All treat the threshold as continuous.
 The WP1_VERDICT conclusion stands: no instance-free breakpoint set and no theorem that implies the lattice.
 
-## Related work not in refs.bib: candidates for the user's decision
+## Related work not in refs.bib: candidates for the user's decision (two papers; see correction)
 These are not priority threats. They are sequential tests and policy comparisons on Markov data, close to the
 paper's evidence-rule side.
 - Sequential one-sided hypothesis testing of Markov chains (arXiv 2501.13187, 2025): a known null transition
   matrix and a composite alternative; a generalised SPRT family.
-- Asymptotically optimal sequential testing with Markovian data (arXiv 2602.17587, 2026): an α-correct one-sided
-  test where the null is a set of transition matrices; an instance-dependent lower bound on stopping time and a
-  matching test. This is the closest to the paper's adaptive-null comparators: it is a testing optimum, where RB-DP
-  is a cost-optimal acquisition and promotion plan.
+- CORRECTION: arXiv 2602.17587 (asymptotically optimal sequential testing with Markovian data) is already cited, as
+  `sethi2026asymptotically`: it is the SMT comparator. The earlier check missed it because refs.bib writes the title
+  with `{M}arkovian`.
 - Policy comparison with near-optimal stopping (arXiv 2503.10966, 2025): sequential comparison of two robot
   policies with small samples; the same use case as challenger-versus-incumbent promotion.
 The paper is not edited. Whether to cite these is the user's call.

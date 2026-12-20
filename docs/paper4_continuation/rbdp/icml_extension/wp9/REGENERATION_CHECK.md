@@ -128,3 +128,14 @@ tables beyond the regenerated JSONs.
 
 Coverage: every table, the numeric prose of the main body and appendix results sections, and every data figure.
 Findings 1–5 stand. 9.9 closes once the user decides on the fixes.
+
+## Fixes applied (2026-12-20, on the user's instruction "Apply them")
+1. Intro timeout sentence replaced by the measured comparison: the full sequence-form LP needs up to 58 s and 804 MB
+   at T = 16, B = 4 and exceeds 2 GB from B = 6 (R06/R07); RB-DP certifies the same cells in at most 0.6 s and 53 MB.
+2. tab:kstate row (3, 9/10, 3): T = 64 cell 0.1615 added, and Γ changed from 0.0515 to 0.0430 (main.tex and
+   tables/kstate_rows.tex, from kstate_rows_regenerated.tex).
+3. tab:largeB Γ(9/10, B = 12): changed from 1.328 to 1.327.
+5. The primary-comparison paragraph now says the two tables print [−1.195, −0.098] for the same difference, from the
+   2,000-draw bootstrap used for every table cell. Its own [−1.191, −0.066] comes from 10,000 draws.
+Finding 4 (median convention) was not applied: it was optional and not requested.
+After the rebuild: no LaTeX errors, no undefined references, and page 9 starts with the Impact Statement.
