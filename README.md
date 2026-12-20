@@ -1,4 +1,4 @@
-# The Price of Adaptive Safety: Cost-Optimal Model Promotion with Risk-Budget Dynamic Programming
+# The Two Prices of Sequential Safety: Exact Risk-Budget Planning under Adaptive Nulls
 
 Code, proofs, results and manuscript for **RB-DP**, an exact solver for deciding when to replace a deployed model with a challenger under a small label budget.
 
