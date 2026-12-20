@@ -130,7 +130,7 @@ Extend `phase13/two_price.py`. Axes: dependence, emission separation, B, T, α, 
 Source: `drafts/app_evidence_v2.tex`, `evidence_gap_v2/`, `EVIDENCE_SEPARATION_V2.md`.
 6A validate:
 - [~] 6.1 Independent derivation (WP6_1_DERIVATION.md: no error; open point is 6.3)  - [~] 6.2 posterior contraction and LR bounds (re-derived)  - [~] 6.3 (finite-L conditional lemma replaces the limit law; checked on 3.55M points; WP6_1_DERIVATION.md) finite-horizon construction
-  and order of limits  - [ ] 6.4 randomised policies in the comparator class  - [ ] 6.5 restricted-gate upper bound
+  and order of limits  - [~] 6.4 randomised policies in the comparator class (proofs average over the private seed or use concavity over mixtures; R04 LP covers mixtures)  - [x] 6.5 restricted-gate upper bound (R04: 332 checks vs strategy-tree LP, 0 violations, 13 tight)
   via an independent optimiser  - [ ] 6.6 asymptotic gap vs exact finite-horizon values  - [ ] 6.7 explicit
   finite-horizon lower bound  - [ ] 6.8 minimum operationally meaningful horizon.
 6B comparator hierarchy G1 batch; G2 stake-1; G3 fixed fraction; G4 mixtures; G5 adaptive predictable betting with
@@ -196,3 +196,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP3.11: DP cost O(T B G N log N) confirmed against the code (argsort in the slope merge); added the exact-evaluation bound (B+1)(N+1) sum_t sum_k C(t-1,k) 2^k, polynomial in T for fixed B. WP3 remaining: 3.12 (with WP6), 3.14 residual, 3.15 user review.
 - 2026-12-20: WP6.1-6.2: independent re-derivation of thm:evidence2/evidence3; all algebra symbolic-checked and inequalities checked on 20,000 random draws (0 violations). Open: 6.3 order of limits and a finite-L bound for the betting gate.
 - 2026-12-20: WP6.3: conditional win-probability lemma at finite L (needs r^L <= 1-r) gives E N <= log(2/alpha)/gamma_L with no independence or limit law; 0 violations on 3.55M points; first run without the condition had 15,609 violations (kept). Phase 15 Plan C ~48/100 (10:02 UTC).
+- 2026-12-20: R04 outcome: draft thm:evidence2(1) gate bound holds in 332 checks against the independent strategy-tree LP (both the win and the new loss-allowed versions), 13 tight; 0 errors. 6.5 done; 6.4 audited.

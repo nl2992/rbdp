@@ -16,3 +16,10 @@ Checks, for every m ≤ B:
    A' uses G0 in place of G1 and κ r/(1 − r²) in place of κ r²/(1 − r²).
 3. Randomisation (6.4): the LP ranges over randomised strategies, so checks 1–2 cover mixtures.
 Tolerance 1e-9. Any violation is a falsification event for that part of the draft theorem; LP failures are kept.
+
+## Outcome (run 2026-12-20, results/icml_extension/wp6_gate_bound_R04.json)
+
+- 80 cells, 332 (cell, m, version) checks, 0 LP errors, 0 violations.
+- Smallest slack: win version −6.2e-16 (rounding), loss-allowed version 6.5e-15. 13 checks are tight to 1e-6, so
+  the bound is attained on part of the grid (all B = 1 cells hit slack 0 exactly).
+- The loss-allowed version of thm:evidence2(1), unchecked before, holds on every cell.
