@@ -65,3 +65,6 @@ Still to compare: REAL_CHAINS.md-sourced replay rows (main.tex 351, 354, 555) an
     gaps 0.13, 0.083, 0.045 and 0.023. The mean of the two middle values would give 0.42, 0.69, 1.25 and 2.76, and
     0.12, 0.079, 0.042 and 0.022.
   - Optional fix: say "median (upper)" or switch to the averaged medians. Nothing claimed changes.
+- tab:largeB (T = 100, B = 6…16): 29/30 cells match `premium_largeB_sparse_v1.jsonl`. The exception is Γ at
+  η = 9/10, B = 12: the data has 1.32747, which rounds to 1.327, and the paper prints 1.328, a double rounding
+  through 1.3275. A one-character fix, pending the user.
