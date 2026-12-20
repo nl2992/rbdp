@@ -243,3 +243,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: correction to the WP5.8 entry: the pytest suite was not run (pytest not installed); the get_post fix is verified by a direct check only.
 - 2026-12-20: WP5.6 done from R08's stored family costs: betting rule irrelevant on 14 of 18 cells (all families reach RB-DP with the opt schedule); adaptive WSR bets beat HZ at η=9/10 (0.051 vs 0.192 of VOI) and η=0.25 (0 vs 0.035). Per-variant split (WSR-aG vs WSR-PE) not stored. R05 444/500.
 - 2026-12-20: WP5.11–5.14: R20 registered (e8f4154) and running: 18-cell targeted search for 'both large' near η=9/10 (η 0.85/0.9/0.95, e 0.1/0.2, B 2–4). R05 448/500.
+- 2026-12-20: WP5.11–5.14: R20 outcome: 18 cells near η=9/10, safety only 9, unclassified 9, both large 0 (max Δ_G share 0.040 < 0.05; Γ share 0.05–0.24). Not extended, as registered. Across R08+R20 (37 cells) Δ_G never exceeds 5.1% of VOI. R05 ~450/500.
