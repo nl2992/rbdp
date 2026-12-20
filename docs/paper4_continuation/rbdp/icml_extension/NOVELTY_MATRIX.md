@@ -104,15 +104,42 @@ the only slack (`cor:sandwich`). F10 risk-to-go/α is a test supermartingale (`p
   (Prop. 3, Algorithm 2); continuous states, learned with function approximation.
 - Same law for value and budget; breakpoints learned, not fixed; no certificate. No overlap with `thm:lattice`.
 
+## Ono, Pavone, Kuwata & Balaram (Auton. Robots 2015) — checked 2026-12-20 (author copy, web.stanford.edu/~pavone)
+
+- One law for objective and joint chance constraint (state-constraint failure probability), fully observed.
+- Method: the chance constraint is bounded by a sum of indicators and moved into the cost by a Lagrangian dual
+  variable found by root finding; DP for a fixed multiplier; Theorem 2 gives primal–dual suboptimality bounds.
+- No risk budget as a state, no structure of the value in the risk level, no lattice. A duality gap can remain.
+- Contrast: RB-DP keeps the constraint exact by carrying w, with no Lagrangian relaxation and no duality gap.
+
+## Kitamura et al. (ICLR 2025; arXiv 2408.16286) — checked 2026-12-20
+
+- Robust constrained MDPs: objective and every constraint are worst cases over one uncertainty set U
+  (Def. 1, J_{c_n,U}); epigraph form with a bisection on b0 (Lemma 2, Thm 2), policy-gradient subroutine
+  (Thms 3–5, ε-optimal with O(ε^-4) robust evaluations); Theorem 1, Lagrangian methods can fail.
+- Same set for both terms; fully observed; no budget-structure result. No overlap with `thm:lattice`.
+
+## Naghshvar & Javidi (Ann. Statist. 2013; arXiv 1203.4626) — checked 2026-12-20
+
+- Active sequential hypothesis testing: Bayesian, single law; the controller picks the experiment; cost is
+  expected samples plus a penalty L on error (Problem (P), Def. 1 value functional V*(ρ) on the posterior).
+- Theorems 1–3 bound V* (via extrinsic Jensen–Shannon divergence); Defs. 3–5 order and asymptotic optimality.
+- No frequentist guarantee under a null class, no label budget, no risk-budget state. Relevance: query choice
+  under a single law; RB-DP adds a type-I constraint over an adaptive null.
+
+## Citation-level, recorded as inherited machinery
+
+- Iyengar (2005); Nilim & El Ghaoui (2005): rectangular robust DP, worst case attained at an extreme point per
+  stage. RB-DP inherits this for the risk recursion (`lem:risk`: supremum of a linear function of p over [0,q]).
+  Not read in full in this audit; the inheritance is standard and already credited in the paper.
+
 ## Pending (citation-level only so far)
 
 | Paper | Status | Note to check |
 |---|---|---|
 | Isom, Meyn & Braatz (AAAI 2008) | checked 2026-12-01 (earlier) | constraint value as a second vector over the belief simplex; re-record equation numbers |
 | Kim et al. (IJCAI 2011) | checked 2026-12-01 (earlier) | point-based CPOMDP; approximate; re-record numbers |
-| Santana et al. RAO* (AAAI 2016) | ? | chance constraint under one model; how risk is allocated to children |
-| Ono, Pavone et al. (2015) | ? | risk allocation; dual/Lagrangian |
-| Iyengar (2005); Nilim & El Ghaoui (2005) | ? | rectangularity; worst case on the cost law |
-| Kitamura et al. (2025); Ganguly et al. (2025) | ? | robust constrained MDPs; both laws worst case |
-| Naghshvar & Javidi (2013); Nitinawarat et al. (2013) | ? | active sequential testing; single law |
+| Santana et al. RAO* (AAAI 2016) | ? (AAAI and MIT hosts block automated fetch; ask the user for the PDF) | chance constraint under one model; how risk is allocated to children |
+| Ganguly et al. (2025) | ? | robust constrained MDP; not located by search yet |
 | Snell envelope / game-theoretic probability (Shafer–Vovk; Ramdas et al. 2023) | ? | task 1.7: is `prop:supermart` an instance of the Snell envelope of the promotion indicator under the null class? |
+| Nitinawarat, Atia & Veeravalli (2013) | ? | controlled sensing; not located by search yet |
