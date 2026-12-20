@@ -89,7 +89,7 @@ Build on `PROOF_REVIEW.md`; do not repeat it. Output `icml_extension/wp3/`.
 - [~] 3.6 (self-audit WP3_6_8_BOUNDS_AUDIT.md: holds) Off-grid risk-budget interpolation
 - [~] 3.7 (self-audit: holds) Belief-interpolation lower bound
 - [~] 3.8 (self-audit: holds; float tolerance stated in app proof) Extracted-policy upper bound and exact risk evaluation
-- [ ] 3.9 Minimal certifying supermartingale proposition
+- [~] 3.9 (self-audit WP3_9_SUPERMART_AUDIT.md: holds; timing of M_t at promotion clarified in statement) Minimal certifying supermartingale proposition
 - [ ] 3.10 Evidence-automaton lattice extension
 - [ ] 3.11 Complexity bounds
 - [ ] 3.12 General-budget evidence separation theorems (WP6)
@@ -191,3 +191,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP3.3 self-audit (hull attained by one fresh private coin; optimal via Kuhn; privacy necessary per the 5/8 example). R02 registered (2a455f4): caps q in {1/4,...,5/6} incl. four new values, plus fully revealing labels; running.
 - 2026-12-20: R02 outcome: 80/80 pass. Rational caps (8 values, 4 new): DP = sequence-form LP to 8.9e-16, 0 off-lattice breakpoints in 4,474 rows, 14 cells with positive restriction price. Fully revealing labels (20 cells): pass, closing the R01 gap; no positive restriction price there.
 - 2026-12-20: WP3.6-3.8 self-audit against the code: off-grid interpolation, belief-interpolation lower bound and extracted-policy upper bound hold; lattice mode uses N = d*2^B and reports L from the same DP (valid by cor:finite). Stated in the sandwich proof that risk is evaluated in double precision (max excess over alpha 3e-17 in R01) with a root-mixture repair.
+- 2026-12-20: WP3.9 self-audit of prop:supermart (a)-(c) and the gate corollary: holds; statement now says M_t = 1 after (not from) the first promotion.

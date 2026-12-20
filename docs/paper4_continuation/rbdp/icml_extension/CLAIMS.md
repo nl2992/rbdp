@@ -53,3 +53,4 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 - 2026-12-20 WP3.1-3.2: `lem:risk` and `thm:reduction` self-audited (WP3_1_2_REDUCTION_AUDIT.md); no breaking gap; status open pending 3.15.
 - 2026-12-20 R02: `thm:reduction` and `thm:lattice` for q in {1/4, 1/3, 3/7, 1/2, 4/7, 2/3, 3/4, 5/6} and K in 2..4 match the sequence-form LP to 8.9e-16 with 0 off-lattice breakpoints (60 fresh cells); fully revealing labels pass (20 cells). Numerical support; proof status open.
 - 2026-12-20 WP3.6-3.8: `cor:finite`, `cor:sandwich` self-audited against code; no breaking gap; float tolerance now stated. Status open pending 3.15.
+- 2026-12-20 WP3.9: `prop:supermart` self-audited; no breaking gap; status open pending 3.15.
