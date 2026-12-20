@@ -43,7 +43,7 @@ Priority order (user's recommendation): WP0 → WP1, WP3, WP6 (P0) → WP2 → W
   (Fauss et al.); active sequential testing (Naghshvar & Javidi; Nitinawarat et al.); one-sided POSGs.
 - [x] 1.2 Wider search (`icml_extension/WP1_VERDICT.md`): multi-environment MDPs, multi-objective reachability, robust chance constraints, parametric
   LP, partially observable stochastic games.
-- [~] 1.3 (backward done; forward sweep since 2020 left as a residual pre-submission check) Forward and backward citation search from the five closest papers.
+- [x] 1.3 (backward done; forward sweep WP1_3_FORWARD.md: 114 post-2020 citers of the five papers, no exact threshold representation; 3 uncited Markov sequential-testing papers flagged for the user) Forward and backward citation search from the five closest papers.
 - [x] 1.4 (none found; WP1_VERDICT.md) Does any work give a breakpoint set independent of the planning model and horizon?
 - [x] 1.5 (partly for the i.i.d. programme via Boutilier & Lu's construction with fixed weights; not for the adaptive cap; WP1_VERDICT.md) Does an existing theorem imply our lattice as a special case?
 - [x] 1.6 Work with distinct laws (found: Fauss et al. 2020, Eq. 2.17 — objective and constraints over different rectangular sets; NOVELTY_MATRIX) for objective and constraint.
@@ -249,3 +249,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: 3.14 marked done: the 'q≠1/2 and evidence automaton not yet gated' note was stale. R02 (q-caps, LP reference) and R03 (evidence automaton, LP reference) already ran these gates and pass. R05 460/500.
 - 2026-12-20: WP3.13: R22 outcome: 38/38 in-domain adversarial cells pass C1–C4 (max deviation 8.9e-16). 10 'alternative inside the null' cells refused by both the reference and RB-DP validation (kept as failures; outside the stated e0<1/2<e1 domain). Impossible automaton admission states remain untested. R05 ~464/500.
 - 2026-12-20: WP3.13 done: R03's instances include unreachable admission pairs in 147/170 cells and an empty admission set in 9; all pass DP = LP (max 1.3e-15). Found by enumerating reachable (z, used) pairs from the seeds; no new solve. R05 466/500.
+- 2026-12-20: WP1.3 done: forward sweep over 114 post-2020 citers of Boutilier & Lu, RAO*, Ho et al., Fauss et al., Chow & Pavone. No priority threat; 1.4/1.5 verdict unchanged. Three uncited related papers on sequential testing with Markov data / policy comparison flagged (2501.13187, 2602.17587, 2503.10966). R05 ~470/500.
