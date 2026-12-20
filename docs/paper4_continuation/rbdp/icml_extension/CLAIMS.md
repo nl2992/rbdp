@@ -65,3 +65,4 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 - 2026-12-20 WP6.19: mechanism finding (dev evidence): evidence-bar price on symmetric chains = no-promotion-after-loss; on asymmetric/boundary chains = early promotion. Not in paper; fresh grid needed before use.
 - 2026-12-20 WP2A (B-claim, separation): concrete HMM with same-law breakpoints sweeping an interval; adaptive breakpoints fixed in D_1; exact arithmetic. Status: checked (exact computation), proof sketch self-derived.
 - 2026-12-20 WP2B: prop:needed (H2)-(H4) slopes and breakpoints re-verified in exact LP arithmetic (wp2b_assumptions.py). The paper's statement matches. Possible refinement: H3 kink is null-determined (open whether a finer null lattice is exact).
+- 2026-12-20 WP4.1: Panel 1 correctness run in progress (R06); no computational claim yet.

@@ -106,7 +106,7 @@ Build on `PROOF_REVIEW.md`; do not repeat it. Output `icml_extension/wp3/`.
 Solvers: sequence-form LP; dense RB-DP; sparse RB-DP; uniform-grid risk DP; adaptively refined risk grid; generic
 parametric risk-split LP. Reuse `risk_budget_dp.py`, `risk_budget_dp_fast.py`, `risk_budget_dp_sparse.py`,
 `evidence_gap_v2/exact_lp.py`. Register the grid first. Common timeout and memory cap fixed in the registration.
-- [ ] 4.1 Panel 1, correctness: T ≤ 16, B ≤ 4.
+- [~] 4.1 Panel 1, correctness: T ≤ 16, B ≤ 4. (R06 registered cf1f48e; running: 96 cells x 6 solvers)
 - [ ] 4.2 Panel 2, matched accuracy: T ≤ 128, B ≤ 8.
 - [ ] 4.3 Panel 3, envelope: selected T ≤ 256, B ≤ 16.
 - [ ] 4.4–4.11 Metrics: wall time, peak RSS, retained breakpoints, states, U − L, risk-cap deviation, relative VOI
@@ -204,3 +204,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP2A: explicit two-state HMM (T=2, B=1) where the same-law value's hull vertex is exactly p(beta1) = 1/5 + 3 beta1/5 for every beta1 in (1/5, 1/2) (300/300 exact checks), while the adaptive null on the same instance keeps vertices in D_1 (309/309). R05 at ~40/500.
 - 2026-12-20: corrections: 2.3/2.4 to [~] (self-derived, pending 3.15 review); 2.8 to [~] (H1 only). R05 cost: 400 T-part tasks + 100 H-part tasks (not ~40) at ~131 s, ~7 h total; HZ at (128, 6, 0.1) may finish partial (LW@H left 39/100), to be reported as n of 100.
 - 2026-12-20: WP2B: H2 (kink 2/3, 3/2->0), H3 (5/8, 12/5->8/5), H4 (kappa/2 for 4 kappas) reproduced exactly; restoring H2/H4 returns kinks to D_1. Classification: H1 and belief-dependent H4 have a continuum of breakpoints; H2 is finite per instance and set by the costs; H3 is fixed by the null (a finer null lattice is open). R05 at ~50/500.
+- 2026-12-20: WP4.1: R06 registered (LP reference, dense, sparse, uniform grid K = 2/10/50; 96 cells) and started. First cells: dense/sparse U = L = LP to print precision; grid K = 2 has U - L = 0.034 at T = 4. R05 at ~75/500.
