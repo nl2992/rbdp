@@ -50,7 +50,7 @@ Priority order (user's recommendation): WP0 → WP1, WP3, WP6 (P0) → WP2 → W
 - [x] 1.7 (answer: largely yes, an instance of the game-theoretic upper-probability / robust Snell-envelope duality; see `icml_extension/WP1_7_SNELL.md`) Is the minimal-supermartingale result a direct consequence of a Snell-envelope or game-theoretic
   probability theorem?
 1B theorem-level comparison matrix (output `icml_extension/NOVELTY_MATRIX.md`):
-- [~] 1.8 One column per close prior work (`icml_extension/NOVELTY_MATRIX.md`: 10 papers checked; Isom, Kim (re-record), Ganguly, Nitinawarat pending) over the fields: objective law; constraint law; constraint quantity;
+- [~] 1.8 One column per close prior work (`icml_extension/NOVELTY_MATRIX.md`: 12 papers checked; Isom, Kim to re-record with numbers) over the fields: objective law; constraint law; constraint quantity;
   information acquisition; constraint-state update; value convex in risk budget; breakpoints known in advance;
   dependence of risk grid on belief; certified bounds; link to anytime-valid testing.
 - [ ] 1.9 Equation and theorem numbers for every cell.
@@ -179,3 +179,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP1 cont. Ono et al. (Lagrangian, duality gap), Kitamura et al. (one worst-case set for both terms), Naghshvar & Javidi (single-law active testing) checked: none has a budget-structure result. RAO* PDF blocked to automated fetch.
 - 2026-12-20: WP1.7 answered: `prop:supermart` (a)–(c) is the upper-probability/super-replication duality under a rectangular null; the paper should cite it and claim the use (optimising over strategies with the certificate attached), not the minimality.
 - 2026-12-20: RAO* read (user-supplied PDF): execution-risk recursion Eq. 12 splits the bound with the model's observation probabilities; deterministic policies; no structure result. Use as the WP2 same-law reference.
+- 2026-12-20: Ganguly et al. (NeurIPS 2025) and Nitinawarat et al. (TAC 2013) read from user-supplied PDFs: neither has a budget state or breakpoint result.

@@ -147,12 +147,30 @@ the only slack (`cor:sandwich`). F10 risk-to-go/α is a test supermartingale (`p
 - Verdict: RAO*'s Eq. 12 is the same-law split whose weights move with the belief. It is the concrete
   constrained-planning instance of the WP2 moving-breakpoint counterexample, and the right reference for 2.5.
 
+## Ganguly, Panaganti et al. (NeurIPS 2025) — checked 2026-12-20 (proceedings PDF supplied by the user)
+
+- Robust constrained MDPs: maximise reward and keep every expected cost below its threshold against the worst
+  model in an (s,a)-rectangular uncertainty set around a nominal model (Eqs. 1, 6); both terms worst case over the
+  same set. Builds on the epigraph form of Kitamura et al. (Eq. 2).
+- Method: a surrogate problem (Eq. 9, Prop. 1) solved by policy optimisation; Theorems 4.1 and 6.1 give iteration
+  complexity for an ε-gap, ε-violation policy under Assumptions 1–3 (Slater margin ξ; discounted-occupancy
+  domination β).
+- Fully observed; no budget state, no budget-structure result, no query decisions. No overlap with `thm:lattice`.
+
+## Nitinawarat, Atia & Veeravalli (IEEE TAC 2013) — checked 2026-12-20 (journal PDF supplied by the user)
+
+- Controlled sensing for multihypothesis testing: the control chooses the observation channel, not the state.
+  Fixed-sample-size and sequential settings; the sequential problem minimises expected stopping time subject to
+  error-probability constraints, one law per hypothesis (no adaptive null class).
+- Results are asymptotic: error exponents (Prop. 1, Thm 2) and first-order asymptotic optimality of a modified
+  Chernoff test (Thms 3–4); causal control can beat open-loop control.
+- No finite-horizon exact programme, no label budget, no cost under a separate alternative, no breakpoint result.
+  Relevance: closest testing-side precedent for choosing what to observe under error constraints.
+
 ## Pending (citation-level only so far)
 
 | Paper | Status | Note to check |
 |---|---|---|
 | Isom, Meyn & Braatz (AAAI 2008) | checked 2026-12-01 (earlier) | constraint value as a second vector over the belief simplex; re-record equation numbers |
 | Kim et al. (IJCAI 2011) | checked 2026-12-01 (earlier) | point-based CPOMDP; approximate; re-record numbers |
-| Ganguly et al. (2025) | ? | robust constrained MDP; not located by search yet |
 | Snell envelope / game-theoretic probability (Shafer–Vovk; Ramdas et al. 2023) | ? | task 1.7: is `prop:supermart` an instance of the Snell envelope of the promotion indicator under the null class? |
-| Nitinawarat, Atia & Veeravalli (2013) | ? | controlled sensing; not located by search yet |
