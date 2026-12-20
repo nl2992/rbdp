@@ -7,3 +7,4 @@
 {"eta": 0.75, "T": 128, "B": 6, "status": "memory", "peak_mb": 2154.640625}
 {"eta": 0.9, "T": 128, "B": 6, "status": "memory", "peak_mb": 2093.421875}
 {"eta": 0.75, "T": 128, "B": 8, "status": "memory", "peak_mb": 2106.59375}
+{"eta": 0.9, "T": 128, "B": 8, "status": "memory", "peak_mb": 2123.1875}
