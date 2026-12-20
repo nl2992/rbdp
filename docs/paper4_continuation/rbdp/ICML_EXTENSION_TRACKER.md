@@ -41,9 +41,9 @@ Priority order (user's recommendation): WP0 → WP1, WP3, WP6 (P0) → WP2 → W
   recursively constrained POMDPs (Ho et al.); chance-constrained planning (Santana et al.; Ono et al.); robust DP
   (Iyengar; Nilim & El Ghaoui); robust constrained MDPs (Kitamura et al.; Ganguly et al.); minimax sequential testing
   (Fauss et al.); active sequential testing (Naghshvar & Javidi; Nitinawarat et al.); one-sided POSGs.
-- [~] 1.2 Wider search (first pass in `icml_extension/WP1_VERDICT.md`; 3 candidates queued): multi-environment MDPs, multi-objective reachability, robust chance constraints, parametric
+- [x] 1.2 Wider search (`icml_extension/WP1_VERDICT.md`): multi-environment MDPs, multi-objective reachability, robust chance constraints, parametric
   LP, partially observable stochastic games.
-- [ ] 1.3 Forward and backward citation search from the five closest papers.
+- [~] 1.3 (backward done; forward sweep since 2020 left as a residual pre-submission check) Forward and backward citation search from the five closest papers.
 - [x] 1.4 (none found; WP1_VERDICT.md) Does any work give a breakpoint set independent of the planning model and horizon?
 - [x] 1.5 (partly for the i.i.d. programme via Boutilier & Lu's construction with fixed weights; not for the adaptive cap; WP1_VERDICT.md) Does an existing theorem imply our lattice as a special case?
 - [x] 1.6 Work with distinct laws (found: Fauss et al. 2020, Eq. 2.17 — objective and constraints over different rectangular sets; NOVELTY_MATRIX) for objective and constraint.
@@ -184,3 +184,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP1.4–1.5 verdict: no instance-free breakpoint result in prior work, but the i.i.d. half of the lattice is close to a corollary of Boutilier & Lu's level construction with fixed rational weights. Novelty centres on the adaptive cap and uniformity over beliefs/horizon. Phase 15: Plan C ~41/100 (file growing); Plan A file unchanged since 01:56 UTC (stalled).
 - 2026-12-20: WP1.10 done on the branch's paper: intro now credits Chow & Pavone (threshold state), constrained POMDP planners, Boutilier & Lu (PWLC, instance levels), Fauss et al. (separate laws), and claims (a) null-fixed split weights giving an instance-free lattice with the adaptive cap, (b) the cap as the price of safety, (c) the certificate via the Shafer–Vovk duality. app:related notes the i.i.d. lattice follows from Boutilier & Lu's construction with fixed weights. Body still ends on p. 8.
 - 2026-12-20: WP1.11 done: 8 specialist objections; two majors (reduction ≈ Chow & Pavone; i.i.d. lattice ≈ Boutilier & Lu) are conceded in the text; surviving novelty is the adaptive-cap lattice. Actions: cardinality corollary + minimal adaptive-cap example; WP2 separation proposition. WP1 remaining: 1.2/1.3 citation pass (3 queued papers).
+- 2026-12-20: WP1.2 done (Chow et al. uniform grid, Chatterjee et al., Vulcan read; none has an exact risk representation). WP1 is complete except the residual forward-citation sweep. Moving to WP3.

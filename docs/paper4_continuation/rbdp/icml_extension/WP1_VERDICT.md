@@ -12,6 +12,23 @@ found for the citation pass (1.3), not yet read:
 - Chow & Pavone's uniform-grid discretisation of the risk threshold (arXiv 1501.02024): confirms the field
   discretises the threshold numerically.
 
+## 1.2–1.3 Citation pass: the three queued papers, read 2026-12-20
+
+- Chow, Tamar, Mannor & Pavone, uniform-grid discretisation for risk-constrained control (arXiv 1501.02024):
+  approximates the threshold-state Bellman operator of Chow & Pavone on a uniform grid of the threshold and bounds
+  the error (Lemmas III.1–III.5, via Lipschitz continuity in the threshold). Confirms that the closest line of work
+  treats the threshold coordinate as continuous and discretises it with error; no exact finite representation.
+- Chatterjee, Elgyütt, Novotný & Rouillé, expectation optimisation with probabilistic guarantees in POMDPs
+  (IJCAI 2018, arXiv 1804.10601): maximise expected payoff subject to P(payoff ≥ τ) ≥ 1 − α in one POMDP;
+  Lemmas 1–3, Theorem 2 give an anytime Monte Carlo method with a risk-tracking state; no budget-structure result.
+- Santana-style risk-bounding functions, Vulcan (arXiv 1809.01220): the risk bound is a concave nondecreasing
+  function of reward; Theorem 1 gives a sufficient per-history condition for the chance constraint; Monte Carlo
+  tree search. Same law; no breakpoint result.
+
+None changes the 1.4/1.5 verdict. Backward citations of the five closest papers (Boutilier & Lu, Chow & Pavone,
+Ho et al., RAO*, Fauss et al.) are covered by the matrix; a forward-citation sweep (papers citing Boutilier & Lu
+and Chow & Pavone since 2020) is left as a residual check before submission.
+
 ## 1.4 Does any work give a breakpoint set independent of the planning model and horizon?
 
 None of the 14 papers read (NOVELTY_MATRIX.md) does. Boutilier & Lu (UAI 2016) compute useful budget levels from
