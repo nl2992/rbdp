@@ -68,3 +68,4 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 - 2026-12-20 WP4.1: Panel 1 correctness run in progress (R06); no computational claim yet.
 - 2026-12-20 WP4.1 (checked, R06): lattice RB-DP certifies the LP optimum (U - L <= 3.6e-15) on 96/96 small cells; uniform grids reach the same value with loose certificates. No speed-dominance claim from Panel 1 alone.
 - 2026-12-20 WP4.2: Panel 2 running (R07); no claim yet.
+- 2026-12-20 WP5: two-price sweeps running (R08); no claim yet.
