@@ -45,3 +45,7 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 | B6 | RB-DP ≥10× faster at matched certified accuracy in a stated regime | WP4 | registered benchmark | open (aspirational) |
 | B7 | Two-price regime map with certified separations | WP5 | L_G − U_A > 0 rule | open |
 | B8 | Lattice extends to fixed categorical nulls | WP7 | exact rational LP check K = 3–5 | open |
+
+## WP3 numerical evidence log
+
+- 2026-12-20 R01: lattice exactness (A-claims on `thm:lattice`, the reduction and certified bounds) agree with the exact strategy-tree reference to 1.5e-14 on 76 fresh cells, q = 1/2, d = 1, T ≤ 7, B ≤ 3. Numerical support only; proof status unchanged (open). Fully revealing labels and q ≠ 1/2 untested.

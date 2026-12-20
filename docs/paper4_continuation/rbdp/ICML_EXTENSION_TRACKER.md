@@ -93,10 +93,10 @@ Build on `PROOF_REVIEW.md`; do not repeat it. Output `icml_extension/wp3/`.
 - [ ] 3.10 Evidence-automaton lattice extension
 - [ ] 3.11 Complexity bounds
 - [ ] 3.12 General-budget evidence separation theorems (WP6)
-- [ ] 3.13 Adversarial cases: beliefs 0 and 1; zero-probability branches; (near-)deterministic transitions; tied
+- [~] 3.13 (R01: beliefs 0/1, deterministic transitions, ties, alpha=1/64 pass; fully revealing labels unchecked, reference rejects them) Adversarial cases: beliefs 0 and 1; zero-probability branches; (near-)deterministic transitions; tied
   continuation values; off-grid α; rational caps with nontrivial denominators; B = 0, 1, label exhaustion; alternatives
   incompatible with the null; randomising before any evidence; automata with impossible admission states.
-- [ ] 3.14 Numerical gates on small rational instances: full strategy-tree LP with L_RB ≤ V*_LP ≤ U_RB; exact
+- [~] 3.14 (R01 passed on 76/80 fresh cells, max deviation 1.5e-14; 4 reference refusals kept as failures; q≠1/2 and evidence automaton not yet gated) Numerical gates on small rational instances: full strategy-tree LP with L_RB ≤ V*_LP ≤ U_RB; exact
   agreement for exact-rational code; tolerance 1e-10 otherwise; zero unexplained violations of the label budget,
   the risk cap, the sandwich and the lattice breakpoint property.
 - [U] 3.15 Independent human proof review (FINALISATION_CHECKLIST 1.5).
@@ -185,3 +185,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP1.10 done on the branch's paper: intro now credits Chow & Pavone (threshold state), constrained POMDP planners, Boutilier & Lu (PWLC, instance levels), Fauss et al. (separate laws), and claims (a) null-fixed split weights giving an instance-free lattice with the adaptive cap, (b) the cap as the price of safety, (c) the certificate via the Shafer–Vovk duality. app:related notes the i.i.d. lattice follows from Boutilier & Lu's construction with fixed weights. Body still ends on p. 8.
 - 2026-12-20: WP1.11 done: 8 specialist objections; two majors (reduction ≈ Chow & Pavone; i.i.d. lattice ≈ Boutilier & Lu) are conceded in the text; surviving novelty is the adaptive-cap lattice. Actions: cardinality corollary + minimal adaptive-cap example; WP2 separation proposition. WP1 remaining: 1.2/1.3 citation pass (3 queued papers).
 - 2026-12-20: WP1.2 done (Chow et al. uniform grid, Chatterjee et al., Vulcan read; none has an exact risk representation). WP1 is complete except the residual forward-citation sweep. Moving to WP3.
+- 2026-12-20: R01 registered (e1c4edb) then run: 76/80 fresh cells pass all four criteria (sandwich, tight sandwich, U−L ≤ 1e-6, risk ≤ α) in both modes; max |RB-DP − exact reference| 1.5e-14; 5 cells with positive restriction price. 4 failures: fully revealing labels, which the reference model refuses. Phase 15: Plan C ~43/100 (last write 08:26 UTC); Plan A stalled since 01:56 UTC.

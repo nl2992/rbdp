@@ -28,3 +28,15 @@ Seed 20261220 (never used before). Output: `docs/paper4_continuation/rbdp/result
 
 Outcome rule: any violation of 1, 2 or 4 is a falsification event (logged, investigated, not hidden). A violation
 of 3 alone downgrades the "exact at small sizes" statement, not validity.
+
+## Outcome (run 2026-12-20, results/icml_extension/wp3_gate_R01.json)
+
+- 76 of 80 cells solved by both solvers; 152 cell-modes. The reference was tight in all 152.
+- C1, C2: no violation. Largest |RB-DP − reference| over L and U: 1.5e-14.
+- C3: largest U_RB − L_RB = 8.9e-16.
+- C4: largest extracted-policy risk − alpha = 2.8e-17.
+- Positive restriction price (U_causal − U_iid > 1e-9) in 5 cells, so the adaptive cap was active in part of the set.
+- Adversarial coverage solved: degenerate prior 9, extreme transitions 11 (including 0 and 1), ties 10, alpha = 1/64 6.
+- **4 failures (C5), kept:** all four are the "reveal" adversarial cells (e0 = 0 or e1 = 1). The reference model
+  rejects them (`RegimeModel`: emissions must lie strictly inside (0, 1)), so neither solver was compared there.
+  Fully revealing labels remain unchecked; they need a reference that admits zero-probability observations.
