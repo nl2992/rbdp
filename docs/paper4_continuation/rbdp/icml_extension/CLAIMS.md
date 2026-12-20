@@ -89,3 +89,4 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 - 2026-12-20 WP9.9 (checked): appendix primary and pooled comparison numbers reproduce from primary_stats.json.
 - 2026-12-20 WP9.9 (checked): P5r longer-horizon numbers (4 intervals, 0.025 grid shift, 11-24 datasets up to 20α) reproduce from phase14/summary.md.
 - 2026-12-20 WP9.9 (checked): tab:cluster and tab:robust reproduce. All main-body and appendix tables checked; four findings pending the user's go-ahead.
+- 2026-12-20 WP9.9 (checked): tab:sota64 reproduces from stage4_summary.json; the (128,6,0.1) best-of-all interval should be made identical to the primary paragraph's (pending the user).

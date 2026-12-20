@@ -103,3 +103,12 @@ Findings:
 
 Not checked: figure-embedded numbers, the stream domain split (23/5/4/12), and tab:sota64 and the other Phase 13
 tables beyond the regenerated JSONs.
+- tab:sota64: 8/8 rows match `phase13/stage4_summary.json` (n, RB-DP mean, point differences, and the 95% intervals
+  for HZ, CR, WSR, SMT and best-of-all).
+5. One comparison, three intervals. RB-DP against the best fit-selected comparator at (128, 6, 0.1) has the point
+   estimate −0.587 everywhere, but:
+   - tab:sota64 prints [−1.195, −0.098] (stage4_summary);
+   - the appendix primary paragraph prints [−1.191, −0.066] (primary_stats "primary", 10,000 clustered draws);
+   - primary_stats "family" gives [−1.194, −0.087].
+   Each comes from a different bootstrap run. Fix: print the primary_stats interval in the table cell, or note that
+   the table uses the stage-4 bootstrap. No conclusion changes: every interval excludes 0.
