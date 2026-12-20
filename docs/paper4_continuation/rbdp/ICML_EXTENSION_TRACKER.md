@@ -135,8 +135,8 @@ Source: `drafts/app_evidence_v2.tex`, `evidence_gap_v2/`, `EVIDENCE_SEPARATION_V
   finite-horizon lower bound (alpha[Bv1(1-r^L)^2 - A1], T >= BL+1)  - [x] 6.8 minimum operationally meaningful horizon (T* table).
 6B comparator hierarchy G1 batch; G2 stake-1; G3 fixed fraction; G4 mixtures; G5 adaptive predictable betting with
 first-crossing promotion; G6 optimal queries under a prescribed evidence rule; G7 RB-DP:
-- [ ] 6.9 definitions  - [ ] 6.10 inclusions  - [ ] 6.11 optimisers for G3–G6  - [ ] 6.12 which give a provable gap
-- [ ] 6.13 broadest class with a nonvanishing asymptotic gap  - [ ] 6.14 counterexamples to overgeneralisation.
+- [~] 6.9 definitions  - [~] 6.10 inclusions  - [~] 6.11 optimisers for G3–G6  - [~] 6.12 which give a provable gap
+- [~] 6.13 broadest class with a nonvanishing asymptotic gap  - [~] 6.14 counterexamples to overgeneralisation. (all in icml_extension/WP6B_HIERARCHY.md; review pending)
 Constraint: Proposition `prop:supermart` means no universal gap against all e-process decisions; separations are
 against named architectures only.
 6C evidence-free promotion:
@@ -198,3 +198,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP6.3: conditional win-probability lemma at finite L (needs r^L <= 1-r) gives E N <= log(2/alpha)/gamma_L with no independence or limit law; 0 violations on 3.55M points; first run without the condition had 15,609 violations (kept). Phase 15 Plan C ~48/100 (10:02 UTC).
 - 2026-12-20: R04 outcome: draft thm:evidence2(1) gate bound holds in 332 checks against the independent strategy-tree LP (both the win and the new loss-allowed versions), 13 tight; 0 errors. 6.5 done; 6.4 audited.
 - 2026-12-20: WP6.6-6.8: explicit finite-T bound Delta_1(T) >= alpha[Bv1(1-r^L)^2 - A1] (T >= BL+1, under E.8); on 249 certified sweep cells it is positive everywhere and equal to the exact gap at the median; one cell exceeds the bracket's lower end by 7.2e-9 but lies inside the bracket (kept). T* = 5-33 rounds for B <= 8, r <= 0.4, g = 0.5. Phase 15 Plan C ~49/100 (10:20 UTC).
+- 2026-12-20: WP6B (6.9-6.14) written: G1-G7 definitions, inclusion chain G3 ⊆ G4 ⊆ G5 ⊆ G6(BAR1) ⊆ G7 (G2 ⊆ conv G5, G1 ⊆ G6(BAR_B)), gap table by class, new proposition: a cap pi_bar < 1 on alternative promotion probability gives liminf share >= 1 - pi_bar; counterexamples incl. zero gap for model-based e-process gates (prop:supermart). Phase 15 Plan C ~50/100 (10:40 UTC).
