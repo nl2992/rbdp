@@ -37,7 +37,7 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 
 | ID | Proposed claim | WP | Gate | Status |
 |---|---|---|---|---|
-| B1 | No prior theorem gives an instance- and horizon-independent breakpoint set | WP1 | NOVELTY_MATRIX with theorem numbers; specialist review | open |
+| B1 | No prior theorem gives an instance- and horizon-independent breakpoint set | WP1 | NOVELTY_MATRIX with theorem numbers; specialist review | supported for the adaptive programme; i.i.d. case near-corollary of Boutilier & Lu (WP1_VERDICT); 1.11 review open |
 | B2 | Same-law chance constraints have belief-dependent breakpoints; no universal finite exact grid | WP2 | exact rational proof + HMM instance | open |
 | B3 | Each lattice assumption is necessary, with minimal counterexamples surviving convexification | WP2 | exact rational checks | open |
 | B4 | Δ_G for stake-1 grows linearly in B; ρ_G ≥ 1/2 asymptotically | WP6 | independent derivation + finite-horizon check | open (source: drafts/app_evidence_v2.tex) |

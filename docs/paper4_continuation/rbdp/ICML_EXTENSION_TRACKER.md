@@ -41,11 +41,11 @@ Priority order (user's recommendation): WP0 → WP1, WP3, WP6 (P0) → WP2 → W
   recursively constrained POMDPs (Ho et al.); chance-constrained planning (Santana et al.; Ono et al.); robust DP
   (Iyengar; Nilim & El Ghaoui); robust constrained MDPs (Kitamura et al.; Ganguly et al.); minimax sequential testing
   (Fauss et al.); active sequential testing (Naghshvar & Javidi; Nitinawarat et al.); one-sided POSGs.
-- [ ] 1.2 Wider search: multi-environment MDPs, multi-objective reachability, robust chance constraints, parametric
+- [~] 1.2 Wider search (first pass in `icml_extension/WP1_VERDICT.md`; 3 candidates queued): multi-environment MDPs, multi-objective reachability, robust chance constraints, parametric
   LP, partially observable stochastic games.
 - [ ] 1.3 Forward and backward citation search from the five closest papers.
-- [~] 1.4 Does any work give a breakpoint set independent of the planning model and horizon?
-- [ ] 1.5 Does an existing theorem imply our lattice as a special case?
+- [x] 1.4 (none found; WP1_VERDICT.md) Does any work give a breakpoint set independent of the planning model and horizon?
+- [x] 1.5 (partly for the i.i.d. programme via Boutilier & Lu's construction with fixed weights; not for the adaptive cap; WP1_VERDICT.md) Does an existing theorem imply our lattice as a special case?
 - [x] 1.6 Work with distinct laws (found: Fauss et al. 2020, Eq. 2.17 — objective and constraints over different rectangular sets; NOVELTY_MATRIX) for objective and constraint.
 - [x] 1.7 (answer: largely yes, an instance of the game-theoretic upper-probability / robust Snell-envelope duality; see `icml_extension/WP1_7_SNELL.md`) Is the minimal-supermartingale result a direct consequence of a Snell-envelope or game-theoretic
   probability theorem?
@@ -181,3 +181,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: RAO* read (user-supplied PDF): execution-risk recursion Eq. 12 splits the bound with the model's observation probabilities; deterministic policies; no structure result. Use as the WP2 same-law reference.
 - 2026-12-20: Ganguly et al. (NeurIPS 2025) and Nitinawarat et al. (TAC 2013) read from user-supplied PDFs: neither has a budget state or breakpoint result.
 - 2026-12-20: Isom et al. and Kim et al. re-recorded with equation numbers. Isom's quickest-detection example is a false-alarm probability constraint under one law: the closest earlier first-action probability constraint. 1.1, 1.8, 1.9 done.
+- 2026-12-20: WP1.4–1.5 verdict: no instance-free breakpoint result in prior work, but the i.i.d. half of the lattice is close to a corollary of Boutilier & Lu's level construction with fixed rational weights. Novelty centres on the adaptive cap and uniformity over beliefs/horizon. Phase 15: Plan C ~41/100 (file growing); Plan A file unchanged since 01:56 UTC (stalled).
