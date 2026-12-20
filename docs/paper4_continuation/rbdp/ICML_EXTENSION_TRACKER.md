@@ -240,3 +240,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP5.3–5.4: R19 registered (1e8ca44) and running: BAR1–3, S1–3, M1 optima at G=401 on the 19 R08 cells, to be compared with Γ, Δ_G and Π_R. R05 438/500.
 - 2026-12-20: WP5.3–5.4 done (R19). Evidence architectures: free on persistent/independent chains; BAR1 / S1 cost 0.05–0.38 of VOI on anti-persistent chains; M1 free in 19/19; ordering on the base anti-persistent cell Δ_G 0 < BAR1 = S1 0.095 < Γ 0.13 < S2 0.25 < Π_R 0.43. R05 ~440/500.
 - 2026-12-20: WP5.8 done: every comparator prices promotion with RB-DP's own post-promotion routines. Found and fixed a latent cache-key bug in runner.get_post (c and k omitted); all callers used default c, k, so no result changes. R05 441/500.
+- 2026-12-20: correction to the WP5.8 entry: the pytest suite was not run (pytest not installed); the get_post fix is verified by a direct check only.

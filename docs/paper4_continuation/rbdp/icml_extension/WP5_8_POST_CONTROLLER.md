@@ -22,6 +22,8 @@ depends on both. At (3/4, 3/4, 0.1, 0.9, 1/2, T = 16, B = 3), P(4, 1, 0.5) is 6.
 - Every `get_post` caller (Phase 7 run_study, Phase 9, Phase 11, Phase 13 panel) builds chains with the defaults
   c = 0.01 and k = 0. The runs that vary c or k (Phase 12b, R08, R17, R19) build `Post` fresh or do not use it. No
   committed result is affected.
-- The key now includes c and k. The test suite (`test_iid_tightness.py`) passes.
+- The key now includes c and k. Verified directly: chains that differ only in c get distinct `Post` objects (6.190 vs
+  6.180), and an identical key returns the cached one. The pytest suite was not run, because pytest is not installed
+  in this environment and `test_iid_tightness.py` imports it.
 
 Status: 5.8 [x].
