@@ -86,9 +86,9 @@ Build on `PROOF_REVIEW.md`; do not repeat it. Output `icml_extension/wp3/`.
 - [~] 3.3 (self-audit WP3_3_CONVEX_AUDIT.md: holds; no text change) Convexification with private randomisation
 - [~] 3.4 (self-audit `icml_extension/WP3_4_LATTICE_AUDIT.md`: no gap breaking the theorem; 4 presentation gaps closed in the branch appendix; independent review 3.15 outstanding) Dyadic lattice theorem
 - [~] 3.5 (R02: 60 fresh cells, 8 caps incl. 1/4, 3/7, 4/7, 5/6, all pass; proof step (vi) audited in WP3_4; review 3.15 outstanding) Rational binary caps
-- [ ] 3.6 Off-grid risk-budget interpolation
-- [ ] 3.7 Belief-interpolation lower bound
-- [ ] 3.8 Extracted-policy upper bound and exact risk evaluation
+- [~] 3.6 (self-audit WP3_6_8_BOUNDS_AUDIT.md: holds) Off-grid risk-budget interpolation
+- [~] 3.7 (self-audit: holds) Belief-interpolation lower bound
+- [~] 3.8 (self-audit: holds; float tolerance stated in app proof) Extracted-policy upper bound and exact risk evaluation
 - [ ] 3.9 Minimal certifying supermartingale proposition
 - [ ] 3.10 Evidence-automaton lattice extension
 - [ ] 3.11 Complexity bounds
@@ -190,3 +190,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP3.1-3.2 self-audit of lem:risk and thm:reduction: both hold. Added to app:proofs: monotonicity of m in the successor decomposition, closed hull for attainment, and the Chow & Pavone credit sentence (O1). Phase 15 Plan C ~44/100 (last write 08:46 UTC); Plan A stalled since 01:56 UTC.
 - 2026-12-20: WP3.3 self-audit (hull attained by one fresh private coin; optimal via Kuhn; privacy necessary per the 5/8 example). R02 registered (2a455f4): caps q in {1/4,...,5/6} incl. four new values, plus fully revealing labels; running.
 - 2026-12-20: R02 outcome: 80/80 pass. Rational caps (8 values, 4 new): DP = sequence-form LP to 8.9e-16, 0 off-lattice breakpoints in 4,474 rows, 14 cells with positive restriction price. Fully revealing labels (20 cells): pass, closing the R01 gap; no positive restriction price there.
+- 2026-12-20: WP3.6-3.8 self-audit against the code: off-grid interpolation, belief-interpolation lower bound and extracted-policy upper bound hold; lattice mode uses N = d*2^B and reports L from the same DP (valid by cor:finite). Stated in the sandwich proof that risk is evaluated in double precision (max excess over alpha 3e-17 in R01) with a root-mixture repair.
