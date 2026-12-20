@@ -108,8 +108,8 @@ parametric risk-split LP. Reuse `risk_budget_dp.py`, `risk_budget_dp_fast.py`, `
 `evidence_gap_v2/exact_lp.py`. Register the grid first. Common timeout and memory cap fixed in the registration.
 - [x] 4.1 Panel 1, correctness: T ≤ 16, B ≤ 4. (R06: 96/96 pass for dense and sparse vs LP; grids match value, gap up to 0.80)
 - [x] 4.2 Panel 2, matched accuracy: T ≤ 128, B ≤ 8. (R07: sparse certifies <=1e-3 in 30/32 non-trivial cells, median 0.97 s; refine-to-K=64 reaches it in 0/32, median gap 0.084 after 64 s; grids-win false)
-- [~] 4.3 Panel 3, envelope: selected T ≤ 256, B ≤ 16. (R16 registered 3a45e10; running)
-- [ ] 4.4–4.11 Metrics: wall time, peak RSS, retained breakpoints, states, U − L, risk-cap deviation, relative VOI
+- [x] 4.3 Panel 3, envelope: selected T ≤ 256, B ≤ 16. (R16: 13/16 ok; envelope B≤12 at T≤256 (persistent), B=16 at T=128 (anti-persistent); 2 timeouts + 1 memory failure at B=16 kept)
+- [~] 4.4–4.11 (Panels 1–3 report wall time, peak RSS, U − L, risk − α, relative VOI loss, time to U − L ≤ 1e-3, timeouts and memory failures; retained breakpoints and state counts not yet logged) Metrics: wall time, peak RSS, retained breakpoints, states, U − L, risk-cap deviation, relative VOI
   loss vs reference, time/memory to accuracy targets, timeouts and memory failures (kept).
 Axes: T ∈ {4,…,256}; B ∈ {1,2,3,4,6,8,12,16}; α ∈ {0.01,0.05,0.1,0.2}; K ∈ {2,3,4}; persistent / independent /
 anti-persistent; G ∈ {51,101,201,401}; risk resolution coarse / matched-states / matched-accuracy.
@@ -234,3 +234,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP9.9: six data figures regenerate pixel-identically. Number-check coverage complete; five findings await the user's decision. R05 414/500.
 - 2026-12-20: WP5.2: R17 registered and started (P5r vs RB-DP on the 19 R08 cells, G=401). V_A reproduces R08. First anti-persistent cell (η=2/3): P5r loses 44% of VOI_A where Γ is 0.007. WP4.4–4.11 metrics are covered by Panels 1–3 (to be marked when Panel 3 ends).
 - 2026-12-20: WP5.2 done (R17 outcome). P5r costs Γ + Π_R; Π_R/Γ 1.1–7.9 and Π_R/VOI_A 0.18–0.67 on all 16 anti-persistent cells; Π_R = Γ = 0 on persistent/independent chains; P5r risk ≤ α everywhere. R05 430/500.
+- 2026-12-20: WP4.3 done (R16 outcome): sparse envelope under 1 h / 3 GB is B≤12 at T≤256 on both chains and B=16 at T=128 on the anti-persistent chain; B=16 persistent times out, B=16 T=256 anti-persistent hits memory. G=401 halves U-L on the persistent chain at T=128. 4.4–4.11 set to [~].
