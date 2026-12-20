@@ -72,3 +72,28 @@ condition is necessary for this proof step; it is the same condition as (E.10).
 
 6.3 status: the order-of-limits gap is closed by this lemma (self-derived; review pending). The written proof of
 thm:evidence3(1) should be replaced by this finite-L version.
+
+## WP6.6–6.8: explicit finite-horizon bound and minimum horizon (2026-12-20)
+
+**Bound (6.7).** Under (E.8), for even L with r^L ≤ 1 − r and T ≥ BL + 1,
+Δ_1(T) ≥ α[B v1 (1 − r^L)² − A_1], with A_1 = (B − 1)v1 + G1. This combines (E.10), a finite-T lower bound on
+RB-DP's value of information, with thm:evidence2(1), the gate upper bound valid at every T. It needs no limit.
+
+**Against exact values (6.6).** Script `icml_extension/wp6_finiteT.py` uses the existing certified sweep
+(development evidence, 412 cells). 261 cells satisfy (E.8), and 249 of them are long enough for the bound to apply.
+In all 249 the bound is positive. Its ratio to the certified gap has min 0.29, median 1.000, max 1.0000017, so at
+the sweep's horizons the explicit bound is essentially the exact gap. **One flag kept:** at (B, r, g, α, T) =
+(8, 0.2, 0.5, 0.1, 128) the bound, 0.00416666665, exceeds the bracket's lower end by 7.2e-9. The certified bracket is
+[0.0041666595, 0.0041666776] and contains the bound, so this is belief-grid slack, not a violation.
+
+**Minimum horizon (6.8).** T*(B, r, g) is the smallest BL + 1 at which the bound is positive. At g = 0.5:
+
+| B | r = 0.05 | r = 0.2 | r = 0.4 |
+|---|---|---|---|
+| 2 | 5 | 5 | 9 |
+| 4 | 9 | 9 | 17 |
+| 8 | 17 | 17 | 33 |
+
+The evidence-bar price is provably positive from a horizon of a few rounds per label. The paper's real-data horizons
+(T = 32 to 256) are above T* for every B ≤ 8 at these dependences, but the real panel's (r, g) are fitted, not
+symmetric, so this does not transfer directly.

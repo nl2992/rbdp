@@ -131,8 +131,8 @@ Source: `drafts/app_evidence_v2.tex`, `evidence_gap_v2/`, `EVIDENCE_SEPARATION_V
 6A validate:
 - [~] 6.1 Independent derivation (WP6_1_DERIVATION.md: no error; open point is 6.3)  - [~] 6.2 posterior contraction and LR bounds (re-derived)  - [~] 6.3 (finite-L conditional lemma replaces the limit law; checked on 3.55M points; WP6_1_DERIVATION.md) finite-horizon construction
   and order of limits  - [~] 6.4 randomised policies in the comparator class (proofs average over the private seed or use concavity over mixtures; R04 LP covers mixtures)  - [x] 6.5 restricted-gate upper bound (R04: 332 checks vs strategy-tree LP, 0 violations, 13 tight)
-  via an independent optimiser  - [ ] 6.6 asymptotic gap vs exact finite-horizon values  - [ ] 6.7 explicit
-  finite-horizon lower bound  - [ ] 6.8 minimum operationally meaningful horizon.
+  via an independent optimiser  - [x] 6.6 asymptotic gap vs exact finite-horizon values (249 sweep cells; bound/gap median 1.000)  - [x] 6.7 explicit
+  finite-horizon lower bound (alpha[Bv1(1-r^L)^2 - A1], T >= BL+1)  - [x] 6.8 minimum operationally meaningful horizon (T* table).
 6B comparator hierarchy G1 batch; G2 stake-1; G3 fixed fraction; G4 mixtures; G5 adaptive predictable betting with
 first-crossing promotion; G6 optimal queries under a prescribed evidence rule; G7 RB-DP:
 - [ ] 6.9 definitions  - [ ] 6.10 inclusions  - [ ] 6.11 optimisers for G3–G6  - [ ] 6.12 which give a provable gap
@@ -197,3 +197,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: WP6.1-6.2: independent re-derivation of thm:evidence2/evidence3; all algebra symbolic-checked and inequalities checked on 20,000 random draws (0 violations). Open: 6.3 order of limits and a finite-L bound for the betting gate.
 - 2026-12-20: WP6.3: conditional win-probability lemma at finite L (needs r^L <= 1-r) gives E N <= log(2/alpha)/gamma_L with no independence or limit law; 0 violations on 3.55M points; first run without the condition had 15,609 violations (kept). Phase 15 Plan C ~48/100 (10:02 UTC).
 - 2026-12-20: R04 outcome: draft thm:evidence2(1) gate bound holds in 332 checks against the independent strategy-tree LP (both the win and the new loss-allowed versions), 13 tight; 0 errors. 6.5 done; 6.4 audited.
+- 2026-12-20: WP6.6-6.8: explicit finite-T bound Delta_1(T) >= alpha[Bv1(1-r^L)^2 - A1] (T >= BL+1, under E.8); on 249 certified sweep cells it is positive everywhere and equal to the exact gap at the median; one cell exceeds the bracket's lower end by 7.2e-9 but lies inside the bracket (kept). T* = 5-33 rounds for B <= 8, r <= 0.4, g = 0.5. Phase 15 Plan C ~49/100 (10:20 UTC).

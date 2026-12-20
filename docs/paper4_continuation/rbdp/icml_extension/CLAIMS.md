@@ -59,3 +59,4 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 - 2026-12-20 WP6.1: draft theorems evidence2/evidence3 (B-claims, not in paper) re-derived; algebra checked symbolically; open: order of limits in evidence3(1). Status open.
 - 2026-12-20 WP6.3: evidence3(1) order-of-limits gap closed by a finite-L conditional lemma (self-derived, numerically checked). Status open pending review.
 - 2026-12-20 R04: evidence2(1) gate bound (both versions) verified numerically against the strategy-tree LP on 80 fresh cells; tight on 13 checks.
+- 2026-12-20 WP6.6-6.8: proposed claim: explicit finite-horizon evidence-bar gap bound with minimum horizon T*; checked on development sweep (249 cells). Status open (draft, review pending).
