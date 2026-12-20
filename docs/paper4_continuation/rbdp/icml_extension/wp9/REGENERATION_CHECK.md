@@ -43,3 +43,15 @@ Still to compare: REAL_CHAINS.md-sourced replay rows (main.tex 351, 354, 555) an
   and `phase11_msprt_replay.jsonl` (P8, P8c). The checks: 100 datasets, 9,525 windows, mean realised cost to 3
   decimals, paired mean difference to RB-DP, and dataset counts with exact adaptive risk > α (21, 12 and 5 for P3,
   P4 and P5; 0 elsewhere). The bootstrap intervals were not recomputed.
+- Section 7 panel prose (main.tex 351–354), recomputed from `phase9_panel.jsonl` + `phase10_baselines_panel9.jsonl` +
+  `phase10c_baselines_panel9.jsonl` (528 settings, 44 chains) and `phase11_msprt_panel.jsonl`:
+  - RB-DP and the repaired policies are safe in 528/528.
+  - P3/P4/P5 break the budget on 40 of 44 chains, at most 8α (F:geyser).
+  - RB-DP is cheaper than the best safe baseline in 268, and costlier in 0.
+  - Median VOI shares: P3c 0.2853, P4c 0.3315, P5r 0.5989, P8c 0.4509. These match the paper's 0.29, 0.33, 0.60
+    and 0.45.
+  - Chains: 32 anti-persistent and 12 persistent, by fitted λ.
+  All numbers match. REAL_CHAINS.md's "P4c 0.34" is the 35-chain (420-setting) figure; the paper correctly uses the
+  44-chain one.
+  Not checked: the domain split (23 texts, 5 proteins, 4 geysers, 12 challenger-wins). The chain-id prefixes alone
+  do not settle it.

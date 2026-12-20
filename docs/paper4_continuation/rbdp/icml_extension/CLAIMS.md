@@ -83,3 +83,4 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 - 2026-12-20 WP9.9 (checked): RQ2 numbers (91/102 safe and free; 11 unsafe at 1.5α–4α; Γ<=0.013) regenerate byte-identically from safety_cost_summary.py. tab:kstate row (3, 9/10, 3) is stale: add ρΓ(64)=0.1615 and set Γ=0.0430 (pending the user's go-ahead).
 - 2026-12-20 WP9.9 (checked): tab:e3 (36 cells) and tab:e4 (8 rows) reproduce from e2e3_fast_cells.jsonl and e4_baselines.jsonl.
 - 2026-12-20 WP9.9 (checked): tab:replay reproduces from raw replay files (13 rows; bootstrap CIs not recomputed).
+- 2026-12-20 WP9.9 (checked): RQ1/RQ3 numbers in Section 7 reproduce from the 528-setting panel files.
