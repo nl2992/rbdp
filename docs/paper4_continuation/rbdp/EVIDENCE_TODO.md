@@ -132,10 +132,12 @@ Early reading from that 11:25 summary ((128,6,.05) then had 66 of 98 datasets), 
   * Fallback: LW head to head at T = 32, 64, 128; W1 for Question A only.
   * Stage 4: at (64,6) and (128,6), both alphas, the rule-U head to head is the Stage 4 calculation. It is quoted from the
     paper, never recomputed or re-summarised, without the author's explicit permission. This also holds for 6.4-6.6.
-- [ ] **6.4 Repeated seeds** (at least 20) or exact averaging over randomisation; dataset-clustered and equal-weighted intervals.
-- [ ] **6.5 Behaviour metrics:** promotion probability, promotions with no label and with no win, labels before and after
+- [x] **6.4 Repeated seeds** (at least 20) or exact averaging over randomisation; dataset-clustered and equal-weighted intervals.
+  * DONE 2026-12-21 for the 7 new configurations: exact averaging, dataset-clustered, equal-weighted and family-clustered intervals in `wp6_fresh.md`. The 5 seen configurations keep their stored single-draw rows (noise about 0.035, item 6.0).
+- [x] **6.5 Behaviour metrics (done except labels and switches after promotion, which the stored rows do not hold):** promotion probability, promotions with no label and with no win, labels before and after
       promotion, promotion time, later switches, time, memory, L-U.
-- [ ] **6.6 Figure:** held-out cost by rule against RB-DP-U and same-rule comparators, all configurations.
+- [x] **6.6 Figure:** held-out cost by rule against RB-DP-U and same-rule comparators, all configurations.
+  * DONE 2026-12-21 for the RB-DP rules against U: `evidence_work/wp6_figure.{pdf,png,csv}` (`wp6_figure.py`), 12 configurations, 5 seen (one draw) and 7 new (exact average). Same-rule comparators are not drawn: they wait for 6.3. Not in the paper.
   * Success for WP6. These thresholds were set on 2026-11-30 with the 5 seen configurations already known, so only the
     7 new ones test them:
     - **Must:** no risk or rule violation; all 12 configurations complete for RB-DP.
