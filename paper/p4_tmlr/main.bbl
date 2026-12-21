@@ -1,4 +1,4 @@
-\begin{thebibliography}{45}
+\begin{thebibliography}{50}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -22,6 +22,12 @@ Azzalini, A. and Bowman, A.~W.
 \newblock A look at some data on the {O}ld {F}aithful geyser.
 \newblock \emph{Journal of the Royal Statistical Society Series C}, 39\penalty0
   (3):\penalty0 357--365, 1990.
+
+\bibitem[Baas et~al.(2026)Baas, ter Schure, and van Rosmalen]{baas2026adaptive}
+Baas, S., ter Schure, J., and van Rosmalen, J.
+\newblock Adaptive clinical trials based on design-optimal e-values with
+  automatic curtailment: An application to single-arm trials with binary data.
+\newblock arXiv:2605.28653, 2026.
 
 \bibitem[Bo{\v{s}}ansk{\'y} et~al.(2014)Bo{\v{s}}ansk{\'y}, Kiekintveld,
   Lis{\'y}, and P{\v{e}}chou{\v{c}}ek]{bosansky2014exact}
@@ -72,6 +78,11 @@ Feng, J.
 \newblock Learning how to approve updates to machine learning algorithms in
   non-stationary settings.
 \newblock arXiv:2012.07278, 2020.
+
+\bibitem[Fields et~al.(2025)Fields, Javidi, and Shekhar]{fields2025sequential}
+Fields, G., Javidi, T., and Shekhar, S.
+\newblock Sequential one-sided hypothesis testing of {M}arkov chains.
+\newblock arXiv:2501.13187, 2025.
 
 \bibitem[Ganguly et~al.(2025)Ganguly, Ghosh, Panaganti, and
   Wierman]{ganguly2025efficient}
@@ -160,6 +171,11 @@ Kitamura, T., Kozuno, T., Kumagai, W., Hoshino, K., Hosoe, Y., Kasaura, K.,
 \newblock Near-optimal policy identification in robust constrained {M}arkov
   decision processes via epigraph form.
 \newblock In \emph{International Conference on Learning Representations}, 2025.
+
+\bibitem[Koning \& van Meer(2025)Koning and van Meer]{koning2025anytime}
+Koning, N.~W. and van Meer, S.
+\newblock Anytime validity is free: Inducing sequential tests.
+\newblock arXiv:2501.03982, 2025.
 
 \bibitem[Kossen et~al.(2021)Kossen, Farquhar, Gal, and
   Rainforth]{kossen2021active}
@@ -266,6 +282,19 @@ Shaer, S., Bar, Y., Prinster, D., and Romano, Y.
 \newblock In \emph{Proceedings of the 43rd International Conference on Machine
   Learning}, volume 306 of \emph{Proceedings of Machine Learning Research},
   pp.\  109447--109469, 2026.
+
+\bibitem[Shafer \& Vovk(2019)Shafer and Vovk]{shafer2019game}
+Shafer, G. and Vovk, V.
+\newblock \emph{Game-Theoretic Foundations for Probability and Finance}.
+\newblock Wiley, 2019.
+
+\bibitem[Snyder et~al.(2025)Snyder, Hancock, Badithela, Dixon, Miller, Ambrus,
+  Majumdar, Itkina, and Nishimura]{snyder2025imitation}
+Snyder, D., Hancock, A.~J., Badithela, A., Dixon, E., Miller, P., Ambrus,
+  R.~A., Majumdar, A., Itkina, M., and Nishimura, H.
+\newblock Is your imitation learning policy better than mine? {P}olicy
+  comparison with near-optimal stopping.
+\newblock arXiv:2503.10966, 2025.
 
 \bibitem[Thomas et~al.(2015)Thomas, Theocharous, and
   Ghavamzadeh]{thomas2015high}
