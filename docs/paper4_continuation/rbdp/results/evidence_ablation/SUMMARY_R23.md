@@ -6,7 +6,7 @@ Comparator rows not re-run under R23 come from stored Phase 13 rows (R23, amendm
 
 ## alpha = 0.1
 
-datasets 31, windows 1033; comparator rows from R23: 22, stored: 9
+datasets 31, windows 1033; comparator rows from R23: 31, stored: 0
 
 | comparator | RB-DP minus comparator [95% CI] |
 |---|---|
@@ -18,7 +18,7 @@ datasets 31, windows 1033; comparator rows from R23: 22, stored: 9
 
 ## alpha = 0.05
 
-datasets 32, windows 1101; comparator rows from R23: 0, stored: 32
+datasets 32, windows 1101; comparator rows from R23: 32, stored: 0
 
 | comparator | RB-DP minus comparator [95% CI] |
 |---|---|
