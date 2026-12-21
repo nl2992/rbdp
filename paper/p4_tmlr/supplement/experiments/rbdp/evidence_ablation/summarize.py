@@ -40,7 +40,9 @@ A, B = defaultdict(dict), defaultdict(dict)
 for r in load(RES / "stageA.jsonl"):
     if r["status"] == "replayed":
         A[key(r)][r["id"]] = r
-for r in load(RES / "stageB.jsonl"):
+# The paper's tables use the rows present at submission. Later runs (R05, R23) appended to the same file; reading them too
+# would add rows and shift the bootstrap stream, hence every later interval. They have their own summaries.
+for r in load(RES / "stageB.jsonl")[:1339]:
     if r["status"] == "replayed":  # rows may hold HZ only (part H), the other methods (T) or all
         d = B[(*key(r), r["rule"])].setdefault(r["id"], {"exact": {}, "cost": {}})
         d["exact"].update(r["exact"])
