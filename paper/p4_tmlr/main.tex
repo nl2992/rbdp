@@ -1005,6 +1005,28 @@ $T$ & $B$ & pers $1/4$ & anti $2/3$ & anti $3/4$ & anti $9/10$\\
 \end{tabular}
 \end{table}
 
+% Source: docs/paper4_continuation/rbdp/results/evidence_gap/post_ablation.jsonl (scripts/paper4_continuation/rbdp/evidence_gap/post_ablation.py).
+\paragraph{What happens after promotion.} In the base setting a deployment can be revised and labels can be bought after promotion. Table~\ref{tab:postrule} changes this for both policies, RB-DP and the best exactly calibrated stake-1 e-process gate, on symmetric anti-persistent chains ($\eta\in\{2/3,3/4,9/10\}$, $e=1/10$, prior $1/2$, $\alpha=1/10$, $c=0$, $d=1$, $B\in\{2,4,6\}$, $T\in\{32,64\}$): promotion is final; no label is bought after the promotion round, though the deployment can still be revised from the filtered belief; or every change of deployment, the first included, costs $k=0.1$. The stake-1 gate loses value to RB-DP under every rule, in every cell except $\eta=9/10$, $B=2$ with final promotion (at both horizons). Final promotion lowers the value of both policies sharply, so a comparable or smaller absolute gap can be a larger share of it. The widest RB-DP value bracket in these cells is $4\times10^{-4}$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Synthetic chains. Share, in per cent, of RB-DP's value of information lost by the calibrated stake-1 gate under four post-promotion rules, at $T=64$.}
+\label{tab:postrule}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{3}{c}{$\eta=2/3$} & \multicolumn{3}{c}{$\eta=3/4$} & \multicolumn{3}{c}{$\eta=9/10$}\\
+Rule, $B=$ & 2 & 4 & 6 & 2 & 4 & 6 & 2 & 4 & 6\\
+\midrule
+Revise, keep buying labels & 25 & 12 & 8 & 17 & 8 & 6 & 6 & 4 & 13\\
+Promotion is final & 44 & 52 & 59 & 17 & 27 & 41 & 0 & 2 & 15\\
+No labels after promotion & 58 & 64 & 69 & 33 & 41 & 57 & 5 & 28 & 45\\
+Each switch costs $0.1$ & 88 & 45 & 30 & 40 & 18 & 12 & 9 & 2 & 12\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Misspecified alternatives}
 \label{app:misspec}
 % Source: docs/paper4_continuation/rbdp/results/misspec_synthetic_v1.jsonl (emit_* rows) and misspec_synthetic_dep_v1.jsonl (scripts/paper4_continuation/rbdp/misspec/run_misspec.py).
