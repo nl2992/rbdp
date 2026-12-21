@@ -35,7 +35,12 @@ strata = {name: [i for i in ids if tercile[i] == k] for k, name in enumerate(["w
 out = {"alpha": A.ALPHA, "n_boot": A.N_BOOT, "seed": A.SEED, "n_datasets": len(ids), "inventory": ids,
        "dependence_cuts": cuts.tolist(), "all": cells(ids),
        "strata": {k: {"n_datasets": len(v), "cells": cells(v)} for k, v in strata.items()}}
+# the frozen analysis's two primary estimands (average slope per doubling of B and of T), on this sub-grid
+est = A.analyse(ids, GRID)["estimands"]
+out["slopes"] = {k: est[k] for k in ("budget_slope_per_doubling", "horizon_slope_per_doubling")}
 json.dump(out, open(A.RES / "partial_b6.json", "w"), indent=1)
+for k, v in out["slopes"].items():
+    print(k, round(100 * v["est"], 3), [round(100 * x, 3) for x in v["ci"]], v["p"])
 
 for name, block in [("all", out["all"])] + [(k, v["cells"]) for k, v in out["strata"].items()]:
     print(name)
