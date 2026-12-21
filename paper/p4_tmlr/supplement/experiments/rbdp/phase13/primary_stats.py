@@ -53,8 +53,6 @@ for g, grp in GROUPS.items():
 
 fam = {}
 for cfg in sorted(by):
-    if cfg == (128, 8, 0.05):  # 'ALL' undefined there (CR / WSR not run; see summarize_stage4.py)
-        continue
     fam[str(cfg)] = contrast(by[cfg], cfg[2], None)
 out["family"] = fam
 

@@ -142,7 +142,10 @@ Early reading from that 11:25 summary ((128,6,.05) then had 66 of 98 datasets), 
   * Prerequisites: 3.1, 3.2b, 2.1; 6.6 for the empirical part. Success: body within the page limit, proofs in appendices.
   * Space: the WP1 merge already put the body onto page 9, so something moves out.
 - [ ] **7.2 Adversarial review** by a fresh reviewer. Success: no open correctness objection; others answered or scoped.
-- [ ] **7.3 Submission audit:** bibliography, anonymity, commands that reproduce each table, supplement.
+- [~] **7.3 Submission audit:** bibliography, anonymity, commands that reproduce each table, supplement.
+  * 2026-12-21: anonymity clean (PDF metadata, scripts, supplement); no missing citations, one unused bib entry. Supplement
+    refreshed with current scripts and tests (158 pass) and a table-to-script map; test count in the paper corrected from 178.
+    Not done: rerunning each script to confirm it reproduces its table (they read paths from the full repository).
 
 ## Order
 6.0, 6.1, 6.-1 -> 3.2a -> 3.2b -> 3.2c -> 3.1 -> 2.1 -> 2.2 -> 6.2 -> 6.3 -> 6.4-6.6 -> 3.3 -> 2.3 -> 7.1 -> 7.2 -> 7.3.
