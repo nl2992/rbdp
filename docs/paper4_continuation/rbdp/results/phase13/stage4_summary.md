@@ -35,6 +35,7 @@ datasets replayed: 74 (of 74 attempted); windows: 3921; RB-DP mean realised cost
 | method | mean cost | RB-DP - method [95% CI] | RB-DP lower / tie / higher | max risk/alpha |
 |---|---|---|---|---|
 | HZ | 27.8203 | -0.4700 [-0.8644, -0.1746] | 32/18/24 | 1.0000 |
+| CR | 27.3278 | +0.0225 [-0.1377, +0.1761] | 34/12/28 | 1.0000 |
 | WSR | 27.3539 | -0.0036 [-0.1411, +0.1409] | 34/13/27 | 1.0000 |
 | SMT | 27.8564 | -0.5061 [-0.9253, -0.1909] | 37/11/26 | 1.0000 |
 | ALL | 27.3841 | -0.0338 [-0.1694, +0.1078] | 31/22/21 | 1.0000 |
@@ -90,7 +91,10 @@ datasets replayed: 32 (of 33 attempted); windows: 1101; RB-DP mean realised cost
 | method | mean cost | RB-DP - method [95% CI] | RB-DP lower / tie / higher | max risk/alpha |
 |---|---|---|---|---|
 | HZ | 61.0240 | -1.3116 [-2.5846, -0.4253] | 10/14/8 | 1.0000 |
+| CR | 59.3732 | +0.3392 [-0.0200, +0.8330] | 6/9/17 | 1.0000 |
+| WSR | 59.4881 | +0.2243 [-0.0641, +0.6150] | 9/8/15 | 1.0000 |
 | SMT | 60.6499 | -0.9375 [-1.9604, -0.1430] | 11/7/14 | 1.0000 |
+| ALL | 59.7013 | +0.0112 [-0.4154, +0.4124] | 7/15/10 | 1.0000 |
 
 mean time per dataset: RB-DP solve 8.8s; calibrating and replaying the 42 comparator variants 940.1s; peak RSS 8816 MB
 
