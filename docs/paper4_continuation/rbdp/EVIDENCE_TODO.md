@@ -77,8 +77,11 @@ Early reading from that 11:25 summary ((128,6,.05) then had 66 of 98 datasets), 
     3-digit key changed decisions in 33 cells, so the test is sensitive but the 12-digit key is rarely exercised. No code changed.
   * NOT IN THE PAPER (author's choice, 2026-12-01): kept here as available support; do not add it to main.tex unless asked.
   * One input of my generator was invalid and stopped the first run at 261 cells; fixed by clipping that draw and resumed.
-- [ ] **3.3 Cost of the automaton.** Time, memory, |Z| and L-U for U, E1, W1, M2, LW, G and one 8-state automaton.
+- [x] **3.3 Cost of the automaton.** Time, memory, |Z| and L-U for U, E1, W1, M2, LW, G and one 8-state automaton.
   * Success: a table; useful rules (E1, W1, M2, LW) within about 3x of unrestricted. Otherwise report the measured factor.
+  * DONE 2026-12-21 (`evidence_work/automaton_cost.py`, `results/evidence_work/automaton_cost.md`): 42 runs, (64,6) and
+    (128,6), three chains. Met: E1, W1, M2, LW take at most 1.71x the time and 1.41x the memory of U. G at most 1.79x, the
+    8-state automaton 3.21x time and 2.28x memory. Largest U - L 4.7e-3 (same as U). B = 8 not measured. Not in the paper.
 
 ## B. WP2 separation
 - [x] **2.1 Audit three results separately:** (i) exact limit alpha g r / (2(1+r)) under (E.8); (ii) stake-1 gates at fixed
@@ -93,7 +96,7 @@ Early reading from that 11:25 summary ((128,6,.05) then had 66 of 98 datasets), 
   * Expect the gap to shrink a lot when promotion is irreversible: the proof's value v1 per label is earned after promotion.
     Then the claim reads "when deployment can be revised", which is the paper's setting. That is a scope, not a failure.
   * Also run the irreversible setting on held-out data if cheap: it shows how much of RB-DP's saving comes after promotion.
-  * DONE 2026-12-21 (`evidence_gap/post_ablation.py`, `results/evidence_gap/post_ablation.md`): 72 cells with brackets. NOT IN THE PAPER.
+  * DONE 2026-12-21 (`evidence_gap/post_ablation.py`, `results/evidence_gap/post_ablation.md`): 72 cells with brackets. In the paper as tab:postrule (added 2026-12-21 at the author's request).
 - [ ] **2.3 Wording.** Stake-1 gates only; never all e-processes or all anytime-valid tests. No universal separation.
   * Success: every sentence on separation names its class and its region.
 
