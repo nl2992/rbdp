@@ -97,3 +97,9 @@ the sweep's horizons the explicit bound is essentially the exact gap. **One flag
 The evidence-bar price is provably positive from a horizon of a few rounds per label. The paper's real-data horizons
 (T = 32 to 256) are above T* for every B ≤ 8 at these dependences, but the real panel's (r, g) are fitted, not
 symmetric, so this does not transfer directly.
+
+**Correction (2026-12-20, math audit) to the WP6.8 table.** `tstar()` does not check (E.8). At g = 0.5, r = 0.4,
+(E.8) fails for B = 4 and B = 8, so A_1 is not the gate upper bound there; use max_n A_n. At B = 4, T* = 17 still
+holds. At B = 8, max_n A_n = 1.956 exceeds B v1 = 1.333, so this route gives no positive bound at any horizon: the
+entry 33 is withdrawn, and the statement "above T* for every B <= 8 at these dependences" does not cover
+(B, r) = (8, 0.4). The other eight entries satisfy (E.8). Bound 6.7 itself was checked and is correct as stated.

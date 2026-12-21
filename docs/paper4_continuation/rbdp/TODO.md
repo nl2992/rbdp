@@ -14,7 +14,10 @@ Every item below says who or what it waits on.
 
 ### A2. Remaining WP9 items
 - 9.5 Put a validated separation theorem in the body. Held until the finite-horizon lower bound (6.7) is checked (A4).
-- 9.10 Three reviewer audits (math, empirical, novelty): say if I should run them as subagents, or get external readers.
+- 9.10 done (subagents). Left from the audits:
+  - `tab:realscale` is all pending but the text cites it (needs Plan A, or your call on reporting the finished sub-grid).
+  - State one panel eligibility rule: the `fig:screen` caption and `app:protocol` give different ones.
+  - Proofs still have no human check (A4).
 - Done: 9.2-9.4 (body), 9.6 and 9.7 (appendix figures), 9.8. The main body is still 8 pages.
 
 ### A3. Wording and citation decisions you passed over (I won't ask again unless you raise them)
