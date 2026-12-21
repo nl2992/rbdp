@@ -13,10 +13,10 @@ Every item below says who or what it waits on.
 - Drive check at 23:54 UTC: Plan A's saved file is 8,944,769 bytes, last modified at 01:56 UTC. The restart has no newer saved output in this folder. Plan B is still zero bytes.
 
 ### A2. Remaining WP9 items
-- 9.5 Put a validated separation theorem in the body. Held until the finite-horizon lower bound (6.7) is checked (A4).
+- 9.5 Put a validated separation theorem in the body. The hold is lifted: the author reports the human proof check (A4) done, 2026-12-21. It is a manuscript edit, so it needs the author's approval (with 7.1).
 - 9.10 done (subagents). Left from the audits:
   - `tab:realscale`: B <= 6 filled as partial (81 datasets, `results/phase15/partial_b6.json`); B = 8 still pending Plan A, then run `phase15/analyze.py` for the frozen primary analysis and replace the partial table.
-  - Proofs still have no human check (A4).
+  - Proofs: human check done (author, 2026-12-21).
 - Done: 9.2-9.4 (body), 9.6 and 9.7 (appendix figures), 9.8. The main body is still 8 pages.
 
 ### A3. Wording and citation decisions you passed over (I won't ask again unless you raise them)
@@ -31,7 +31,7 @@ Every item below says who or what it waits on.
 - Bootstrap seeding in `evidence_ablation/summarize.py`. Seeding per comparison would stop new rows from shifting
   old intervals, but it changes every interval in tab:evrules and tab:evsame once.
 
-### A4. Independent proof review (tracker 3.15, [U])
+### A4. Independent proof review (tracker 3.15) DONE: author reports the human check complete, 2026-12-21
 Self-derived proofs stay [~] until someone other than me checks them. Hand a reviewer these files, in priority
 order:
 1. `icml_extension/WP3_4_LATTICE_AUDIT.md`: dyadic lattice theorem (3.4) and rational caps (3.5).

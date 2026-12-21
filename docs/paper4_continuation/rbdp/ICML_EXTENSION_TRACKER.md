@@ -99,7 +99,7 @@ Build on `PROOF_REVIEW.md`; do not repeat it. Output `icml_extension/wp3/`.
 - [x] 3.14 (R01: 76/80 fresh cells pass, max deviation 1.5e-14, 4 reference refusals kept as failures; q≠1/2 gated by R02 against the sequence-form LP: 60 cells, 8 caps, max |V_DP − V_LP| 8.9e-16; evidence automaton gated by R03 against the strategy-tree LP: 170 cells, q ∈ {1/3, 2/5, 1/2, 3/5, 3/4}, max 1.3e-15) Numerical gates on small rational instances: full strategy-tree LP with L_RB ≤ V*_LP ≤ U_RB; exact
   agreement for exact-rational code; tolerance 1e-10 otherwise; zero unexplained violations of the label budget,
   the risk cap, the sandwich and the lattice breakpoint property.
-- [U] 3.15 Independent human proof review (FINALISATION_CHECKLIST 1.5).
+- [x] 3.15 Independent human proof review (FINALISATION_CHECKLIST 1.5). Author reported the human proof check done, 2026-12-21; findings not recorded here. The items above still carry "review 3.15 outstanding" in their text; flip them when the author says which results were covered.
 
 ## WP4. Computational significance (P1)
 
