@@ -1,7 +1,7 @@
 # Claim–evidence registry (WP0.4)
 
 One row per claim the paper makes or the extension proposes. Paths are relative to the repo root; `R/` is
-`docs/paper4_continuation/rbdp/results/`, `S/` is `scripts/paper4_continuation/rbdp/`, `P/` is `paper/p4_tmlr/`.
+`docs/paper4_continuation/rbdp/results/`, `S/` is `scripts/paper4_continuation/rbdp/`, `P/` is `paper/p4_icml/`.
 WP3 status: `open` (not yet independently re-verified in this extension), `pass`, `fail` (finding linked),
 `n/a`. Earlier audits (`PROOF_REVIEW.md`, `FINALISATION_CHECKLIST.md` §1) are recorded as prior evidence, not as a pass.
 

@@ -27,7 +27,7 @@ cited there was rerun on the committed raw results, and its output compared with
 - The intro's 3,600 s timeout sentence: see TIMEOUT_CLAIM_CHECK.md.
 - RESULTS.md describes phase 8/9 replays with 5 violating datasets of 100. These are older runs; the paper's RQ2
   correctly uses the 102-dataset census.
-- `paper/p4_tmlr/main.bbl` has an uncommitted change that adds shafer2019game, which main.tex cites. It comes from
+- `paper/p4_icml/main.bbl` has an uncommitted change that adds shafer2019game, which main.tex cites. It comes from
   an earlier build, not from this pass, and is left as is.
 
 Not yet checked: sources given only as markdown write-ups (REAL_CHAINS.md, E1_E4, E2_E3), which have no script to

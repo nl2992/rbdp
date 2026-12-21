@@ -1,4 +1,4 @@
-"""WP9.9 provenance audit: every decimal number and every integer >= 10 in the main body of paper/p4_tmlr/main.tex
+"""WP9.9 provenance audit: every decimal number and every integer >= 10 in the main body of paper/p4_icml/main.tex
 (before the Impact Statement) is matched against all numbers in committed result files (JSON/JSONL/MD/TXT under
 docs/paper4_continuation/rbdp). A decimal matches if some stored float rounds to it at the stated precision (also as a
 percentage); an integer matches if it occurs as a stored integer or count. Unmatched numbers are listed for a manual check.
@@ -7,7 +7,7 @@ import json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
-tex = (ROOT / "paper/p4_tmlr/main.tex").read_text()
+tex = (ROOT / "paper/p4_icml/main.tex").read_text()
 body = tex[tex.index("\\begin{abstract}"):tex.index("Impact Statement")]
 body = re.sub(r"%.*", "", body)
 body = re.sub(r"\\(cite[tp]?|ref|label|eqref|citep|citet|includegraphics|input|begin|end|usepackage)\*?(\[[^\]]*\])?\{[^}]*\}", " ", body)

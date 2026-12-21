@@ -1,4 +1,4 @@
-# Paper 4 TMLR figures
+# Paper 4 ICML figures
 
 Style: `style.py`, following the figures4papers conventions (github.com/ChenLiu-1996/figures4papers,
 `scientific-figure-making/references/api.md`): its palette, blue = RB-DP, red = baselines, grey/neutral = reference,
@@ -17,7 +17,7 @@ paper's tables before saving.
 | 3 real | `fig_real.py` | (a) `rbdp/real_data/results/phase7_baselines_T16_32/settings.jsonl` + `phase10_baselines/settings.jsonl` + `phase10c_baselines/settings.jsonl`; (b) `rbdp/real_data/results/phase9_replay.jsonl` | 44 chains (= len(make_tables.ORDER) = tally), 40 violated by P3/P4/P5, maxima 4/8/8, all read from `phase10c_baselines/tally.json`, safe policies ≤ α; 9,525 windows; pooled means equal Table 4 to 1e-3 |
 | overview (Fig. 1) | `compose_overview.py` (+ `overview_assets.py`, `svgkit.py`) | (a) schematic, except the label strip, which is the rollout's real labels; (b) schematic; (c) value of information C0 - W(t=1, beta, n=3, w), adaptive and i.i.d., from the lattice solver via `lattice_data.py` (same cell as Fig. 3: T=6, B=3), plus one policy rollout; (d) `real_data/results/phase10c_baselines/tally.json` (key `new` = 44 chains: max_ratio, iid_break_datasets, dearer/cheaper/tie, settings) | gap iid >= adaptive everywhere; rollout makes T rounds and B queries; P3-P5 > alpha, P1/P2/P6/P7 <= alpha, dearer = 0, chains = len(make_tables.ORDER); needs `PYTHONPATH=src` |
 | lattice (Fig. 3) | `fig_lattice.py` | computed live (via `lattice_data.py`) by `src/shiftlab/paper4/risk_budget_dp_fast.py` (`lattice_exact=True`, T=6, B=3, transitions 19/20, e=1/50, alpha=1/10, n_beta=401), i.i.d. and adaptive modes, n=1,2,3 at t=1, beta_1=1/2 | every kink lies on {k/2^n}; N=80; same C0 in both modes. Needs `PYTHONPATH=src` |
-| screen (Fig. 5) | `compose_screen.py` | `rbdp/real_data/LEDGER_PHASE10.md` (every count is parsed from the Counts block at build time; currently 84 screened: 9 positive, 1 excluded (Frisian), 21 null, 8 short, 31 fit rejected, 13 unavailable, 1 duplicate), `REAL_CHAINS.md` (white-noise control 2/24 vs 13/150), `paper/p4_tmlr/make_tables.py` ORDER + `attempts*.jsonl` (44 supporting: 23/5/4/12), baseline settings files (3,696 = 44x12x7 records), `phase9_replay.jsonl` (9,525 windows) | all asserted in the script. Nothing is hard-coded: the totals come from the ledger and `make_tables.ORDER`, so the figure updates with the ledger and fails loudly if the files disagree |
+| screen (Fig. 5) | `compose_screen.py` | `rbdp/real_data/LEDGER_PHASE10.md` (every count is parsed from the Counts block at build time; currently 84 screened: 9 positive, 1 excluded (Frisian), 21 null, 8 short, 31 fit rejected, 13 unavailable, 1 duplicate), `REAL_CHAINS.md` (white-noise control 2/24 vs 13/150), `paper/p4_icml/make_tables.py` ORDER + `attempts*.jsonl` (44 supporting: 23/5/4/12), baseline settings files (3,696 = 44x12x7 records), `phase9_replay.jsonl` (9,525 windows) | all asserted in the script. Nothing is hard-coded: the totals come from the ledger and `make_tables.ORDER`, so the figure updates with the ledger and fails loudly if the files disagree |
 
 Notes
 - Figure numbers above are in order of appearance in the paper. `fig_lattice.py`, `compose_overview.py` and `compose_screen.py` import from `src` / `make_tables.py`; run with `PYTHONPATH=src`.
@@ -51,7 +51,7 @@ math is italic Times with sub/superscripts; all text stays `<text>`, so the PDF 
 One unit of the SVG viewBox is one CSS pixel and the figure is 624 units = 6.5 in wide, so 1 unit = 0.75 pt and the minimum text size (9.4 units) is 7 pt in the paper.
 
 ```sh
-cd paper/p4_tmlr/figures
+cd paper/p4_icml/figures
 PYTHONPATH=../../../src OPENBLAS_NUM_THREADS=1 ../../../.venv/bin/python compose_overview.py   # fig_overview.{svg,png,pdf}
 PYTHONPATH=../../../src OPENBLAS_NUM_THREADS=1 ../../../.venv/bin/python compose_screen.py     # fig_screen.{svg,png,pdf}
 ```

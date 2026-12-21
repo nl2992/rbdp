@@ -1,8 +1,8 @@
 """Regenerate the 39-dataset table (Table real35) from the Phase 4b-10 result files.
 
-Usage:  python3 paper/p4_tmlr/make_tables.py            # writes paper/p4_tmlr/tables/real35_rows.tex
-        python3 paper/p4_tmlr/make_tables.py --write    # rewrites the marked block in main.tex
-        python3 paper/p4_tmlr/make_tables.py --check    # diffs the rows against main.tex
+Usage:  python3 paper/p4_icml/make_tables.py            # writes paper/p4_icml/tables/real35_rows.tex
+        python3 paper/p4_icml/make_tables.py --write    # rewrites the marked block in main.tex
+        python3 paper/p4_icml/make_tables.py --check    # diffs the rows against main.tex
 
 Rule (as in REAL_CHAINS.md): a dataset is listed with its best positive stream, i.e. the orientation with the
 largest rho_Gamma over the evaluated (T, B) cells; r1, the cell, the absolute premium Gamma = rho_Gamma (C0 - U_iid)\nand the i.i.d.-optimal causal risk are read from

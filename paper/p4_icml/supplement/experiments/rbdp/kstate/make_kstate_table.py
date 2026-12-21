@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 RES = ROOT / "docs/paper4_continuation/rbdp/results"
-OUT = ROOT / "paper/p4_tmlr/tables/kstate_rows.tex"
+OUT = ROOT / "paper/p4_icml/tables/kstate_rows.tex"
 TS = [8, 16, 20, 24, 32, 48, 64, 100]
 
 rows = [json.loads(line) for f in ("kstate_premium_v1.jsonl", "kstate_premium_v2.jsonl", "kstate_premium_v3.jsonl")

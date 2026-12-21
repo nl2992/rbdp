@@ -4,7 +4,7 @@ import random
 import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(ROOT / "paper/p4_tmlr/supplement/audits"), str(ROOT / "src")]
+sys.path[:0] = [str(ROOT / "paper/p4_icml/supplement/audits"), str(ROOT / "src")]
 import leaf_certificate as C
 
 def filt(gaps, signs, r, g):

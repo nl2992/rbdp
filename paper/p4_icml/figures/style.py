@@ -1,4 +1,4 @@
-"""Shared figure style for the Paper 4 TMLR draft.
+"""Shared figure style for the Paper 4 ICML draft.
 
 Follows the figures4papers conventions (github.com/ChenLiu-1996/figures4papers,
 scientific-figure-making/references/api.md): its PALETTE, blue = proposed method (RB-DP),
@@ -28,7 +28,7 @@ PALETTE = {
     "highlight": "#FFD700", "teal": "#42949E", "violet": "#9A4D8E",
 }
 
-WIDTH = 6.5  # inches, TMLR text width
+WIDTH = 6.5  # inches, ICML text width
 
 
 def apply_style(font_size: float = 8.5, axes_linewidth: float = 1.25) -> None:
