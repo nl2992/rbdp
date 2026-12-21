@@ -97,8 +97,9 @@ Early reading from that 11:25 summary ((128,6,.05) then had 66 of 98 datasets), 
     Then the claim reads "when deployment can be revised", which is the paper's setting. That is a scope, not a failure.
   * Also run the irreversible setting on held-out data if cheap: it shows how much of RB-DP's saving comes after promotion.
   * DONE 2026-12-21 (`evidence_gap/post_ablation.py`, `results/evidence_gap/post_ablation.md`): 72 cells with brackets. In the paper as tab:postrule (added 2026-12-21 at the author's request).
-- [ ] **2.3 Wording.** Stake-1 gates only; never all e-processes or all anytime-valid tests. No universal separation.
+- [x] **2.3 Wording.** Stake-1 gates only; never all e-processes or all anytime-valid tests. No universal separation.
   * Success: every sentence on separation names its class and its region.
+  * DONE 2026-12-21: separation sentences in main.tex and the appendices name their gate class and region; no text change.
 
 ## C. WP6 held-out evaluation
 - [ ] **6.-1 One owner, one place.** The partial WP6 scripts and records are untracked files in the old repo, written by the
