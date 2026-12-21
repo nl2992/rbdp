@@ -1,4 +1,4 @@
-# RB-DP ICML extension: open to-dos (2026-12-20, 22:45 UTC)
+# RB-DP ICML extension: open to-dos (2026-12-20, 23:54 UTC)
 
 Repo `rbdp-v3`, branch `research/icml-structural-extension` (local commits only, nothing pushed).
 Tracker: `docs/paper4_continuation/rbdp/ICML_EXTENSION_TRACKER.md`. Registrations: `icml_extension/registrations/`.
@@ -10,6 +10,7 @@ Every item below says who or what it waits on.
 - Plan C: finished and committed to `results/phase15/colab_scaling_C.jsonl` (done).
 - Plan A: restarted by you. When it finishes, download `colab_scaling.jsonl` into `~/Downloads` (too big for the Drive connector).
 - Plan B (`colab_scaling_B.jsonl`) is empty. Say whether it should run at all.
+- Drive check at 23:54 UTC: Plan A's saved file is 8,944,769 bytes, last modified at 01:56 UTC. The restart has no newer saved output in this folder. Plan B is still zero bytes.
 
 ### A2. Decide the WP9 manuscript items (tracker 9.2–9.8, 9.10). None has been started.
 - 9.2 Lead the paper with the exact risk representation and the two prices.
@@ -21,6 +22,12 @@ Every item below says who or what it waits on.
 - 9.8 Mark synthetic against real results throughout.
 - 9.10 Three reviewer audits (math, empirical, novelty): run them as subagents, or get external readers.
 - Constraint: the main body stays at 8 pages (page 9 must start with "Impact Statement").
+
+Editorial priority from the HKUSTDial claim-to-evidence check: start with 9.8. The introduction's claim about
+strong dependence follows a paragraph opening about real promotion data, but its budget-by-dependence trend
+comes from the synthetic anti-persistent chains in Table `tab:synscale`. Identify the synthetic grid in the
+sentence making that claim. For 9.5, keep the finite-horizon result conditional on its stated gate class and
+assumptions; the independent proof check in A4 is still open.
 
 ### A3. Wording and citation decisions you passed over (I won't ask again unless you raise them)
 - Intro phrase "most of all under strong dependence". R09b now supports it at η = 9/10 for B ≤ 6, but not at
@@ -45,20 +52,6 @@ order:
    (6.1–6.4, 6.9–6.14).
 5. WP2 (2.3, 2.4, 2.9, 2.10) and WP7 (7.1–7.19) self-derived results.
 
-## B. Running now (no action needed)
-
-### B1. R23: label rule (E1) on every method at B = 8, T = 128 (tracker 6.16)
-- Registration `R23_wp6_16_b8.md` (amended: E1 only; W1 at B = 8 dropped by your decision).
-- 13 of 63 tasks done, no errors, 10–16 min per task. Expected to finish in roughly 9–13 h.
-- Log: `/private/tmp/claude-501/s/626416580872/r23.log`. Rows are appended to `results/evidence_ablation/stageB.jsonl`.
-
-## C. Mine to do when B1 finishes
-1. Run `summarize.py` and save the output as `SUMMARY_R23.md` / `summary_R23.json`. Restore the paper-source
-   `SUMMARY.md` and `summary.json`, and check that their first-1,339-row reproduction still holds.
-2. Report RB-DP minus CR, WSR, SMT, best and mSPRT under E1 at (128, 8, 0.1) and (128, 8, 0.05), on the 31/32
-   datasets with stored rows, with dataset-clustered 95% intervals. Write the outcome into R23 and close 6.16.
-3. Update the tracker log and CLAIMS.md, and commit.
-
 ## D. Mine to do when Phase 15 finishes (after A1)
 1. Download both files to `docs/paper4_continuation/rbdp/results/phase15/` on `main`.
 2. Run the frozen `analyze.py`. Do not change it.
@@ -73,6 +66,7 @@ order:
 - 7.1–7.5 multi-step K-outcome programme: not run. It is a candidate direction only.
 
 ## Done today (for reference)
+- WP6.16 closed (R23, amendment 2; `results/evidence_ablation/SUMMARY_R23.md`). RB-DP does not lead CR at B = 8.
 - WP1.3, 3.13, 3.14, 4.4–4.11, 5.6, 5.7, 5.8, 5.11–5.14, 6.17, 6.18 and 9.9.
 - Paper fixes for findings 1, 2, 3 and 5 (`8f217ac`).
 - Runs R05, R09b, R20, R21 and R22 have outcomes recorded in their registrations.
