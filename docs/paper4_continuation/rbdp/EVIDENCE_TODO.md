@@ -124,7 +124,8 @@ Early reading from that 11:25 summary ((128,6,.05) then had 66 of 98 datasets), 
   * DONE 2026-12-21 (`evidence_work/wp6_fresh.py`, `wp6_fresh_summary.py`, `results/evidence_work/wp6_fresh.md`): 696 rows
     (4 more with no full window), exact averaging, no risk, rule or L <= U violation. Question A met: W1 nearly free in
     7 of 7 new configurations (need 6); upper bound at most 0.12% of U's saving. E1, M2, LW similar. G is not: it loses
-    2.7% of the saving at (64,4,.10) and 4.7% at (128,4,.10), intervals exclude zero. Not in the paper.
+    2.7% of the saving at (64,4,.10) and 4.7% at (128,4,.10), intervals exclude zero. Not in the paper (author's choice, 2026-12-21): kept here; do not add it unless asked.
+    The paper's G figure is stated for its own seven configurations only; do not widen it.
 - [ ] **6.3 Same-rule comparators (Question B).** Finish LW at T = 64 and 128 (running) and time W1 and G on three datasets.
   * Success: HZ, CR, WSR, SMT, mSPRT and P5r under W1 (or LW, which is stronger and gave RB-DP the same held-out cost as
     W1 in all five) for every configuration that fits the budget; the covered set is fixed before results are read.
