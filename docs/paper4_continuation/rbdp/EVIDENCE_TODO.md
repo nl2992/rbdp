@@ -155,6 +155,14 @@ Early reading from that 11:25 summary ((128,6,.05) then had 66 of 98 datasets), 
   * 2026-12-21: anonymity clean (PDF metadata, scripts, supplement); no missing citations, one unused bib entry. Supplement
     refreshed with current scripts and tests (158 pass) and a table-to-script map; test count in the paper corrected from 178.
     Not done: rerunning each script to confirm it reproduces its table (they read paths from the full repository).
+  * 2026-12-21, partial rerun in a throwaway clone, stopped at the author's request ("stop wasting my cpu"); do not
+    restart it unasked. Summary and figure scripts reproduce after three fixes (commit 4986b81). Recomputed from scratch and
+    equal apart from timing fields: run_betting, e4_baselines, run_phase12_cluster. Partly recomputed: derandomisation
+    17 of 24 cells equal; misspecification mixture 24 of 40 equal; robustness replay 28 cases, 26 equal.
+  * Open: two `mis_emit_widen` replay cases (FOREX eursek and audjpy, hourly) do not match. For eursek, only the
+    expected-cost fields (`exact.*.cost`, `C0`) differ (committed 15.514, current code 15.676); realised cost and promotions
+    are equal. audjpy not inspected. Cause unknown. tab:robust reports realised cost and risk.
+  * Not rerun: the heavy solver runs, timing tables, the Table 10 certificate; phase15/analyze.py waits for Plan A.
 
 ## Order
 6.0, 6.1, 6.-1 -> 3.2a -> 3.2b -> 3.2c -> 3.1 -> 2.1 -> 2.2 -> 6.2 -> 6.3 -> 6.4-6.6 -> 3.3 -> 2.3 -> 7.1 -> 7.2 -> 7.3.
