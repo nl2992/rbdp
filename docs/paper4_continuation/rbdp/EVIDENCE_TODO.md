@@ -118,9 +118,13 @@ Early reading from that 11:25 summary ((128,6,.05) then had 66 of 98 datasets), 
       written before the 7 unrun ones: (32,4,.05), (32,6,.05), (32,6,.10), (64,4,.05), (64,4,.10), (128,4,.05), (128,4,.10).
   * Success: dated protocol file. The 5 existing configurations, (128,6,.10) among them, are labelled "seen"; the 7 new
     ones are the fresh check of the rules. DONE: `results/evidence_work/PROTOCOL_WP6.md` (2026-11-30). No claim of blind pre-registration: the windows have been used before.
-- [ ] **6.2 Run RB-DP under six rules** on the 7 new configurations (about 1-3 hours each at one worker, judging by the
+- [x] **6.2 Run RB-DP under six rules** on the 7 new configurations (about 1-3 hours each at one worker, judging by the
       existing runs; time a pilot of three datasets first).
   * Success: all datasets, risk <= alpha (1e-9), zero rule violations, L-U recorded.
+  * DONE 2026-12-21 (`evidence_work/wp6_fresh.py`, `wp6_fresh_summary.py`, `results/evidence_work/wp6_fresh.md`): 696 rows
+    (4 more with no full window), exact averaging, no risk, rule or L <= U violation. Question A met: W1 nearly free in
+    7 of 7 new configurations (need 6); upper bound at most 0.12% of U's saving. E1, M2, LW similar. G is not: it loses
+    2.7% of the saving at (64,4,.10) and 4.7% at (128,4,.10), intervals exclude zero. Not in the paper.
 - [ ] **6.3 Same-rule comparators (Question B).** Finish LW at T = 64 and 128 (running) and time W1 and G on three datasets.
   * Success: HZ, CR, WSR, SMT, mSPRT and P5r under W1 (or LW, which is stronger and gave RB-DP the same held-out cost as
     W1 in all five) for every configuration that fits the budget; the covered set is fixed before results are read.
