@@ -88,11 +88,12 @@ Early reading from that 11:25 summary ((128,6,.05) then had 66 of 98 datasets), 
   * AI AUDIT DONE 2026-11-30 (same folder): (i), (ii), (iii) and the query-cost extension confirmed; no step false. Two
     statement conditions to write out: the all-alpha liminf needs "B = 1 or (E.8)"; evidence3 part 3 needs m <= B. Two proof
     sentences to reword. Draft fixed and strengthened 2026-11-30.
-- [ ] **2.2 Post-promotion ablation:** original; irreversible; no querying after promotion; switching penalty (k > 0).
+- [x] **2.2 Post-promotion ablation:** original; irreversible; no querying after promotion; switching penalty (k > 0).
   * Success: the gap measured with certified brackets in all four settings, on the symmetric cells.
   * Expect the gap to shrink a lot when promotion is irreversible: the proof's value v1 per label is earned after promotion.
     Then the claim reads "when deployment can be revised", which is the paper's setting. That is a scope, not a failure.
   * Also run the irreversible setting on held-out data if cheap: it shows how much of RB-DP's saving comes after promotion.
+  * DONE 2026-12-21 (`evidence_gap/post_ablation.py`, `results/evidence_gap/post_ablation.md`): 72 cells with brackets. NOT IN THE PAPER.
 - [ ] **2.3 Wording.** Stake-1 gates only; never all e-processes or all anytime-valid tests. No universal separation.
   * Success: every sentence on separation names its class and its region.
 
