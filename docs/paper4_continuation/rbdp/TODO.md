@@ -12,19 +12,10 @@ Every item below says who or what it waits on.
 - Plan B (`colab_scaling_B.jsonl`) is empty. Say whether it should run at all.
 - Drive check at 23:54 UTC: Plan A's saved file is 8,944,769 bytes, last modified at 01:56 UTC. The restart has no newer saved output in this folder. Plan B is still zero bytes.
 
-### A2. Decide the WP9 manuscript items (tracker 9.2–9.8, 9.10). None has been started.
-- 9.2 Lead the paper with the exact risk representation and the two prices.
-- 9.3 Put the moving-breakpoint counterexample in the main body.
-- 9.4 Add a paragraph on why constrained-planning results do not imply the dyadic lattice.
-- 9.5 Put a validated separation theorem in the body. Candidate: the finite-horizon lower bound from WP6 (6.7).
-- 9.6 Add a scalability figure. Data exists: R06/R07/R16 panels and R21 breakpoint counts.
-- 9.7 Add a regime map. Data exists: R08 + R20 + R09b; all four classes are now reached.
-- 9.8 done (synthetic against real results is marked).
-- 9.10 Three reviewer audits (math, empirical, novelty): run them as subagents, or get external readers.
-- Constraint: the main body stays at 8 pages (page 9 must start with "Impact Statement").
-
-For 9.5, keep the finite-horizon result conditional on its stated gate class and assumptions; the independent proof
-check in A4 is still open.
+### A2. Remaining WP9 items
+- 9.5 Put a validated separation theorem in the body. Held until the finite-horizon lower bound (6.7) is checked (A4).
+- 9.10 Three reviewer audits (math, empirical, novelty): say if I should run them as subagents, or get external readers.
+- Done: 9.2-9.4 (body), 9.6 and 9.7 (appendix figures), 9.8. The main body is still 8 pages.
 
 ### A3. Wording and citation decisions you passed over (I won't ask again unless you raise them)
 - Intro phrase "most of all under strong dependence". R09b now supports it at η = 9/10 for B ≤ 6, but not at
