@@ -167,7 +167,7 @@ Panel: K ∈ {2,3,4,5}, M ∈ {1,2,4,8}, B ≤ 4, denominators {2,3,4,8,16}, 2�
 - [x] 9.1 Cost-gain figure out of the abstract (done on `main`, `3014f46`; 1.09% never appeared in the manuscript).
 - [ ] 9.2 Lead with exact risk representation and two prices  - [ ] 9.3 moving-breakpoint counterexample in the body
 - [ ] 9.4 why constrained-planning results do not imply the lattice  - [ ] 9.5 validated separation theorem
-- [ ] 9.6 scalability figure  - [ ] 9.7 regime map  - [ ] 9.8 synthetic vs real distinguished
+- [ ] 9.6 scalability figure  - [ ] 9.7 regime map  - [x] 9.8 synthetic vs real distinguished (abstract, introduction, principal result, premium and advantage sentences, discussion, synthetic-chain captions; page 9 still starts with Impact Statement)
 - [x] 9.9 regenerate every number from committed results (per-number check in wp9/REGENERATION_CHECK.md: every table, main-body and appendix-results prose, all data figures; findings 1, 2, 3, 5 applied 8f217ac; finding 4 optional, not applied)  - [ ] 9.10 three reviewer audits (math, empirical, novelty).
 Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget Planning under Adaptive Nulls".
 
@@ -261,3 +261,4 @@ Title already changed to "The Two Prices of Sequential Safety: Exact Risk-Budget
 - 2026-12-20: R23 amended by user decision: E1 (label rule) only; W1 at B=8 dropped (not run). Restarted at 10/63 E1 tasks done, no W1 started.
 - 2026-12-20: Phase 15 Plan C finished (user report). colab_scaling_C.jsonl downloaded by the user, 1,564,205 bytes = Drive size; 100 rows at (T=256, B=6, a=0.1): 81 replayed, 19 no full window. Committed to results/phase15/ on this branch (the laptop scaling.jsonl lives here, not on main). Every B<=6 cell now covers all four T (81 datasets at T=256). The registered primary (B<=8) still waits on Plan A's B=8 cells (restarted by the user). Interim B<=6 view, computed with analyze.py's own functions and not committed: budget slope +0.51 pp per doubling [0.08, 1.04], horizon slope +0.32 pp [0.06, 0.63]; rel at B=6 is below B=4 at T=64 and T=256.
 - 2026-12-20: R23 amendment 2 (user decision, after seeing the interim table): run stopped at 22/63 tasks; stored Phase 13 rows used for the rest, after exact costs and risks matched to 6e-13 on the 22. 6.16 [x]. At B = 8, T = 128 RB-DP's mean is below SMT and mSPRT at both α (intervals exclude zero), above CR at both and above WSR and best (no HZ) at α = 0.05 (intervals include zero). SUMMARY_R23.md.
+- 2026-12-20: 9.8 done: claims that rest on synthetic chains now say so; 17 captions marked. The budget-by-dependence trend is stated as synthetic (the real-data grid tab:realscale is still pending). PDF: 45 pages, page 9 starts with the Impact Statement.

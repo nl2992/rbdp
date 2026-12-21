@@ -19,15 +19,12 @@ Every item below says who or what it waits on.
 - 9.5 Put a validated separation theorem in the body. Candidate: the finite-horizon lower bound from WP6 (6.7).
 - 9.6 Add a scalability figure. Data exists: R06/R07/R16 panels and R21 breakpoint counts.
 - 9.7 Add a regime map. Data exists: R08 + R20 + R09b; all four classes are now reached.
-- 9.8 Mark synthetic against real results throughout.
+- 9.8 done (synthetic against real results is marked).
 - 9.10 Three reviewer audits (math, empirical, novelty): run them as subagents, or get external readers.
 - Constraint: the main body stays at 8 pages (page 9 must start with "Impact Statement").
 
-Editorial priority from the HKUSTDial claim-to-evidence check: start with 9.8. The introduction's claim about
-strong dependence follows a paragraph opening about real promotion data, but its budget-by-dependence trend
-comes from the synthetic anti-persistent chains in Table `tab:synscale`. Identify the synthetic grid in the
-sentence making that claim. For 9.5, keep the finite-horizon result conditional on its stated gate class and
-assumptions; the independent proof check in A4 is still open.
+For 9.5, keep the finite-horizon result conditional on its stated gate class and assumptions; the independent proof
+check in A4 is still open.
 
 ### A3. Wording and citation decisions you passed over (I won't ask again unless you raise them)
 - Intro phrase "most of all under strong dependence". R09b now supports it at η = 9/10 for B ≤ 6, but not at
