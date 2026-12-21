@@ -126,7 +126,13 @@ Early reading from that 11:25 summary ((128,6,.05) then had 66 of 98 datasets), 
     7 of 7 new configurations (need 6); upper bound at most 0.12% of U's saving. E1, M2, LW similar. G is not: it loses
     2.7% of the saving at (64,4,.10) and 4.7% at (128,4,.10), intervals exclude zero. Not in the paper (author's choice, 2026-12-21): kept here; do not add it unless asked.
     The paper's G figure is stated for its own seven configurations only; do not widen it.
-- [ ] **6.3 Same-rule comparators (Question B).** Finish LW at T = 64 and 128 (running) and time W1 and G on three datasets.
+- [~] **6.3 Same-rule comparators (Question B).**
+  * STARTED 2026-12-21, covered set fixed before any result was read: all 7 new configurations, rule LW (W1 gives RB-DP the same
+    held-out cost, and P5r exists only for LW), comparators HZ, CR, WSR, SMT (part T), mSPRT and P5r (part X), each comparator
+    averaged over 20 seeds (seed = SEED + window + 1000 s), RB-DP LW from `wp6_fresh.jsonl` (exact average). Pilots: 20-60 s per
+    dataset at T = 128, peak 2 GB (HZ). One worker, memory check before each dataset. Runner `evidence_work/wp6_b.py`, output
+    `results/evidence_work/wp6_b.jsonl`, append-only, resumable. The 5 seen configurations keep the stored head to head.
+    Original line follows. Finish LW at T = 64 and 128 (running) and time W1 and G on three datasets.
   * Success: HZ, CR, WSR, SMT, mSPRT and P5r under W1 (or LW, which is stronger and gave RB-DP the same held-out cost as
     W1 in all five) for every configuration that fits the budget; the covered set is fixed before results are read.
   * Fallback: LW head to head at T = 32, 64, 128; W1 for Question A only.
