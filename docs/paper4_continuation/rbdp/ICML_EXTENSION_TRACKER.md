@@ -8,7 +8,7 @@ Status: `[ ]` open, `[~]` in progress, `[x]` done (evidence linked), `[!]` block
 `[U]` needs the user. A task is `[x]` only when its output file exists and is linked here. A claim is "verified"
 only when its WP3 check passes; nothing is marked verified on the strength of an earlier audit alone.
 
-Rules for every task: no push without the user's OK; no Claude attribution; one local commit per finished task or
+Rules for every task: no push without the user's OK; no tool attribution; one local commit per finished task or
 coherent group; fresh grids are registered in `registrations/` before they run; unfavourable and failed results are
 kept and reported; the 8-page fallback (`paper/fallback_8page/main.pdf`, tag `ref-v1-8page`) is never edited.
 Phase 15 (Colab plans A and C) runs alongside and is reported on `main`.
