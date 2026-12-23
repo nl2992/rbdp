@@ -65,7 +65,7 @@ Existing work answers parts of this question. Anytime-valid comparisons and sequ
 
 The guarantee has to name a null. The textbook i.i.d.\ null makes the challenger win each queried disagreement with probability $1/2$, independently. Because the operator acts on the history and can roll back, we require the guarantee history by history under the \emph{adaptive} (causal) null: the challenger's chance of winning a queried round, given the public history, is at most $1/2$ but may depend on it in any way. This is the null class of test supermartingales~\citep{ramdas2023gametheoretic,waudbysmith2024betting} and a rectangular history-adaptive family~\citep{fauss2020minimax}. It is a \emph{conditional} no-better null: the cap holds given every history. A gate calibrated to the i.i.d.\ null spends risk on label patterns that look unlikely under fair coins but that an adaptive null can force: on 40 of 44 structured real-world sequences (Section~\ref{sec:panel}) at least one of three i.i.d.-calibrated gates exceeds the adaptive budget, by up to $8\alpha$, and on held-out promotion data the i.i.d.-optimal gate reaches $20\alpha$ at $\alpha=0.05$, that is, risk $1$ (Appendix~\ref{app:sota}).
 
-This raises two questions. What is the minimum expected cost of promotion under an adaptive-null guarantee and a hard label budget? And how much of the cost of existing safe policies is due to the guarantee itself, rather than to the restricted way they decide? Let $V_I$, $V_A$ and $V_G$ be the optimal costs under the i.i.d.\ constraint, the adaptive constraint, and the adaptive constraint with decisions restricted to calibrated test-based gates. Then $V_I\le V_A\le V_G$, which gives two prices (Section~\ref{sec:prices}): the \emph{price of safety} $\Gamma=V_A-V_I$ (the causal-safety premium, which covers protection against drift and dependence together, since the adaptive null contains every constant bias below the cap as well as history-dependent laws; also measured as a share $\rhoG=\Gamma/(C_0-V_I)$ of the value of information, $C_0$ being the cost of never promoting) and the \emph{price of restriction} $\Delta=V_G-V_A$.
+This raises two questions. What is the minimum expected cost of promotion under an adaptive-null guarantee and a hard label budget? And how much of the cost of existing safe policies is due to the guarantee itself, rather than to the restricted way they decide? Let $V_I$, $V_A$ and $V_G$ be the optimal costs under the i.i.d.\ constraint, the adaptive constraint, and the adaptive constraint with decisions restricted to calibrated test-based gates. Then $V_I\le V_A\le V_G$, which gives two prices (Section~\ref{sec:prices}): the \emph{price of safety} $\Gamma=V_A-V_I$ (the causal-safety premium; with several labels it is mostly the cost of the null's history dependence, Appendix~\ref{app:nullscope}; also measured as a share $\rhoG=\Gamma/(C_0-V_I)$ of the value of information, $C_0$ being the cost of never promoting) and the \emph{price of restriction} $\Delta=V_G-V_A$.
 
 \begin{figure}[t]
 \centering
@@ -671,7 +671,25 @@ Evidence requirements & new & -- & finite automata of the released labels keep t
 \section{What the adaptive null covers}
 \label{app:nullscope}
 
-\paragraph{What the guarantee covers.} A null is in $\Ncaus$ if, at every public history at which a label is bought, the challenger wins that label with probability at most $q$ given the history. The class contains every i.i.d.\ null with $p\le q$, every Markov or hidden-regime null whose predicted win probability given the public history never exceeds $q$, and nulls that react to the learner's queries and labels. For all of them RB-DP promotes with probability at most $\alpha$ (Proposition~\ref{prop:supermart}). A gate that is safe for $\Ncaus$ is therefore safe for every i.i.d.\ null with $p\le q$, while an i.i.d.-calibrated gate can reach adaptive risk $8\alpha$ (Section~\ref{sec:panel}). The i.i.d.\ problem of Definition~\ref{def:premium} fixes the boundary law $p=q$, so $\Gamma$ also includes the cost of covering i.i.d.\ laws with $p<q$; we do not separate that part from the cost of covering history dependence.
+\paragraph{What the guarantee covers.} A null is in $\Ncaus$ if, at every public history at which a label is bought, the challenger wins that label with probability at most $q$ given the history. The class contains every i.i.d.\ null with $p\le q$, every Markov or hidden-regime null whose predicted win probability given the public history never exceeds $q$, and nulls that react to the learner's queries and labels. For all of them RB-DP promotes with probability at most $\alpha$ (Proposition~\ref{prop:supermart}). A gate that is safe for $\Ncaus$ is therefore safe for every i.i.d.\ null with $p\le q$, while an i.i.d.-calibrated gate can reach adaptive risk $8\alpha$ (Section~\ref{sec:panel}). The i.i.d.\ problem of Definition~\ref{def:premium} fixes the boundary law $p=q$, so $\Gamma$ also includes the cost of covering i.i.d.\ laws with $p<q$; Table~\ref{tab:composite} separates the two parts below.
+
+\paragraph{Splitting the price of safety.} Define $V_C$ as the optimal cost when the risk constraint holds under every \emph{constant} win probability $p\in[0,q]$, the composite i.i.d.\ null, so that $V_I\le V_C\le V_A$ and $\Gamma=(V_C-V_I)+(V_A-V_C)$: the first term is the cost of covering an unknown constant bias, the second the cost that only a history-dependent null imposes. Table~\ref{tab:composite} computes both by the sequence-form linear programme (constant-$p$ constraints on a grid of step $1/200$; step $1/1000$ agrees to six digits). With one label there is no history to exploit and $\Gamma$ is entirely the first term. From $B=3$ labels on, history dependence accounts for 76--100\% of $\Gamma$ in all nine cells, so the price of safety is mainly the price of the adaptive null and not of covering unknown bias.
+
+\begin{table}[!htbp]
+\centering
+\caption{Splitting $\Gamma$ on symmetric anti-persistent chains ($e_0=1/10$, $e_1=9/10$, $\alpha=1/10$, $c=k=0$; $T=8$, $T=7$ at $B=4$). Cells: $\Gamma$ / share of $\Gamma$ owed to history dependence, $(V_A-V_C)/\Gamma$.}
+\label{tab:composite}
+\small
+\begin{tabular}{lcccc}
+\toprule
+$\eta$ & $B=1$ & $B=2$ & $B=3$ & $B=4$\\
+\midrule
+$2/3$ & 0.0080 / 0\% & 0.0080 / 23\% & 0.0080 / 76\% & 0.0099 / 100\%\\
+$3/4$ & 0.0108 / 0\% & 0.0108 / 51\% & 0.0185 / 100\% & 0.0326 / 93\%\\
+$9/10$ & 0.0172 / 0\% & 0.0509 / 100\% & 0.1460 / 76\% & 0.2043 / 97\%\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{What it does not cover.} The null is conditional. It is not the marginal statement $\E[Y_t]\le q$, nor a bound on the average $\frac1T\sum_t\PP(Y_t=1)$. A challenger whose win probability exceeds $q$ given some public histories is outside $\Ncaus$, even if it is worse on average, and RB-DP's guarantee does not bound how often such a challenger is promoted. The guarantee is about the decision to switch: it bounds the probability of a first promotion, and it says nothing about the challenger's average performance after promotion.
 
