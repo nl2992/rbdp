@@ -1169,21 +1169,21 @@ $9/10$ & 0.276 & 0.251 & 0.252 & 0.255 & 0.254 & 0.479 & 0.720 & 0.999 & 1.327 &
 
 \begin{table}[!htbp]
 \centering
-\caption{RB-DP against contemporary anytime-valid tests. Panel: 528 cross-domain settings (exact in-model), counts of RB-DP cheaper / tie (no comparator is cheaper in any setting) and median share of RB-DP's VOI. Replay: 100 datasets, $T=32$, $B=4$, $\alpha=1/10$; mean realised cost, difference RB-DP $-$ method with dataset-clustered 95\% interval, and datasets on which RB-DP's mean is lower / equal / higher. RB-DP's mean realised cost is 13.799.}
+\caption{RB-DP against contemporary anytime-valid tests. Panel: 528 cross-domain settings (exact in-model), counts of RB-DP cheaper / tie (no comparator is cheaper in any setting) and median share of RB-DP's VOI. Replay: 100 datasets, $T=32$, $B=4$, $\alpha=1/10$; mean realised cost, difference RB-DP $-$ method with dataset-clustered 95\% interval. RB-DP's mean realised cost is 13.799.}
 \label{tab:sota}
 \small
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{lccccc}
+\begin{tabular}{lcccc}
 \toprule
-& \multicolumn{2}{c}{panel} & \multicolumn{3}{c}{held-out replay}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-6}
-method & cheaper / tie & VOI & cost & RB-DP $-$ method & datasets\\
+& \multicolumn{2}{c}{panel} & \multicolumn{2}{c}{held-out replay}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+method & cheaper / tie & VOI & cost & RB-DP $-$ method\\
 \midrule
-HZ & 182 / 346 & 1.000 & 13.833 & $-0.034$ [$-0.083$, 0.014] & 43 / 21 / 36\\
-CR (3 variants) & 282 / 246 & 0.996 & 13.827 & $-0.028$ [$-0.076$, 0.022] & 45 / 13 / 42\\
-WSR (2 variants) & 282 / 246 & 0.996 & 13.832 & $-0.033$ [$-0.082$, 0.016] & 46 / 13 / 41\\
-SMT & 414 / 114 & 0.954 & 13.911 & $-0.112$ [$-0.173$, $-0.061$] & 59 / 10 / 31\\
-best of all & 134 / 394 & 1.000 & 13.828 & $-0.029$ [$-0.080$, 0.020] & 41 / 23 / 36\\
+HZ & 182 / 346 & 1.000 & 13.833 & $-0.034$ [$-0.083$, 0.014]\\
+CR (3 variants) & 282 / 246 & 0.996 & 13.827 & $-0.028$ [$-0.076$, 0.022]\\
+WSR (2 variants) & 282 / 246 & 0.996 & 13.832 & $-0.033$ [$-0.082$, 0.016]\\
+SMT & 414 / 114 & 0.954 & 13.911 & $-0.112$ [$-0.173$, $-0.061$]\\
+best of all & 134 / 394 & 1.000 & 13.828 & $-0.029$ [$-0.080$, 0.020]\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1235,19 +1235,19 @@ $T$ & $B$ & $\alpha$ & datasets & RB-DP cost & HZ & CR & WSR & SMT & best of all
 
 \begin{table}[!htbp]
 \centering
-\caption{RB-DP minus each safe baseline in realised cost per window (negative: RB-DP cheaper), base replay. Window-weighted difference with dataset-clustered 95\% interval; equal-weighted difference with dataset-bootstrap 95\% interval; datasets on which RB-DP is cheaper / tied / dearer.}
+\caption{RB-DP minus each safe baseline in realised cost per window (negative: RB-DP cheaper), base replay. Window-weighted difference with dataset-clustered 95\% interval; equal-weighted difference with dataset-bootstrap 95\% interval.}
 \label{tab:cluster}
 \small
-\begin{tabular}{lccc}
+\begin{tabular}{lcc}
 \toprule
-Baseline & Window-weighted & Equal-weighted & Datasets\\
+Baseline & Window-weighted & Equal-weighted\\
 \midrule
-P1 & $-0.119$ $[-0.213,-0.030]$ & $-0.101$ $[-0.184,-0.013]$ & 64 / 0 / 36\\
-P2 & $-0.039$ $[-0.116,+0.040]$ & $-0.039$ $[-0.128,+0.050]$ & 59 / 0 / 41\\
-P6 & $-0.374$ $[-0.520,-0.247]$ & $-0.513$ $[-0.668,-0.372]$ & 70 / 12 / 18\\
-P3c & $-0.051$ $[-0.129,+0.025]$ & $-0.070$ $[-0.185,+0.033]$ & 60 / 0 / 40\\
-P4c & $-2.035$ $[-4.349,-0.455]$ & $-1.490$ $[-2.485,-0.710]$ & 67 / 2 / 31\\
-P5r & $+0.001$ $[-0.010,+0.012]$ & $-0.002$ $[-0.006,+0.001]$ & 3 / 95 / 2\\
+P1 & $-0.119$ $[-0.213,-0.030]$ & $-0.101$ $[-0.184,-0.013]$\\
+P2 & $-0.039$ $[-0.116,+0.040]$ & $-0.039$ $[-0.128,+0.050]$\\
+P6 & $-0.374$ $[-0.520,-0.247]$ & $-0.513$ $[-0.668,-0.372]$\\
+P3c & $-0.051$ $[-0.129,+0.025]$ & $-0.070$ $[-0.185,+0.033]$\\
+P4c & $-2.035$ $[-4.349,-0.455]$ & $-1.490$ $[-2.485,-0.710]$\\
+P5r & $+0.001$ $[-0.010,+0.012]$ & $-0.002$ $[-0.006,+0.001]$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1257,23 +1257,23 @@ P5r & $+0.001$ $[-0.010,+0.012]$ & $-0.002$ $[-0.006,+0.001]$ & 3 / 95 / 2\\
 
 \begin{table*}[!htbp]
 \centering
-\caption{Replay robustness: RB-DP (P7) against the repaired i.i.d.\ planner P5r, the strongest safe baseline. Equal-weighted mean realised cost over datasets; difference P7 $-$ P5r with dataset-bootstrap 95\% interval (negative: RB-DP cheaper); datasets on which RB-DP is cheaper / tied / dearer; largest exact worst-case adaptive risk over datasets, in units of $\alpha$, for P7, the unrepaired i.i.d.\ planner P5 and P5r.}
+\caption{Replay robustness: RB-DP (P7) against the repaired i.i.d.\ planner P5r, the strongest safe baseline. Equal-weighted mean realised cost over datasets; difference P7 $-$ P5r with dataset-bootstrap 95\% interval (negative: RB-DP cheaper); largest exact worst-case adaptive risk over datasets, in units of $\alpha$, for P7, the unrepaired i.i.d.\ planner P5 and P5r.}
 \label{tab:robust}
 \small
-\begin{tabular}{lcccccccccc}
+\begin{tabular}{lccccccccc}
 \toprule
-Configuration & $T$ & $B$ & $k$ & Datasets & P7 & P5r & P7 $-$ P5r & Datasets & \multicolumn{2}{c}{Max risk$/\alpha$}\\
- & & & & & & & & & P7, P5r & P5\\
+Configuration & $T$ & $B$ & $k$ & Datasets & P7 & P5r & P7 $-$ P5r & \multicolumn{2}{c}{Max risk$/\alpha$}\\
+ & & & & & & & & P7, P5r & P5\\
 \midrule
-Base & 32 & 4 & 0 & 100 & 14.470 & 14.472 & $-0.002$ $[-0.006,+0.001]$ & 3 / 95 / 2 & 1 & 2.00\\
-$B=6$ & 32 & 6 & 0 & 100 & 13.982 & 14.033 & $-0.051$ $[-0.102,-0.009]$ & 7 / 91 / 2 & 1 & 6.00\\
-$T=64$ & 64 & 4 & 0 & 100 & 29.087 & 29.097 & $-0.010$ $[-0.027,+0.001]$ & 4 / 93 / 3 & 1 & 6.00\\
-$T=128$ & 128 & 4 & 0 & 98 & 58.185 & 58.512 & $-0.328$ $[-0.751,+0.010]$ & 8 / 79 / 11 & 1 & 6.25\\
-$k=0.05$ & 32 & 4 & 0.05 & 100 & 14.462 & 14.466 & $-0.004$ $[-0.014,+0.002]$ & 2 / 96 / 2 & 1 & 2.00\\
-$k=0.2$ & 32 & 4 & 0.2 & 100 & 14.520 & 14.519 & $+0.001$ $[+0.000,+0.002]$ & 0 / 98 / 2 & 1 & 1.33\\
-Persist up & 32 & 4 & 0 & 100 & 14.439 & 14.439 & $0.000$ $[0.000,0.000]$ & 0 / 100 / 0 & 1 & 1.00\\
-Persist down & 32 & 4 & 0 & 100 & 14.641 & 14.661 & $-0.020$ $[-0.050,+0.004]$ & 11 / 83 / 6 & 1 & 4.00\\
-Emit widen & 32 & 4 & 0 & 100 & 14.593 & 14.598 & $-0.004$ $[-0.013,+0.001]$ & 2 / 97 / 1 & 1 & 2.00\\
+Base & 32 & 4 & 0 & 100 & 14.470 & 14.472 & $-0.002$ $[-0.006,+0.001]$ & 1 & 2.00\\
+$B=6$ & 32 & 6 & 0 & 100 & 13.982 & 14.033 & $-0.051$ $[-0.102,-0.009]$ & 1 & 6.00\\
+$T=64$ & 64 & 4 & 0 & 100 & 29.087 & 29.097 & $-0.010$ $[-0.027,+0.001]$ & 1 & 6.00\\
+$T=128$ & 128 & 4 & 0 & 98 & 58.185 & 58.512 & $-0.328$ $[-0.751,+0.010]$ & 1 & 6.25\\
+$k=0.05$ & 32 & 4 & 0.05 & 100 & 14.462 & 14.466 & $-0.004$ $[-0.014,+0.002]$ & 1 & 2.00\\
+$k=0.2$ & 32 & 4 & 0.2 & 100 & 14.520 & 14.519 & $+0.001$ $[+0.000,+0.002]$ & 1 & 1.33\\
+Persist up & 32 & 4 & 0 & 100 & 14.439 & 14.439 & $0.000$ $[0.000,0.000]$ & 1 & 1.00\\
+Persist down & 32 & 4 & 0 & 100 & 14.641 & 14.661 & $-0.020$ $[-0.050,+0.004]$ & 1 & 4.00\\
+Emit widen & 32 & 4 & 0 & 100 & 14.593 & 14.598 & $-0.004$ $[-0.013,+0.001]$ & 1 & 2.00\\
 \bottomrule
 \end{tabular}
 \end{table*}
