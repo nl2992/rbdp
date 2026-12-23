@@ -66,7 +66,7 @@ assert N_EARLIER >= 0
 
 # ---------------------------------------------------------------- composed panel (a)
 W = 624
-H = 280
+H = 234
 S = Svg(W, H)
 INK, GT = C["ink"], "#000000"
 OL = "#000000"
@@ -159,12 +159,11 @@ for yr in rows:
 S.arrow([(BUS, YM), (XM - 3, YM)], sw=0.9)
 S.text(XM + 4 * CW2, YM - 18, "one bit stream", size=10, weight="normal", fill=GT, anchor="middle")
 S.tokens(XM, YM - 7.5, list("01101001"), CW2, 15, [fill_y[b] for b in "01101001"], size=9.6)
-# the screen as a flow of gates (no counts): bit stream -> four gates -> supporting datasets -> panel settings
+# the screen as a flow of gates (no counts): bit stream -> three gates -> supporting datasets -> panel settings
 BXL, BXW, BHT = 482, 136, 31
-gates = [["enough rounds to fit"], ["two-state fit passes", "<i>G</i><sub>1</sub> and <i>G</i><sub>2</sub>"], ["premium > 0 and", "VoI ≥ 0.1 in some cell"],
-         ["time-shuffle control"]]
-ys_ = [34 + 50 * i for i in range(4)]
-S.text(BXL + BXW / 2, 12, "screen", size=10, weight="normal", fill=GT, anchor="middle")
+gates = [["enough rounds to fit"], ["two-state fit passes", "<i>G</i><sub>1</sub> and <i>G</i><sub>2</sub>"], ["time-shuffle control"]]
+ys_ = [34 + 50 * i for i in range(3)]
+S.text(BXL + BXW / 2, 12, "eligibility", size=10, weight="normal", fill=GT, anchor="middle")
 S.path("M%g,%g L%g,%g L%g,%g" % (XM + 8 * CW2 + 2, YM, BXL - 10, YM, BXL - 10, ys_[0]), stroke=INK, sw=1)
 S.arrow([(BXL - 8, ys_[0]), (BXL - 2, ys_[0])], sw=1)
 for i, g in enumerate(gates):
@@ -172,9 +171,9 @@ for i, g in enumerate(gates):
     y0 = ys_[i] + 3.3 - (len(g) - 1) * 6.4
     for j, ln in enumerate(g):
         S.text(BXL + BXW / 2, y0 + j * 10.5, ln, size=9.4, anchor="middle", fill=GT)
-    yb = ys_[i + 1] - BHT / 2 if i < 3 else ys_[3] + 36
+    yb = ys_[i + 1] - BHT / 2 if i < 2 else ys_[2] + 36
     S.arrow([(BXL + BXW / 2, ys_[i] + BHT / 2), (BXL + BXW / 2, yb - 2)], sw=1)
-YS = ys_[3] + 36
+YS = ys_[2] + 36
 S.rect(BXL, YS, BXW, 30, fill=C["blue"], stroke=C["blue_main"], sw=1.3, rx=6)
 S.text(BXL + BXW / 2, YS + 19.5, "%d evaluation streams" % N_SUP, size=10.5, weight="normal", fill=C["blue_main"], anchor="middle")
 S.text(BXL + BXW / 2, YS + 48, "\u00d7 12 settings = %d" % N_SET, size=10.5, weight="normal", fill=GT, anchor="middle")

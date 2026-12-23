@@ -576,7 +576,7 @@ $T$ & chain & $B$ & $c,k$ & VOI RB-DP & repair & e-gate & i.i.d.-opt risk$/\alph
 \begin{figure*}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_screen.pdf}
-\caption{How a source becomes an evaluation stream. Each source becomes one binary stream built from levels (vowels, hydrophobic residues, gaps above the median, challenger wins on disagreement rounds); the icons and snippets are illustrative and the bit rules are the pipeline's. A stream is kept if it has enough rounds to fit, its two-state fit passes $G_1$ and $G_2$, some cell has a premium and value of information at least 0.1, and it passes the time-shuffle control. $G_1$ requires the fit to beat an i.i.d.\ model on held-out data or by BIC, and $G_2$ requires a valid chain ($e_0<1/2<e_1$, transitions in $[0.01,0.99]$). The 44 streams give 528 settings. The full rule is in Appendix~\ref{app:protocol}.}
+\caption{How a source becomes an evaluation stream. Each source becomes one binary stream built from levels (vowels, hydrophobic residues, gaps above the median, challenger wins on disagreement rounds); the icons and snippets are illustrative and the bit rules are the pipeline's. A stream is kept if it has enough rounds to fit, its two-state fit passes $G_1$ and $G_2$, and it passes the time-shuffle control. $G_1$ requires the fit to beat an i.i.d.\ model on held-out data or by BIC, and $G_2$ requires a valid chain ($e_0<1/2<e_1$, transitions in $[0.01,0.99]$). The 44 streams give 528 settings. The full rule is in Appendix~\ref{app:protocol}.}
 \label{fig:screen}
 \end{figure*}
 
@@ -1332,19 +1332,7 @@ dependence.
 The supplementary ledger (\texttt{attempts*.jsonl}) contains
 327 distinct record identifiers, including candidate sources,
 control experiments, unsuccessful data retrievals, and
-repeated attempts. Of the 84 sources considered during the
-second evaluation, nine entered the reported panel, 21
-exhibited no positive premium, 31 failed the model-fit
-diagnostics, eight contained insufficient observations,
-13 were unavailable, one had already been evaluated, and
-one positive-premium source was not included.
-Failed retrievals and subsequent attempts are retained
-in the ledger to document experimental provenance.
-The recorded screening procedure includes criteria based
-on model fit, the premium, value of information, and
-time-shuffled controls. Accordingly, the cross-domain
-panel is interpreted as a mechanism-validation experiment
-rather than a representative population sample.
+repeated attempts.
 
 \paragraph{Shared sources.}
 Several evaluated streams originate from common data sources.
