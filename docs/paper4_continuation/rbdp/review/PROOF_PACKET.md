@@ -1,7 +1,7 @@
 # Proof packet for an independent human read (checklist 1.5)
 
 Fresh-context model referee audit, 2026-12-11 (fresh-context subagent; Codex was rate-limited). Verdict: **no incorrect
-claim**; four gap-fixable items, all fixed in `paper/p4_tmlr/main.tex` on branch `finalise/icml`.
+claim**; four gap-fixable items, all fixed in `paper/p4_icml/main.tex` on branch `finalise/icml`.
 
 | claim | where | audit verdict | change made |
 |---|---|---|---|

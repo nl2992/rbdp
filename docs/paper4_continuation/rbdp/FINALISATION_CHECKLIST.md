@@ -1,6 +1,6 @@
 # RB-DP finalisation checklist (ICML 2027)
 
-Single source of truth for submission readiness. Supersedes `paper/p4_tmlr/DRAFT_STATUS.md` (TMLR, 2026-11-21) and the
+Single source of truth for submission readiness. Supersedes `paper/p4_icml/DRAFT_STATUS.md` (TMLR, 2026-11-21) and the
 2026-11 entries of `docs/paper4_continuation/NEXT_ACTION.md`. Branch `finalise/icml`, cut from `main` at `f452ca6`.
 
 **Standard.** A relatively positive result that is defensible. Each item passes when the claim the paper makes is

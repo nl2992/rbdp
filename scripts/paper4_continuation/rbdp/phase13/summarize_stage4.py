@@ -35,8 +35,6 @@ for cfg in sorted(by):
           "| method | mean cost | RB-DP - method [95% CI] | RB-DP lower / tie / higher | max risk/alpha |", "|---|---|---|---|---|"]
     J[str(cfg)] = {"n": len(rp), "p7_mean": float(p7.mean())}
     for g, grp in GROUPS.items():
-        if (cfg == (64, 8, 0.05) and g == "CR") or (cfg == (128, 8, 0.05) and g in {"CR", "WSR", "ALL"}):
-            continue
         vals, diffs, w, t, l, mr = [], [], 0, 0, 0, 0.0
         for r in rp:
             nm = pick(r["exact"], grp, alpha)

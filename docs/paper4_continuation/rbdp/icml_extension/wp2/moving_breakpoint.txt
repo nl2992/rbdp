@@ -1,0 +1,2 @@
+p is a same-law vertex for 5 of 9 ; adaptive vertices in D_1 for 9 of 9
+dense interval: 300 of 300 same-law hulls have the vertex at p(beta1); 300 adaptive hulls in D_1

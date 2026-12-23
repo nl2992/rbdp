@@ -1,0 +1,57 @@
+{
+ "A asym c,k>0": {
+  "n": 24,
+  "bar_pos": 10,
+  "bar_zero": 12,
+  "m1_pos": 8,
+  "m1_zero": 14,
+  "pef": 8,
+  "pef_m1pos": 8,
+  "share_mean": 0.726,
+  "n_share": 10
+ },
+ "A boundary c,k>0": {
+  "n": 17,
+  "bar_pos": 6,
+  "bar_zero": 10,
+  "m1_pos": 5,
+  "m1_zero": 11,
+  "pef": 5,
+  "pef_m1pos": 5,
+  "share_mean": 0.72,
+  "n_share": 6
+ },
+ "A sym c,k>0": {
+  "n": 36,
+  "bar_pos": 30,
+  "bar_zero": 3,
+  "m1_pos": 0,
+  "m1_zero": 29,
+  "pef": 0,
+  "pef_m1pos": 0,
+  "share_mean": 0.0,
+  "n_share": 30
+ },
+ "B asym c,k>0": {
+  "n": 62,
+  "bar_pos": 13,
+  "bar_zero": 46,
+  "m1_pos": 8,
+  "m1_zero": 50,
+  "pef": 8,
+  "pef_m1pos": 8,
+  "share_mean": 0.586,
+  "n_share": 13
+ },
+ "B asym c=k=0": {
+  "n": 11,
+  "bar_pos": 3,
+  "bar_zero": 7,
+  "m1_pos": 2,
+  "m1_zero": 8,
+  "pef": 2,
+  "pef_m1pos": 2,
+  "share_mean": 0.547,
+  "n_share": 3
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "frozen": "2026-12-18 17:47 EST, before any Phase 15 synthetic cell was solved",
+ "arm": "synthetic: RB-DP against the best exactly calibrated stake-1 e-process gate (every query rule, threshold 2^k, mixing)",
+ "chains": "symmetric two-state, t01 = t10 = eta, eta in {2/3, 3/4, 9/10} (anti-persistent; dependence 1 - 2 eta = -1/3, -1/2, -4/5), e = 1/10, prior 1/2",
+ "alpha": 0.1,
+ "costs": "c = k = 0, d = 1",
+ "grid": {"B": [2, 4, 6, 8, 12, 16], "T": [32, 64, 128, 256]},
+ "rbdp": "sparse lattice-exact solver, n_beta = 401, cost U of its policy (certified L <= V <= U)",
+ "quantity": "share of RB-DP's value of information lost by the best gate, (VOI_RBDP - VOI_gate) / VOI_RBDP",
+ "reuse": "cells already in evidence_gap/stake1_sweep.jsonl (same code) are reused",
+ "report": "every cell, whatever its value; no cell is dropped after it is solved",
+ "code": "scripts/paper4_continuation/rbdp/phase15/synthetic.py"
+}

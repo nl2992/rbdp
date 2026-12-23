@@ -1,0 +1,138 @@
+[
+ {
+  "beta1": "1/20",
+  "p": "23/100",
+  "same_law_vertices": [
+   "0",
+   "1"
+  ],
+  "adaptive_vertices": [
+   "0",
+   "1"
+  ],
+  "p_is_vertex": false,
+  "adaptive_in_D1": true
+ },
+ {
+  "beta1": "1/10",
+  "p": "13/50",
+  "same_law_vertices": [
+   "0",
+   "1"
+  ],
+  "adaptive_vertices": [
+   "0",
+   "1"
+  ],
+  "p_is_vertex": false,
+  "adaptive_in_D1": true
+ },
+ {
+  "beta1": "3/20",
+  "p": "29/100",
+  "same_law_vertices": [
+   "0",
+   "1"
+  ],
+  "adaptive_vertices": [
+   "0",
+   "1"
+  ],
+  "p_is_vertex": false,
+  "adaptive_in_D1": true
+ },
+ {
+  "beta1": "1/5",
+  "p": "8/25",
+  "same_law_vertices": [
+   "0",
+   "1"
+  ],
+  "adaptive_vertices": [
+   "0",
+   "1"
+  ],
+  "p_is_vertex": false,
+  "adaptive_in_D1": true
+ },
+ {
+  "beta1": "1/4",
+  "p": "7/20",
+  "same_law_vertices": [
+   "0",
+   "7/20",
+   "1"
+  ],
+  "adaptive_vertices": [
+   "0",
+   "1/2",
+   "1"
+  ],
+  "p_is_vertex": true,
+  "adaptive_in_D1": true
+ },
+ {
+  "beta1": "3/10",
+  "p": "19/50",
+  "same_law_vertices": [
+   "0",
+   "19/50",
+   "1"
+  ],
+  "adaptive_vertices": [
+   "0",
+   "1/2",
+   "1"
+  ],
+  "p_is_vertex": true,
+  "adaptive_in_D1": true
+ },
+ {
+  "beta1": "7/20",
+  "p": "41/100",
+  "same_law_vertices": [
+   "0",
+   "41/100",
+   "1"
+  ],
+  "adaptive_vertices": [
+   "0",
+   "1/2",
+   "1"
+  ],
+  "p_is_vertex": true,
+  "adaptive_in_D1": true
+ },
+ {
+  "beta1": "2/5",
+  "p": "11/25",
+  "same_law_vertices": [
+   "0",
+   "11/25",
+   "1"
+  ],
+  "adaptive_vertices": [
+   "0",
+   "1/2",
+   "1"
+  ],
+  "p_is_vertex": true,
+  "adaptive_in_D1": true
+ },
+ {
+  "beta1": "9/20",
+  "p": "47/100",
+  "same_law_vertices": [
+   "0",
+   "47/100",
+   "1"
+  ],
+  "adaptive_vertices": [
+   "0",
+   "1/2",
+   "1"
+  ],
+  "p_is_vertex": true,
+  "adaptive_in_D1": true
+ }
+]

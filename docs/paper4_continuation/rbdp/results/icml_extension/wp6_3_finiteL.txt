@@ -1,0 +1,1 @@
+{'points': 3553278, 'win_prob_violations': 0, 'min_slack': -1.1102230246251565e-16, 'log_growth_violations': 0}

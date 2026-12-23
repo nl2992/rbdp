@@ -1,0 +1,745 @@
+{
+ "a: B<=6, T 32-256 | headroom >= 1%": {
+  "n": 51,
+  "cells": {
+   "T32_B2": [
+    0.013208651887361625,
+    0.0,
+    0.03258534604087943
+   ],
+   "T32_B4": [
+    0.2542685088523007,
+    -0.6155858346073694,
+    1.190541726830901
+   ],
+   "T32_B6": [
+    0.8980409759573384,
+    -0.41604687564589354,
+    2.145402940424689
+   ],
+   "T64_B2": [
+    0.06479404375895012,
+    0.0,
+    0.18158844407527486
+   ],
+   "T64_B4": [
+    2.2581350694875844,
+    0.42988856270843107,
+    3.9487207553918435
+   ],
+   "T64_B6": [
+    1.1032923813092572,
+    -0.5876958118965616,
+    2.574082268049337
+   ],
+   "T128_B2": [
+    0.07542100925715634,
+    -0.0032362221361005765,
+    0.24347081599922338
+   ],
+   "T128_B4": [
+    3.5631504189872154,
+    0.959767301520449,
+    6.438339409216846
+   ],
+   "T128_B6": [
+    3.035512558555864,
+    0.4782785272218129,
+    5.833177013670284
+   ],
+   "T256_B2": [
+    -0.009664384905390505,
+    -0.0582401882245383,
+    0.03398141489589187
+   ],
+   "T256_B4": [
+    7.3805964251264395,
+    3.8517031559957493,
+    11.43006972730516
+   ],
+   "T256_B6": [
+    3.530767133198716,
+    -2.8934978288030035,
+    8.818206788339548
+   ]
+  },
+  "estimands": {
+   "budget_contrast_T32": {
+    "est": 0.008848323240699769,
+    "ci": [
+     -0.004370084852868799,
+     0.021028802520006017
+    ],
+    "p": 0.188
+   },
+   "budget_contrast_T64": {
+    "est": 0.010384983375503072,
+    "ci": [
+     -0.006048289384102892,
+     0.02518815705717688
+    ],
+    "p": 0.2082
+   },
+   "budget_contrast_T128": {
+    "est": 0.029600915492987077,
+    "ci": [
+     0.002766992735384262,
+     0.05697461146230985
+    ],
+    "p": 0.033
+   },
+   "budget_contrast_T256": {
+    "est": 0.03540431518104106,
+    "ci": [
+     -0.026873474163532307,
+     0.08788098011545951
+    ],
+    "p": 0.2678
+   },
+   "horizon_contrast_B2": {
+    "est": -0.0002287303679275213,
+    "ci": [
+     -0.0008942659839522321,
+     0.00025213619395683754
+    ],
+    "p": 0.4384
+   },
+   "horizon_contrast_B4": {
+    "est": 0.07126327916274137,
+    "ci": [
+     0.036920837365080894,
+     0.1108807066908683
+    ],
+    "p": 0.0001
+   },
+   "horizon_contrast_B6": {
+    "est": 0.026327261572413774,
+    "ci": [
+     -0.035076790368250454,
+     0.07689823471729243
+    ],
+    "p": 0.397
+   },
+   "budget_slope_per_doubling": {
+    "est": 0.01544012598631947,
+    "ci": [
+     0.0033340360816982027,
+     0.026563922568898272
+    ],
+    "p": 0.0098
+   },
+   "horizon_slope_per_doubling": {
+    "est": 0.010818801867470912,
+    "ci": [
+     0.00340090793213749,
+     0.017367644973025887
+    ],
+    "p": 0.0028
+   }
+  },
+  "datasets": [
+   "atlas_v2/openml_ldpa",
+   "atlas_v2/spam",
+   "screen100/BitcoinHeist_Ransomware",
+   "screen100/air_Aotizhongxin",
+   "screen100/air_Changping",
+   "screen100/air_Dingling",
+   "screen100/air_Dongsi",
+   "screen100/air_Gucheng",
+   "screen100/air_Nongzhanguan",
+   "screen100/air_Shunyi",
+   "screen100/air_Tiantan",
+   "screen100/air_Wanshouxigong",
+   "screen100/elec_MT_001",
+   "screen100/elec_MT_003",
+   "screen100/elec_MT_004",
+   "screen100/elec_MT_005",
+   "screen100/elec_MT_007",
+   "screen100/elec_MT_009",
+   "screen100/elec_MT_010",
+   "screen100/elec_MT_011",
+   "screen100/elec_MT_013",
+   "screen100/elec_MT_014",
+   "screen100/elec_MT_015",
+   "screen100/elec_MT_016",
+   "screen100/elec_MT_019",
+   "screen100/elec_MT_020",
+   "screen100/elec_MT_022",
+   "screen100/elec_MT_024",
+   "screen100/elec_MT_025",
+   "screen100/elec_MT_026",
+   "screen100/elec_MT_027",
+   "screen100/elec_MT_028",
+   "screen100/elec_MT_029",
+   "screen100/elec_MT_031",
+   "screen100/elec_MT_032",
+   "screen100/elec_MT_034",
+   "screen100/elec_MT_035",
+   "screen100/elec_MT_036",
+   "screen100/elec_MT_037",
+   "screen100/elec_MT_040",
+   "screen100/pm_Chengdu",
+   "screen100/pm_Guangzhou",
+   "screen100/pm_Shanghai",
+   "screen100/pm_Shenyang",
+   "screen100/tetouan_z2",
+   "screen100/tetouan_z3",
+   "sprint_fresh/appliances",
+   "sprint_fresh/beijing_pm25",
+   "sprint_fresh/bike_hour",
+   "sprint_fresh/household_power",
+   "sprint_fresh/metro"
+  ]
+ },
+ "a: B<=6, T 32-256 | headroom < 1% (complement)": {
+  "n": 30,
+  "cells": {
+   "T32_B2": [
+    0.027093671945249243,
+    -0.01076398961492162,
+    0.08369886542933234
+   ],
+   "T32_B4": [
+    -0.0034520701048946813,
+    -0.06065160831721736,
+    0.04674605522120447
+   ],
+   "T32_B6": [
+    0.06964975388163056,
+    0.0003236214570368517,
+    0.18357298090733648
+   ],
+   "T64_B2": [
+    0.05137227656176957,
+    -0.042528101400610044,
+    0.15484629144885662
+   ],
+   "T64_B4": [
+    0.031182500764260455,
+    -0.011508150627742892,
+    0.11288401133268816
+   ],
+   "T64_B6": [
+    -0.03306574955422955,
+    -0.12108841781129187,
+    0.035478045131824267
+   ],
+   "T128_B2": [
+    -0.033395097558992226,
+    -0.08544507921382678,
+    0.0028236227119354715
+   ],
+   "T128_B4": [
+    -0.052666072664354066,
+    -0.14525320695547797,
+    -0.00353756602510843
+   ],
+   "T128_B6": [
+    0.02498882480566403,
+    -0.08111810074490326,
+    0.13949711400264894
+   ],
+   "T256_B2": [
+    0.023140191515123164,
+    -0.02268973812729092,
+    0.07377850734516371
+   ],
+   "T256_B4": [
+    -0.05823965974199344,
+    -0.17807721865401632,
+    0.0337164117307737
+   ],
+   "T256_B6": [
+    -0.25984966335857423,
+    -0.46611502638349384,
+    -0.09857735485689978
+   ]
+  },
+  "estimands": {
+   "budget_contrast_T32": {
+    "est": 0.0004255608193638131,
+    "ci": [
+     -0.00019081939675105134,
+     0.0013168396526429382
+    ],
+    "p": 0.221
+   },
+   "budget_contrast_T64": {
+    "est": -0.0008443802611599911,
+    "ci": [
+     -0.0026199141746348683,
+     0.0005183176080827782
+    ],
+    "p": 0.2284
+   },
+   "budget_contrast_T128": {
+    "est": 0.0005838392236465625,
+    "ci": [
+     -0.00040081433990915555,
+     0.0017241455629188219
+    ],
+    "p": 0.2878
+   },
+   "budget_contrast_T256": {
+    "est": -0.0028298985487369742,
+    "ci": [
+     -0.004814821507845739,
+     -0.0011020311500665341
+    ],
+    "p": 0.001
+   },
+   "horizon_contrast_B2": {
+    "est": -3.95348043012608e-05,
+    "ci": [
+     -0.0008163927485032765,
+     0.0006239972001598951
+    ],
+    "p": 0.905
+   },
+   "horizon_contrast_B4": {
+    "est": -0.0005478758963709876,
+    "ci": [
+     -0.001968629547277137,
+     0.0006084440712424515
+    ],
+    "p": 0.3938
+   },
+   "horizon_contrast_B6": {
+    "est": -0.0032949941724020482,
+    "ci": [
+     -0.006032274433328055,
+     -0.0013076589618604077
+    ],
+    "p": 0.0004
+   },
+   "budget_slope_per_doubling": {
+    "est": -0.00041582896743461373,
+    "ci": [
+     -0.0007259391045974944,
+     -0.00015120576568622928
+    ],
+    "p": 0.0006
+   },
+   "horizon_slope_per_doubling": {
+    "est": -0.0004250942783705907,
+    "ci": [
+     -0.0008653390641382438,
+     -0.00013064678985855754
+    ],
+    "p": 0.001
+   }
+  },
+  "datasets": [
+   "atlas_v2/airlines",
+   "screen100/FOREX_audcad-hour-Close",
+   "screen100/FOREX_audchf-hour-Close",
+   "screen100/FOREX_audjpy-hour-Close",
+   "screen100/FOREX_audnzd-hour-Close",
+   "screen100/FOREX_cadchf-hour-Close",
+   "screen100/FOREX_cadjpy-hour-Close",
+   "screen100/FOREX_chfjpy-hour-Close",
+   "screen100/FOREX_chfsgd-hour-Close",
+   "screen100/FOREX_euraud-hour-Close",
+   "screen100/FOREX_eurcad-hour-Close",
+   "screen100/FOREX_eurchf-hour-Close",
+   "screen100/FOREX_eurdkk-hour-Close",
+   "screen100/FOREX_eurgbp-hour-Close",
+   "screen100/FOREX_eurjpy-hour-Close",
+   "screen100/FOREX_eurnok-hour-Close",
+   "screen100/FOREX_eurnzd-hour-Close",
+   "screen100/FOREX_eurpln-hour-Close",
+   "screen100/FOREX_eursek-hour-Close",
+   "screen100/FOREX_eursgd-hour-Close",
+   "screen100/FOREX_eurtry-hour-Close",
+   "screen100/FOREX_eurusd-hour-Close",
+   "screen100/FOREX_usdcad-hour-Close",
+   "screen100/FOREX_usdchf-hour-Close",
+   "screen100/FOREX_usddkk-hour-Close",
+   "screen100/FOREX_usdjpy-hour-Close",
+   "screen100/air_Wanliu",
+   "screen100/elec_MT_023",
+   "screen100/elec_MT_030",
+   "screen100/seoul_bike"
+  ]
+ },
+ "b: B<=8, T 32-128 | headroom >= 1%": {
+  "n": 65,
+  "cells": {
+   "T32_B2": [
+    0.011880995508469192,
+    0.0,
+    0.029057860517487568
+   ],
+   "T32_B4": [
+    0.21576527306076063,
+    -0.5865530103207789,
+    1.0005126092700436
+   ],
+   "T32_B6": [
+    1.1160776789161735,
+    -0.026260264223046694,
+    2.2424210682759993
+   ],
+   "T32_B8": [
+    0.9673676036553038,
+    0.12457462399164994,
+    1.8530793834656394
+   ],
+   "T64_B2": [
+    0.05736143279465712,
+    -0.0011917230443764,
+    0.17007083631349576
+   ],
+   "T64_B4": [
+    2.2147757125965524,
+    0.6477474161016644,
+    3.72084594244621
+   ],
+   "T64_B6": [
+    0.9777095031424208,
+    -0.5526969637187209,
+    2.401410886776986
+   ],
+   "T64_B8": [
+    1.3327592216686304,
+    -0.12099083794400058,
+    2.6736742822911457
+   ],
+   "T128_B2": [
+    0.0642714290692898,
+    -0.014796472531752659,
+    0.22906379042375874
+   ],
+   "T128_B4": [
+    3.270967855814354,
+    0.7470074188675212,
+    5.834067519454977
+   ],
+   "T128_B6": [
+    2.822571759325495,
+    0.38888885072761975,
+    5.355838272131072
+   ],
+   "T128_B8": [
+    1.5573172229890122,
+    -0.7779147451128559,
+    4.132180377984918
+   ]
+  },
+  "estimands": {
+   "budget_contrast_T32": {
+    "est": 0.009554866081468348,
+    "ci": [
+     0.0013592893823556672,
+     0.018550240109641375
+    ],
+    "p": 0.0198
+   },
+   "budget_contrast_T64": {
+    "est": 0.012753977888739733,
+    "ci": [
+     -0.001255802842754735,
+     0.026161233679839094
+    ],
+    "p": 0.0752
+   },
+   "budget_contrast_T128": {
+    "est": 0.014930457939197223,
+    "ci": [
+     -0.008537089843345643,
+     0.04101527564547307
+    ],
+    "p": 0.2282
+   },
+   "horizon_contrast_B2": {
+    "est": 0.0005239043356082061,
+    "ci": [
+     -0.00024800202688533,
+     0.0020024284249585355
+    ],
+    "p": 0.6394
+   },
+   "horizon_contrast_B4": {
+    "est": 0.030552025827535932,
+    "ci": [
+     0.0061100754600739255,
+     0.0573127095964465
+    ],
+    "p": 0.013
+   },
+   "horizon_contrast_B6": {
+    "est": 0.017064940804093216,
+    "ci": [
+     -0.006500680289060117,
+     0.04206603399751875
+    ],
+    "p": 0.1596
+   },
+   "horizon_contrast_B8": {
+    "est": 0.005899496193337081,
+    "ci": [
+     -0.017028727413404998,
+     0.031442243481778286
+    ],
+    "p": 0.6378
+   },
+   "budget_slope_per_doubling": {
+    "est": 0.006593017682963091,
+    "ci": [
+     0.0016798553977413954,
+     0.011652537664310358
+    ],
+    "p": 0.009
+   },
+   "horizon_slope_per_doubling": {
+    "est": 0.006755045895071803,
+    "ci": [
+     0.0008910507383208433,
+     0.013003771388337035
+    ],
+    "p": 0.0222
+   }
+  },
+  "datasets": [
+   "atlas_v2/openml_ldpa",
+   "atlas_v2/spam",
+   "screen100/BitcoinHeist_Ransomware",
+   "screen100/Homesite_Quote_Conversion",
+   "screen100/air_Aotizhongxin",
+   "screen100/air_Changping",
+   "screen100/air_Dingling",
+   "screen100/air_Dongsi",
+   "screen100/air_Guanyuan",
+   "screen100/air_Gucheng",
+   "screen100/air_Huairou",
+   "screen100/air_Nongzhanguan",
+   "screen100/air_Shunyi",
+   "screen100/air_Tiantan",
+   "screen100/air_Wanshouxigong",
+   "screen100/elec_MT_001",
+   "screen100/elec_MT_002",
+   "screen100/elec_MT_003",
+   "screen100/elec_MT_004",
+   "screen100/elec_MT_005",
+   "screen100/elec_MT_006",
+   "screen100/elec_MT_007",
+   "screen100/elec_MT_008",
+   "screen100/elec_MT_009",
+   "screen100/elec_MT_010",
+   "screen100/elec_MT_011",
+   "screen100/elec_MT_012",
+   "screen100/elec_MT_013",
+   "screen100/elec_MT_014",
+   "screen100/elec_MT_015",
+   "screen100/elec_MT_016",
+   "screen100/elec_MT_017",
+   "screen100/elec_MT_018",
+   "screen100/elec_MT_019",
+   "screen100/elec_MT_020",
+   "screen100/elec_MT_021",
+   "screen100/elec_MT_022",
+   "screen100/elec_MT_024",
+   "screen100/elec_MT_025",
+   "screen100/elec_MT_026",
+   "screen100/elec_MT_027",
+   "screen100/elec_MT_028",
+   "screen100/elec_MT_029",
+   "screen100/elec_MT_031",
+   "screen100/elec_MT_032",
+   "screen100/elec_MT_033",
+   "screen100/elec_MT_034",
+   "screen100/elec_MT_035",
+   "screen100/elec_MT_036",
+   "screen100/elec_MT_037",
+   "screen100/elec_MT_039",
+   "screen100/elec_MT_040",
+   "screen100/elec_MT_043",
+   "screen100/pm_Chengdu",
+   "screen100/pm_Guangzhou",
+   "screen100/pm_Shanghai",
+   "screen100/pm_Shenyang",
+   "screen100/tetouan_z1",
+   "screen100/tetouan_z2",
+   "screen100/tetouan_z3",
+   "sprint_fresh/appliances",
+   "sprint_fresh/beijing_pm25",
+   "sprint_fresh/bike_hour",
+   "sprint_fresh/household_power",
+   "sprint_fresh/metro"
+  ]
+ },
+ "b: B<=8, T 32-128 | headroom < 1% (complement)": {
+  "n": 33,
+  "cells": {
+   "T32_B2": [
+    -0.012029484332525526,
+    -0.09171885859115594,
+    0.05761857291726485
+   ],
+   "T32_B4": [
+    -0.026149714910793306,
+    -0.09122421798610228,
+    0.031219034720525122
+   ],
+   "T32_B6": [
+    0.052793155403417794,
+    -0.027550963184771207,
+    0.1674439100507776
+   ],
+   "T32_B8": [
+    0.08834029730623945,
+    0.013935233712970145,
+    0.18259207034691388
+   ],
+   "T64_B2": [
+    0.0464596198263968,
+    -0.0487662913211789,
+    0.1526433077065707
+   ],
+   "T64_B4": [
+    0.040109112121968535,
+    -0.009782570423548147,
+    0.12728858368451243
+   ],
+   "T64_B6": [
+    -0.036801977965922134,
+    -0.13187140490419047,
+    0.041681399501549844
+   ],
+   "T64_B8": [
+    -0.03608150468929629,
+    -0.19415852827127839,
+    0.07619898427505929
+   ],
+   "T128_B2": [
+    -0.023042368922268065,
+    -0.08025073579265024,
+    0.016598361643237657
+   ],
+   "T128_B4": [
+    -0.037825440199315934,
+    -0.13167693906076358,
+    0.01842353242893641
+   ],
+   "T128_B6": [
+    0.03324748356396261,
+    -0.07482380938649387,
+    0.14855109825838386
+   ],
+   "T128_B8": [
+    -0.08280289753930126,
+    -0.2260363224595177,
+    0.03673397705094406
+   ]
+  },
+  "estimands": {
+   "budget_contrast_T32": {
+    "est": 0.0010036978163876498,
+    "ci": [
+     -9.419551328190706e-06,
+     0.002278572922301454
+    ],
+    "p": 0.0518
+   },
+   "budget_contrast_T64": {
+    "est": -0.0008254112451569309,
+    "ci": [
+     -0.002067085060641991,
+     0.00024075051790515956
+    ],
+    "p": 0.1324
+   },
+   "budget_contrast_T128": {
+    "est": -0.0005976052861703319,
+    "ci": [
+     -0.002098595231982736,
+     0.000716223857612159
+    ],
+    "p": 0.4214
+   },
+   "horizon_contrast_B2": {
+    "est": -0.00011012884589742537,
+    "ci": [
+     -0.0012289812855702266,
+     0.0009460522509948993
+    ],
+    "p": 0.8206
+   },
+   "horizon_contrast_B4": {
+    "est": -0.00011675725288522626,
+    "ci": [
+     -0.001452673521396244,
+     0.0009228620432832728
+    ],
+    "p": 0.8848
+   },
+   "horizon_contrast_B6": {
+    "est": -0.00019545671839455185,
+    "ci": [
+     -0.0021862760861275235,
+     0.0014001855514564673
+    ],
+    "p": 0.818
+   },
+   "horizon_contrast_B8": {
+    "est": -0.001711431948455407,
+    "ci": [
+     -0.003167501028901452,
+     -0.000522339824041001
+    ],
+    "p": 0.0022
+   },
+   "budget_slope_per_doubling": {
+    "est": -2.0736138228236992e-05,
+    "ci": [
+     -0.00035361074371328103,
+     0.0003371817774044551
+    ],
+    "p": 0.8672
+   },
+   "horizon_slope_per_doubling": {
+    "est": -0.00026672184570407625,
+    "ci": [
+     -0.000805423626866923,
+     0.00012634596026710806
+    ],
+    "p": 0.2
+   }
+  },
+  "datasets": [
+   "atlas_v2/airlines",
+   "atlas_v2/elec2",
+   "screen100/FOREX_audcad-hour-Close",
+   "screen100/FOREX_audchf-hour-Close",
+   "screen100/FOREX_audjpy-hour-Close",
+   "screen100/FOREX_audnzd-hour-Close",
+   "screen100/FOREX_cadchf-hour-Close",
+   "screen100/FOREX_cadjpy-hour-Close",
+   "screen100/FOREX_chfjpy-hour-Close",
+   "screen100/FOREX_chfsgd-hour-Close",
+   "screen100/FOREX_euraud-hour-Close",
+   "screen100/FOREX_eurcad-hour-Close",
+   "screen100/FOREX_eurchf-hour-Close",
+   "screen100/FOREX_eurdkk-hour-Close",
+   "screen100/FOREX_eurgbp-hour-Close",
+   "screen100/FOREX_eurjpy-hour-Close",
+   "screen100/FOREX_eurnok-hour-Close",
+   "screen100/FOREX_eurnzd-hour-Close",
+   "screen100/FOREX_eurpln-hour-Close",
+   "screen100/FOREX_eursek-hour-Close",
+   "screen100/FOREX_eursgd-hour-Close",
+   "screen100/FOREX_eurtry-hour-Close",
+   "screen100/FOREX_eurusd-hour-Close",
+   "screen100/FOREX_usdcad-hour-Close",
+   "screen100/FOREX_usdchf-hour-Close",
+   "screen100/FOREX_usddkk-hour-Close",
+   "screen100/FOREX_usdjpy-hour-Close",
+   "screen100/air_Wanliu",
+   "screen100/elec_MT_023",
+   "screen100/elec_MT_030",
+   "screen100/elec_MT_041",
+   "screen100/elec_MT_042",
+   "screen100/seoul_bike"
+  ]
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "asym c,k>0": {
+  "n": 48,
+  "bar_pos": 13,
+  "bar_zero": 34,
+  "m1_pos": 11,
+  "pef_pos": 11,
+  "pef_and_pos": 11,
+  "early_share_mean": 0.7395023336944816,
+  "early_share_median": 0.9097883379837092
+ },
+ "asym c=k=0": {
+  "n": 4,
+  "bar_pos": 0,
+  "bar_zero": 4,
+  "m1_pos": 0,
+  "pef_pos": 0,
+  "pef_and_pos": 0,
+  "early_share_mean": null,
+  "early_share_median": null
+ },
+ "boundary c,k>0": {
+  "n": 35,
+  "bar_pos": 14,
+  "bar_zero": 21,
+  "m1_pos": 13,
+  "pef_pos": 13,
+  "pef_and_pos": 13,
+  "early_share_mean": 0.7524498789668128,
+  "early_share_median": 0.9432855981070849
+ },
+ "boundary c=k=0": {
+  "n": 8,
+  "bar_pos": 4,
+  "bar_zero": 4,
+  "m1_pos": 4,
+  "pef_pos": 4,
+  "pef_and_pos": 4,
+  "early_share_mean": 1.0,
+  "early_share_median": 1.0
+ },
+ "sym c,k>0": {
+  "n": 59,
+  "bar_pos": 48,
+  "bar_zero": 8,
+  "m1_pos": 0,
+  "pef_pos": 1,
+  "pef_and_pos": 0,
+  "early_share_mean": 0.0,
+  "early_share_median": 0.0
+ },
+ "sym c=k=0": {
+  "n": 38,
+  "bar_pos": 35,
+  "bar_zero": 2,
+  "m1_pos": 0,
+  "pef_pos": 0,
+  "pef_and_pos": 0,
+  "early_share_mean": 0.0,
+  "early_share_median": 0.0
+ }
+}

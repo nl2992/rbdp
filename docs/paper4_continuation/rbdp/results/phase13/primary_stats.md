@@ -10,19 +10,20 @@ Primary: T, B, alpha = (128, 6, 0.1); dataset-clustered paired bootstrap, 10000 
 | SMT | 98 | 2090 | -0.678 [-1.361, -0.092] | -1.26% [-2.54, -0.18] | 0.0186 |
 | ALL | 98 | 2090 | -0.587 [-1.191, -0.066] | -1.09% [-2.20, -0.13] | 0.0256 |
 
-Per configuration: RB-DP minus best fit-selected comparator, 7 configurations.
+Per configuration: RB-DP minus best fit-selected comparator, 8 configurations.
 
 | (T, B, alpha) | datasets | RB-DP - best [95% CI] | relative | p |
 |---|---|---|---|---|
 | (128, 6, 0.05) | 98 | -0.391 [-0.737, -0.065] | -0.71% | 0.0204 |
 | (128, 6, 0.1) | 98 | -0.587 [-1.194, -0.087] | -1.09% | 0.0208 |
-| (128, 8, 0.1) | 31 | -0.110 [-0.553, +0.240] | -0.19% | 0.5824 |
+| (128, 8, 0.05) | 32 | +0.011 [-0.446, +0.444] | +0.02% | 0.9446 |
+| (128, 8, 0.1) | 31 | -0.110 [-0.550, +0.241] | -0.19% | 0.5928 |
 | (64, 6, 0.05) | 100 | -0.073 [-0.185, +0.026] | -0.27% | 0.1558 |
 | (64, 6, 0.1) | 100 | -0.096 [-0.274, +0.071] | -0.36% | 0.2600 |
 | (64, 8, 0.05) | 74 | -0.034 [-0.173, +0.105] | -0.12% | 0.6290 |
 | (64, 8, 0.1) | 97 | -0.129 [-0.291, +0.018] | -0.48% | 0.0882 |
 
-Pooled over the 7 configurations (100 datasets, clustered by dataset): relative difference -0.48% [-0.87, -0.15], p = 0.0034; point estimate favours RB-DP in 7 of 7 configurations.
+Pooled over the 8 configurations (100 datasets, clustered by dataset): relative difference -0.44% [-0.82, -0.13], p = 0.0036; point estimate favours RB-DP in 7 of 8 configurations.
 
 Savings over never promoting at (128, 6, 0.1): RB-DP 18.260; extra savings relative to each comparator: HZ +7.5%, CR +14.0%, WSR +2.1%, SMT +3.9%, ALL +3.3%
 Held-out price of safety (RB-DP - unrepaired i.i.d.-optimal P5, 98 datasets): 0.0228 per window; gain over best comparator 0.5871; ratio 25.8x

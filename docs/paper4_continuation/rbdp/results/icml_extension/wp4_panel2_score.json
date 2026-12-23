@@ -1,0 +1,87 @@
+{
+ "status": {
+  "B0:ok": 48,
+  "sparse:ok": 48,
+  "dense:ok": 42,
+  "grid10:ok": 48,
+  "grid50:ok": 48,
+  "LP:ok": 6,
+  "refine64:ok": 31,
+  "refine2:ok": 16,
+  "LP:memory": 6,
+  "dense:memory": 5,
+  "dense:timeout": 1,
+  "refine64:memory": 1
+ },
+ "per_solver": {
+  "sparse": {
+   "n": 48,
+   "ok": 48,
+   "max_gap": 0.003757253933777349,
+   "max_rel_voi_loss": 0.0,
+   "n_rel_voi_loss_gt_1e9": 0,
+   "median_secs": 0.7296663540037116,
+   "max_secs": 22.25454733299557,
+   "max_mb": 324.3125
+  },
+  "dense": {
+   "n": 48,
+   "ok": 42,
+   "max_gap": 0.0011817010336088174,
+   "max_rel_voi_loss": 3.217836228812694e-05,
+   "n_rel_voi_loss_gt_1e9": 2,
+   "median_secs": 2.326287666503049,
+   "max_secs": 343.10360308300005,
+   "max_mb": 1893.515625
+  },
+  "grid10": {
+   "n": 48,
+   "ok": 48,
+   "max_gap": 3.3433468326432134,
+   "max_rel_voi_loss": 0.002191481448645137,
+   "n_rel_voi_loss_gt_1e9": 12,
+   "median_secs": 2.423498958494747,
+   "max_secs": 30.5643532910035,
+   "max_mb": 710.328125
+  },
+  "grid50": {
+   "n": 48,
+   "ok": 48,
+   "max_gap": 1.2194873189983184,
+   "max_rel_voi_loss": 0.00038924092414272877,
+   "n_rel_voi_loss_gt_1e9": 13,
+   "median_secs": 13.666326895494421,
+   "max_secs": 194.9553115000017,
+   "max_mb": 1474.3125
+  },
+  "LP": {
+   "n": 12,
+   "ok": 6,
+   "max_gap": 0.0,
+   "max_rel_voi_loss": 4.963407016879215e-14,
+   "n_rel_voi_loss_gt_1e9": 0,
+   "median_secs": 1.6806045415069093,
+   "max_secs": 32.55192158299906,
+   "max_mb": 802.3125
+  },
+  "refine": {
+   "n": 48,
+   "ok": 47,
+   "max_gap": 0.8228684504541874,
+   "max_rel_voi_loss": 3.217836228812694e-05,
+   "n_rel_voi_loss_gt_1e9": 5,
+   "median_secs": 29.114088166010333,
+   "max_secs": 324.5475341679994,
+   "max_mb": 1758.578125
+  }
+ },
+ "lp_max_abs_diff_vs_sparse": 1.7763568394002505e-15,
+ "time_to_1e-3": {
+  "cells": 48,
+  "refine_reached": 16,
+  "refine_faster_than_sparse": 16,
+  "sparse_median_s": 0.7296663540037116,
+  "refine_median_s": 0.30729039599827956
+ },
+ "grids_win_rule": false
+}

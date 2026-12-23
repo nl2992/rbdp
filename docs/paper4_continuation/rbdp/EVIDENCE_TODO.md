@@ -77,8 +77,11 @@ Early reading from that 11:25 summary ((128,6,.05) then had 66 of 98 datasets), 
     3-digit key changed decisions in 33 cells, so the test is sensitive but the 12-digit key is rarely exercised. No code changed.
   * NOT IN THE PAPER (author's choice, 2026-12-01): kept here as available support; do not add it to main.tex unless asked.
   * One input of my generator was invalid and stopped the first run at 261 cells; fixed by clipping that draw and resumed.
-- [ ] **3.3 Cost of the automaton.** Time, memory, |Z| and L-U for U, E1, W1, M2, LW, G and one 8-state automaton.
+- [x] **3.3 Cost of the automaton.** Time, memory, |Z| and L-U for U, E1, W1, M2, LW, G and one 8-state automaton.
   * Success: a table; useful rules (E1, W1, M2, LW) within about 3x of unrestricted. Otherwise report the measured factor.
+  * DONE 2026-12-21 (`evidence_work/automaton_cost.py`, `results/evidence_work/automaton_cost.md`): 42 runs, (64,6) and
+    (128,6), three chains. Met: E1, W1, M2, LW take at most 1.71x the time and 1.41x the memory of U. G at most 1.79x, the
+    8-state automaton 3.21x time and 2.28x memory. Largest U - L 4.7e-3 (same as U). B = 8 not measured. Not in the paper.
 
 ## B. WP2 separation
 - [x] **2.1 Audit three results separately:** (i) exact limit alpha g r / (2(1+r)) under (E.8); (ii) stake-1 gates at fixed
@@ -88,13 +91,15 @@ Early reading from that 11:25 summary ((128,6,.05) then had 66 of 98 datasets), 
   * AI AUDIT DONE 2026-11-30 (same folder): (i), (ii), (iii) and the query-cost extension confirmed; no step false. Two
     statement conditions to write out: the all-alpha liminf needs "B = 1 or (E.8)"; evidence3 part 3 needs m <= B. Two proof
     sentences to reword. Draft fixed and strengthened 2026-11-30.
-- [ ] **2.2 Post-promotion ablation:** original; irreversible; no querying after promotion; switching penalty (k > 0).
+- [x] **2.2 Post-promotion ablation:** original; irreversible; no querying after promotion; switching penalty (k > 0).
   * Success: the gap measured with certified brackets in all four settings, on the symmetric cells.
   * Expect the gap to shrink a lot when promotion is irreversible: the proof's value v1 per label is earned after promotion.
     Then the claim reads "when deployment can be revised", which is the paper's setting. That is a scope, not a failure.
   * Also run the irreversible setting on held-out data if cheap: it shows how much of RB-DP's saving comes after promotion.
-- [ ] **2.3 Wording.** Stake-1 gates only; never all e-processes or all anytime-valid tests. No universal separation.
+  * DONE 2026-12-21 (`evidence_gap/post_ablation.py`, `results/evidence_gap/post_ablation.md`): 72 cells with brackets. In the paper as tab:postrule (added 2026-12-21 at the author's request).
+- [x] **2.3 Wording.** Stake-1 gates only; never all e-processes or all anytime-valid tests. No universal separation.
   * Success: every sentence on separation names its class and its region.
+  * DONE 2026-12-21: separation sentences in main.tex and the appendices name their gate class and region; no text change.
 
 ## C. WP6 held-out evaluation
 - [ ] **6.-1 One owner, one place.** The partial WP6 scripts and records are untracked files in the old repo, written by the
@@ -113,19 +118,33 @@ Early reading from that 11:25 summary ((128,6,.05) then had 66 of 98 datasets), 
       written before the 7 unrun ones: (32,4,.05), (32,6,.05), (32,6,.10), (64,4,.05), (64,4,.10), (128,4,.05), (128,4,.10).
   * Success: dated protocol file. The 5 existing configurations, (128,6,.10) among them, are labelled "seen"; the 7 new
     ones are the fresh check of the rules. DONE: `results/evidence_work/PROTOCOL_WP6.md` (2026-11-30). No claim of blind pre-registration: the windows have been used before.
-- [ ] **6.2 Run RB-DP under six rules** on the 7 new configurations (about 1-3 hours each at one worker, judging by the
+- [x] **6.2 Run RB-DP under six rules** on the 7 new configurations (about 1-3 hours each at one worker, judging by the
       existing runs; time a pilot of three datasets first).
   * Success: all datasets, risk <= alpha (1e-9), zero rule violations, L-U recorded.
-- [ ] **6.3 Same-rule comparators (Question B).** Finish LW at T = 64 and 128 (running) and time W1 and G on three datasets.
+  * DONE 2026-12-21 (`evidence_work/wp6_fresh.py`, `wp6_fresh_summary.py`, `results/evidence_work/wp6_fresh.md`): 696 rows
+    (4 more with no full window), exact averaging, no risk, rule or L <= U violation. Question A met: W1 nearly free in
+    7 of 7 new configurations (need 6); upper bound at most 0.12% of U's saving. E1, M2, LW similar. G is not: it loses
+    2.7% of the saving at (64,4,.10) and 4.7% at (128,4,.10), intervals exclude zero. Not in the paper (author's choice, 2026-12-21): kept here; do not add it unless asked.
+    The paper's G figure is stated for its own seven configurations only; do not widen it.
+- [~] **6.3 Same-rule comparators (Question B).**
+  * STOPPED 2026-12-22 (author's call, to free memory; machine at pressure 2 for ~1.5 days): wp6_b.jsonl holds 560 rows of about 2,100 (first configuration X and T parts complete, HZ part partly done for the first two). The runner is resumable; nothing is lost.
+  * STARTED 2026-12-21, covered set fixed before any result was read: all 7 new configurations, rule LW (W1 gives RB-DP the same
+    held-out cost, and P5r exists only for LW), comparators HZ, CR, WSR, SMT (part T), mSPRT and P5r (part X), each comparator
+    averaged over 20 seeds (seed = SEED + window + 1000 s), RB-DP LW from `wp6_fresh.jsonl` (exact average). Pilots: 20-60 s per
+    dataset at T = 128, peak 2 GB (HZ). One worker, memory check before each dataset. Runner `evidence_work/wp6_b.py`, output
+    `results/evidence_work/wp6_b.jsonl`, append-only, resumable. The 5 seen configurations keep the stored head to head.
+    Original line follows. Finish LW at T = 64 and 128 (running) and time W1 and G on three datasets.
   * Success: HZ, CR, WSR, SMT, mSPRT and P5r under W1 (or LW, which is stronger and gave RB-DP the same held-out cost as
     W1 in all five) for every configuration that fits the budget; the covered set is fixed before results are read.
   * Fallback: LW head to head at T = 32, 64, 128; W1 for Question A only.
   * Stage 4: at (64,6) and (128,6), both alphas, the rule-U head to head is the Stage 4 calculation. It is quoted from the
     paper, never recomputed or re-summarised, without the author's explicit permission. This also holds for 6.4-6.6.
-- [ ] **6.4 Repeated seeds** (at least 20) or exact averaging over randomisation; dataset-clustered and equal-weighted intervals.
-- [ ] **6.5 Behaviour metrics:** promotion probability, promotions with no label and with no win, labels before and after
+- [x] **6.4 Repeated seeds** (at least 20) or exact averaging over randomisation; dataset-clustered and equal-weighted intervals.
+  * DONE 2026-12-21 for the 7 new configurations: exact averaging, dataset-clustered, equal-weighted and family-clustered intervals in `wp6_fresh.md`. The 5 seen configurations keep their stored single-draw rows (noise about 0.035, item 6.0).
+- [x] **6.5 Behaviour metrics (done except labels and switches after promotion, which the stored rows do not hold):** promotion probability, promotions with no label and with no win, labels before and after
       promotion, promotion time, later switches, time, memory, L-U.
-- [ ] **6.6 Figure:** held-out cost by rule against RB-DP-U and same-rule comparators, all configurations.
+- [x] **6.6 Figure:** held-out cost by rule against RB-DP-U and same-rule comparators, all configurations.
+  * DONE 2026-12-21 for the RB-DP rules against U: `evidence_work/wp6_figure.{pdf,png,csv}` (`wp6_figure.py`), 12 configurations, 5 seen (one draw) and 7 new (exact average). Same-rule comparators are not drawn: they wait for 6.3. Not in the paper.
   * Success for WP6. These thresholds were set on 2026-11-30 with the 5 seen configurations already known, so only the
     7 new ones test them:
     - **Must:** no risk or rule violation; all 12 configurations complete for RB-DP.
@@ -141,7 +160,18 @@ Early reading from that 11:25 summary ((128,6,.05) then had 66 of 98 datasets), 
   * Prerequisites: 3.1, 3.2b, 2.1; 6.6 for the empirical part. Success: body within the page limit, proofs in appendices.
   * Space: the WP1 merge already put the body onto page 9, so something moves out.
 - [ ] **7.2 Adversarial review** by a fresh reviewer. Success: no open correctness objection; others answered or scoped.
-- [ ] **7.3 Submission audit:** bibliography, anonymity, commands that reproduce each table, supplement.
+- [~] **7.3 Submission audit:** bibliography, anonymity, commands that reproduce each table, supplement.
+  * 2026-12-21: anonymity clean (PDF metadata, scripts, supplement); no missing citations, one unused bib entry. Supplement
+    refreshed with current scripts and tests (158 pass) and a table-to-script map; test count in the paper corrected from 178.
+    Not done: rerunning each script to confirm it reproduces its table (they read paths from the full repository).
+  * 2026-12-21, partial rerun in a throwaway clone, stopped at the author's request ("stop wasting my cpu"); do not
+    restart it unasked. Summary and figure scripts reproduce after three fixes (commit 4986b81). Recomputed from scratch and
+    equal apart from timing fields: run_betting, e4_baselines, run_phase12_cluster. Partly recomputed: derandomisation
+    17 of 24 cells equal; misspecification mixture 24 of 40 equal; robustness replay 28 cases, 26 equal.
+  * Open: two `mis_emit_widen` replay cases (FOREX eursek and audjpy, hourly) do not match. For eursek, only the
+    expected-cost fields (`exact.*.cost`, `C0`) differ (committed 15.514, current code 15.676); realised cost and promotions
+    are equal. audjpy not inspected. Cause unknown. tab:robust reports realised cost and risk.
+  * Not rerun: the heavy solver runs, timing tables, the Table 10 certificate; phase15/analyze.py waits for Plan A.
 
 ## Order
 6.0, 6.1, 6.-1 -> 3.2a -> 3.2b -> 3.2c -> 3.1 -> 2.1 -> 2.2 -> 6.2 -> 6.3 -> 6.4-6.6 -> 3.3 -> 2.3 -> 7.1 -> 7.2 -> 7.3.

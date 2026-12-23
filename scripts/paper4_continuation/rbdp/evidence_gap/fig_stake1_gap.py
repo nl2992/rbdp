@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
-sys.path.insert(0, str(ROOT / "paper/p4_tmlr/figures"))
+sys.path.insert(0, str(ROOT / "paper/p4_icml/figures"))
 import matplotlib.pyplot as plt  # noqa: E402
 from style import PALETTE as P, WIDTH, apply_style, panel_label, read_jsonl  # noqa: E402
 
@@ -37,10 +37,10 @@ a2.set_ylim(0, 55)
 for a in (a1, a2):
     a.set_xticks([1, 2, 4, 6, 8, 10, 12, 16])
     a.set_xlabel("label budget B")
-a1.legend(loc="upper left", handlelength=1.8, fontsize=7)
+a1.legend(loc="upper left", handlelength=1.8, fontsize=8)
 panel_label(a1, "a", dx=-0.2, dy=1.03)
 panel_label(a2, "b", dx=-0.17, dy=1.03)
-OUT = ROOT / "paper/p4_tmlr/figures" if "--paper" in sys.argv else RES  # --paper once the manuscript uses it
+OUT = ROOT / "paper/p4_icml/figures" if "--paper" in sys.argv else RES  # --paper once the manuscript uses it
 for ext in ("pdf", "png"):
     fig.savefig(OUT / f"fig_stake1_gap.{ext}", dpi=300, bbox_inches="tight", pad_inches=0.1)
 print("wrote", RES / "fig_stake1_gap.png")

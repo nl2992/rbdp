@@ -1,14 +1,14 @@
-# The Price of Adaptive Safety: Cost-Optimal Model Promotion with Risk-Budget Dynamic Programming
+# The Two Prices of Sequential Safety: Exact Risk-Budget Planning under Adaptive Nulls
 
 Code, proofs, results and manuscript for **RB-DP**, an exact solver for deciding when to replace a deployed model with a challenger under a small label budget.
 
 [![tests](https://github.com/nl2992/rbdp/actions/workflows/ci.yml/badge.svg)](https://github.com/nl2992/rbdp/actions/workflows/ci.yml)
 
-**Paper:** [`paper/p4_tmlr/main.pdf`](paper/p4_tmlr/main.pdf) (ICML format; the folder keeps the name of an earlier draft)
+**Paper:** [`paper/p4_icml/main.pdf`](paper/p4_icml/main.pdf) (ICML format; the folder keeps the name of an earlier draft)
 
 **Status:** submission checklist with pass/fail state in [`docs/paper4_continuation/rbdp/FINALISATION_CHECKLIST.md`](docs/paper4_continuation/rbdp/FINALISATION_CHECKLIST.md).
 
-![Overview of RB-DP](paper/p4_tmlr/figures/fig_overview.png)
+![Overview of RB-DP](paper/p4_icml/figures/fig_overview.png)
 
 ## The problem
 
@@ -76,7 +76,7 @@ The i.i.d.-optimal plan looks cheaper because it spends twice the allowed adapti
 | `docs/paper4_continuation/rbdp/` | Proofs, protocols and committed results |
 | `docs/paper4_continuation/theory_v2/` | Premium theorems and proofs |
 | `prompts/` | Exact-rational audits for the computer-assisted bounds |
-| `paper/p4_tmlr/` | Manuscript, figures, tables and code supplement |
+| `paper/p4_icml/` | Manuscript, figures, tables and code supplement |
 | `docs/paper4/`, `scripts/paper4/` | Earlier work on the frontier-cut solver, now the exact reference |
 
 | Solver module | Use |
@@ -90,7 +90,7 @@ The i.i.d.-optimal plan looks cheaper because it spends twice the allowed adapti
 
 ## Reproducing the paper
 
-Result records are committed, and `% Source:` comments in `paper/p4_tmlr/main.tex` name the records behind the tables. Script paths below are relative to `scripts/paper4_continuation/rbdp/`, and result paths to `docs/paper4_continuation/rbdp/`.
+Result records are committed, and `% Source:` comments in `paper/p4_icml/main.tex` name the records behind the tables. Script paths below are relative to `scripts/paper4_continuation/rbdp/`, and result paths to `docs/paper4_continuation/rbdp/`.
 
 | Result | Scripts | Results |
 |---|---|---|
@@ -103,7 +103,7 @@ Result records are committed, and `% Source:` comments in `paper/p4_tmlr/main.te
 | Real sequences and held-out replay (Section 6) | `real_data/`, `iid_failure/` | `real_data/REAL_CHAINS.md`, `real_data/results/` |
 | Contemporary anytime-valid tests | `phase13/` | `results/phase13/` |
 | Primary comparison, per-configuration contrasts, pooled test | `phase13/primary_stats.py` | `results/phase13/primary_stats.md` |
-| Two prices: fitted-model decomposition and held-out safety price | `phase13/two_price.py`, `phase13/heldout_two_price.py`, `paper/p4_tmlr/figures/fig_two_prices.py` | `results/phase13/two_price.md`, `results/phase13/heldout_two_price.json` |
+| Two prices: fitted-model decomposition and held-out safety price | `phase13/two_price.py`, `phase13/heldout_two_price.py`, `paper/p4_icml/figures/fig_two_prices.py` | `results/phase13/two_price.md`, `results/phase13/heldout_two_price.json` |
 | Repaired i.i.d. planner at longer horizons; belief-grid convergence | `phase14/` | `results/phase14/summary.md` |
 | Evidence-constrained promotion | `evidence_ablation/`, `evidence_gap_v2/` | `results/evidence_ablation/`, `EVIDENCE_LATTICE_THEOREM.md` |
 | Proof stress tests | `proof_stress.py`, `review/` | `PROOFS.md`, `results/proof_stress_v1.json` |
@@ -115,19 +115,19 @@ These commands need only the committed files:
 
 ```bash
 # Check the 44-sequence table against the result files
-python paper/p4_tmlr/make_tables.py --check
+python paper/p4_icml/make_tables.py --check
 
 # Rerun the exact-rational audits behind the B = 3 to 6 premium bounds
 for f in prompts/*/*constant_audit.py; do python "$f"; done
 
 # Redraw a figure
-(cd paper/p4_tmlr/figures && python fig_premium.py)
+(cd paper/p4_icml/figures && python fig_premium.py)
 
 # Build the manuscript (needs latexmk and a TeX distribution)
-sh paper/p4_tmlr/build.sh
+sh paper/p4_icml/build.sh
 ```
 
-`paper/p4_tmlr/figures/README.md` covers the other figures. The two composed schematics also need Google Chrome.
+`paper/p4_icml/figures/README.md` covers the other figures. The two composed schematics also need Google Chrome.
 
 **Data.** Raw data is not tracked. The real-sequence scripts download public sources into `data/raw/`. The model-promotion loss arrays used by the replay are not included, so the replay cannot be rerun from this repository alone; its per-window results are committed under `real_data/results/`.
 
@@ -146,4 +146,4 @@ The gates around these statistics are part of the experimental design, shared by
 
 ## License
 
-MIT, see `LICENSE`. The ICML and TMLR style files under `paper/p4_tmlr/` keep their own terms.
+MIT, see `LICENSE`. The ICML and TMLR style files under `paper/p4_icml/` keep their own terms.

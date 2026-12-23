@@ -1,0 +1,23 @@
+{
+ "instances": 60,
+ "kinks": 147,
+ "in_C": 147,
+ "not_in_C": [],
+ "unresolved": 0,
+ "H3": {
+  "kinks": [
+   "5/8"
+  ],
+  "all_in_C": true,
+  "unresolved": 0
+ },
+ "qcap_q=1/3": {
+  "kinks": [
+   "1/6",
+   "2/3"
+  ],
+  "all_in_C": true,
+  "unresolved": 0
+ },
+ "n_not_in_C": 0
+}
