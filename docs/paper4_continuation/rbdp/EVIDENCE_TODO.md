@@ -127,6 +127,7 @@ Early reading from that 11:25 summary ((128,6,.05) then had 66 of 98 datasets), 
     2.7% of the saving at (64,4,.10) and 4.7% at (128,4,.10), intervals exclude zero. Not in the paper (author's choice, 2026-12-21): kept here; do not add it unless asked.
     The paper's G figure is stated for its own seven configurations only; do not widen it.
 - [~] **6.3 Same-rule comparators (Question B).**
+  * STOPPED 2026-12-22 (author's call, to free memory; machine at pressure 2 for ~1.5 days): wp6_b.jsonl holds 560 rows of about 2,100 (first configuration X and T parts complete, HZ part partly done for the first two). The runner is resumable; nothing is lost.
   * STARTED 2026-12-21, covered set fixed before any result was read: all 7 new configurations, rule LW (W1 gives RB-DP the same
     held-out cost, and P5r exists only for LW), comparators HZ, CR, WSR, SMT (part T), mSPRT and P5r (part X), each comparator
     averaged over 20 seeds (seed = SEED + window + 1000 s), RB-DP LW from `wp6_fresh.jsonl` (exact average). Pilots: 20-60 s per
