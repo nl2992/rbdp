@@ -31,7 +31,7 @@ WP3 status: `open` (not yet independently re-verified in this extension), `pass`
 | A20 | 3.3% more of the savings at T=128, B=6 | §6 Savings | — | S/phase13/paper_numbers.py | R/phase13/paper_numbers.json | FC 2.2 | n/a |
 | A21 | Synthetic: stake-1 gate loses value in every cell; 39–45% at B=16 strong dependence | §6, `tab:synscale` | — | S/phase15/synthetic.py | R/phase15/stake1_scaling.jsonl | — | n/a |
 | A22 | P5r beaten at B=6, T=128 (0.462 per window) | §6 | — | S/phase14/wp1_p5r.py | R/phase14/summary.md | — | n/a |
-| A23 | Real-data scaling grid B ≤ 8 | `tab:realscale` | — | S/phase15/scaling.py, analyze.py | R/phase15/ (pending) | — | n/a |
+| A23 | Real data: advantage over best calibrated comparator grows with T (full inventory, B≤6, 81 datasets: +0.32 pp per doubling of T [0.06, 0.63], +0.51 per doubling of B [0.08, 1.04]; B≤8, T≤128, 98 datasets: +0.24 [0.01, 0.51], +0.25 [0.06, 0.48]); fitted-headroom ≥1% subset (51/65) and complement (30/33) reported; B=8 comparator catches up | §6 Where the advantage grows, `fig:realscale`, `tab:realscale` | — | S/phase15/scaling.py, analyze.py, headroom_subset.py, realscale.py; paper/p4_icml/figures/fig_realscale.py | R/phase15/realscale.json, headroom_subset.json | — | n/a |
 
 ## B. Proposed extension claims (not in the paper until their gate passes)
 

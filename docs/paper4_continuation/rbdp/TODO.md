@@ -15,7 +15,7 @@ Every item below says who or what it waits on.
 ### A2. Remaining WP9 items
 - 9.5 Put a validated separation theorem in the body. The hold is lifted: the author reports the human proof check (A4) done, 2026-12-21. It is a manuscript edit, so it needs the author's approval (with 7.1).
 - 9.10 done (subagents). Left from the audits:
-  - `tab:realscale`: B <= 6 filled as partial (81 datasets, `results/phase15/partial_b6.json`); B = 8 still pending Plan A, then run `phase15/analyze.py` for the frozen primary analysis and replace the partial table.
+  - `tab:realscale`: replaced 2026-12-22 by the two complete sub-grids (B<=6 x four T, 81 datasets; B<=8 x T<=128, 98) with the fitted-headroom >= 1% subset and complement (`results/phase15/realscale.json`, `phase15/realscale.py`), plus Figure `fig:realscale` in the body. (256,8) has 9 datasets only, so the registered primary grid stays incomplete. Open: registration date of the headroom rule (TODO comments in main.tex).
   - Proofs: human check done (author, 2026-12-21).
 - Done: 9.2-9.4 (body), 9.6 and 9.7 (appendix figures), 9.8. The main body is still 8 pages.
 
@@ -45,7 +45,7 @@ order:
 ## D. Mine to do when Phase 15 finishes (after A1)
 1. Download both files to `docs/paper4_continuation/rbdp/results/phase15/` on `main`.
 2. Run the frozen `analyze.py`. Do not change it.
-3. Fill `tab:realscale` (B ≤ 8 only), marking partial cells as partial. Close tracker 8.6.
+3. Done 2026-12-22: `tab:realscale` and `fig:realscale` filled from `results/phase15/realscale.json` (two complete sub-grids). Close tracker 8.6.
 4. Rebuild the PDF and check the 8-page limit.
 
 ## E. Open items with no action possible until A2 or A4

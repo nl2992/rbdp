@@ -37,7 +37,7 @@ Tables with no numbers (positioning and specification tables) are not listed.
 |---|---|
 | Main-text comparison table | `experiments/rbdp/phase13/summarize_stage4.py`, `experiments/rbdp/phase13/summarize.py` |
 | Table 2 | `experiments/rbdp/phase13/two_price.py` |
-| Table 3 | `experiments/rbdp/phase15/partial_b6.py`, `experiments/rbdp/phase15/analyze.py` |
+| Table 3 | `experiments/rbdp/phase15/realscale.py`, `experiments/rbdp/phase15/analyze.py` |
 | Table 4 | `experiments/rbdp/e2e3_run.py`, `experiments/rbdp/e2e3_report.py` |
 | Table 5 | `experiments/rbdp/e4_baselines.py`, `experiments/rbdp/analyze_e4.py` |
 | Table 6 | `experiments/rbdp/e2e3_run.py`, `experiments/rbdp/e2e3_report.py` |
@@ -60,11 +60,12 @@ Tables with no numbers (positioning and specification tables) are not listed.
 | Figure 1 | `experiments/figures/fig_two_prices.py` |
 | Figure 2 | `experiments/figures/compose_overview.py` |
 | Figure 3 | `experiments/figures/fig_gap.py` |
-| Figure 4 | `experiments/figures/fig_split.py` |
-| Figure 5 | `experiments/figures/fig_lattice.py` |
-| Figure 6 | `experiments/figures/fig_bites.py` |
-| Figure 7 | `experiments/figures/fig_premium.py` |
-| Figure 8 | `experiments/figures/compose_screen.py` |
-| Figure 9 | `experiments/rbdp/evidence_gap/fig_stake1_gap.py` |
-| Figure 10 | `experiments/figures/fig_scaling_regimes.py` |
+| Figure 4 | `experiments/figures/fig_realscale.py` (reads the output of `experiments/rbdp/phase15/realscale.py`) |
+| Figure 5 | `experiments/figures/fig_split.py` |
+| Figure 6 | `experiments/figures/fig_lattice.py` |
+| Figure 7 | `experiments/figures/fig_bites.py` |
+| Figure 8 | `experiments/figures/fig_premium.py` |
+| Figure 9 | `experiments/figures/compose_screen.py` |
+| Figure 10 | `experiments/rbdp/evidence_gap/fig_stake1_gap.py` |
 | Figure 11 | `experiments/figures/fig_scaling_regimes.py` |
+| Figure 12 | `experiments/figures/fig_scaling_regimes.py` |

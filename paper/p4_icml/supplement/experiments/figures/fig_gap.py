@@ -57,7 +57,7 @@ for cfg, key in cfgs:
         diff[m].append(src[m]["diff"]); lo[m].append(src[m]["ci"][0]); hi[m].append(src[m]["ci"][1])
 
 apply_style(8.5)
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.55, 1.42), gridspec_kw=dict(width_ratios=[0.8, 1.9], wspace=0.32))
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.55, 1.25), gridspec_kw=dict(width_ratios=[0.8, 1.9], wspace=0.32))
 for T, col, mk in ((16, P["blue_secondary"], "s"), (32, P["blue_main"], "o")):
     a1.plot([2, 3, 4], [share[(T, B)] for B in (2, 3, 4)], marker=mk, color=col, ms=4.5, label=f"T = {T}")
 a1.set_xticks([2, 3, 4]); a1.set_xlabel("label budget B"); a1.set_ylim(0, 60); a1.set_yticks([0, 20, 40, 60])
