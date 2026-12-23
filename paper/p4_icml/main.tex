@@ -1245,6 +1245,33 @@ $T$ & $B$ & $\alpha$ & datasets & RB-DP cost & HZ & CR & WSR & SMT & best of all
 
 \paragraph{Clustering by source family.} Datasets from one source family (for example the FOREX or the screening series) can share structure. Resampling the 17 families, with all of a family's datasets and windows moving together, leaves the headline difference at $-1.09\%$ $[-5.59\%,-0.32\%]$ ($T=128$, $B=6$, $\alpha=0.1$) and $-0.71\%$ $[-3.59\%,-0.21\%]$ at $\alpha=0.05$, and gives $-0.48\%$ $[-2.10\%,-0.07\%]$ at $(T,B,\alpha)=(64,8,0.1)$. The pooled difference over the eight configurations is $-0.44\%$ $[-2.50\%,-0.11\%]$ ($p=0.0002$).
 
+\paragraph{Gain, promotion rate and precision.} Table~\ref{tab:decision} and Figure~\ref{fig:savings} break the held-out savings at $T=128$, $B=6$, $\alpha=0.1$ into the gain from promotions that paid and the loss from those that did not, with every method at the same adaptive risk. RB-DP captures the largest gain per window and promotes in the largest share of windows. Its promotion precision, the share of promotions whose window cost fell below never promoting, is 84.3\%, in line with the state-of-the-art sequential tests (82.4 to 85.1\%).
+
+\begin{table}[t]
+\caption{Held-out decision profile at $T=128$, $B=6$, $\alpha=0.1$ (98 datasets, windows pooled). Each test is its fit-selected variant. Gain and loss: mean per window of the saving, respectively excess, against never promoting; precision: share of promotions with window cost below never promoting.}
+\label{tab:decision}
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Method & Promotes in & Precision & Gain & Loss\\
+\midrule
+RB-DP & 33.2\% & 84.3\% & 19.22 & 0.96\\
+HZ & 31.0\% & 83.0\% & 17.89 & 0.91\\
+CR & 29.1\% & 82.4\% & 16.96 & 0.95\\
+WSR & 32.2\% & 85.1\% & 18.83 & 0.94\\
+SMT & 32.1\% & 83.8\% & 18.49 & 0.91\\
+Best of all & 32.3\% & 83.7\% & 18.72 & 1.05\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_savings.pdf}
+\caption{Realised savings over never promoting on held-out promotion data. (a) $T=128$, $B=6$, $\alpha=0.1$: RB-DP and each current sequential test; red labels give RB-DP's extra savings relative to the test's own savings. (b) RB-DP and the best fit-selected test in the eight longer-horizon configurations.}
+\label{fig:savings}
+\end{figure}
+
 \paragraph{Label cost.} At $T=32$, $B=4$, $\alpha=0.1$ with label cost $c=0.05$ and $c=0.2$ (100 datasets each), RB-DP saves $4.10$ $[2.25,6.47]$ and $3.88$ $[2.09,6.32]$ per window over never promoting, and no solver-based i.i.d. policy exceeds the adaptive budget.
 
 \paragraph{Repair against exact planning.} On the 528 fitted settings, the recalibrated i.i.d. planner P5r gives up a median 40\% of RB-DP's savings $C_0-V_A$ (mean 31\%, up to 79\%); it gives up a positive share in 348 settings.
