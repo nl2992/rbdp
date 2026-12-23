@@ -966,7 +966,7 @@ P2 count SPRT & log-likelihood ratio of i.i.d.\ $\mathrm{Bernoulli}(e_1)$ agains
 P3 / P3c filter & belief $\beta_t$ of the fitted HMM & every round & smallest threshold on $\beta_t$ with i.i.d.\ / exact adaptive risk $\alpha$ \\
 P4 / P4c myopic VOI & belief $\beta_t$ & query if the one-step value of information exceeds $0.01$ & as P3 / P3c \\
 P5 i.i.d.-optimal & full state of the i.i.d.\ programme & optimised & RB-DP's solver with the i.i.d.\ null (belief grid 201) \\
-P5r repaired & as P5 & optimised & cheaper of a re-solve at the largest safe level among $\alpha p/q$, $1\le p\le q\le8$ (by bisection), and P5 mixed \\
+P5r repaired & as P5 & optimised & cheaper of a re-solve at the largest safe level among $\alpha p/q$, $1\le p\le q\le8$ (a finite grid searched by bisection, with risk nondecreasing in the design level), and P5 mixed \\
 P6 e-process gate & stake-1 wealth: doubles on a win, zero after a loss & cost-optimal controller under the gate & $\theta\in\{2,4,\dots,2^B\}$, mixed, cheapest \\
 P8 / P8c mSPRT & mixture of likelihood ratios, uniform on $[1/2,1]$ & every round & P8: threshold $1/\alpha$; P8c: cheapest member with exact adaptive risk at most $\alpha$ \\
 P9 Kelly gate & wealth with HMM-informed Kelly stakes $f\in\{\tfrac12,1,2\}$ or stake 1 & cost-optimal controller under the gate & 14 thresholds from $1.25$ to $32$, mixed, cheapest \\
@@ -1188,7 +1188,7 @@ best of all & 134 / 394 & 1.000 & 13.828 & $-0.029$ [$-0.080$, 0.020] & 41 / 23 
 \end{tabular}
 \end{table}
 
-\paragraph{Longer horizons.} Table~\ref{tab:sota64} repeats the replay at $T\in\{64,128\}$ and $B\in\{6,8\}$ with the same protocol and the sparse solver. RB-DP's mean cost is lower in 36 of the 40 comparisons; the exceptions, all at $B=8$, $\alpha=0.05$ and with intervals covering zero, are against CR ($T=64$ and $128$), WSR and the best of all ($T=128$). RB-DP is significantly cheaper than HZ in all eight configurations, than CR and SMT in five each, and than WSR in three. Every policy has exact adaptive risk at most $\alpha$. The $B=8$ runs were capped by run time, so they cover the first datasets of a fixed list. For $T=128$, $B=8$ these are mostly exchange-rate series.
+\paragraph{Longer horizons.} Table~\ref{tab:sota64} repeats the replay at $T\in\{64,128\}$ and $B\in\{6,8\}$ with the same protocol and the sparse solver. RB-DP's mean cost is lower in 36 of the 40 comparisons; the exceptions, all at $B=8$, $\alpha=0.05$ and with intervals covering zero, are against CR ($T=64$ and $128$), WSR and the best of all ($T=128$). RB-DP is significantly cheaper than HZ in all eight configurations, than CR and SMT in five each, and than WSR in three. Every policy has exact adaptive risk at most $\alpha$. The $B=8$ runs were capped by run time, so they cover the first datasets of a fixed list. For $T=128$, $B=8$ these are mostly exchange-rate series; the coverage of each cell is listed in Table~\ref{tab:sota64}, and the fitted-model analysis uses all complete datasets.
 
 \begin{table*}[!htbp]
 \centering
