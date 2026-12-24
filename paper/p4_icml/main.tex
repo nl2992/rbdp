@@ -119,7 +119,7 @@ with $\mathcal{N}_{\mathrm{IID}}$ the single i.i.d.\ null. Because the i.i.d.\ n
 
 \paragraph{What $\alpha$ bounds and what $\Gamma$ contains.} The guarantee bounds the probability of ever promoting, from the root, by $\alpha$ under every null in $\Ncaus$; the cap $q$ constrains the null's win probability at each public history, so the risk of a continuation from a later history may exceed $\alpha$. The premium $\Gamma$ then has three parts, each a larger class of nulls that the guarantee must cover: an unknown constant win probability $p\le q$ (the composite i.i.d.\ class, value $V_C$), a win probability that depends on the query number through a schedule fixed in advance (value $V_S$), and a win probability that reacts to observed labels (value $V_A$), with $V_I\le V_C\le V_S\le V_A$. With one label $\Gamma$ is entirely the first part. From $B=3$ on the first part is at most 24\% of $\Gamma$ on the cells we solve, and the rest is the cost of covering nulls that vary, 5 to 61\% of $\Gamma$ of it through reaction to observed labels (Table~\ref{tab:composite}).
 
-\paragraph{Why the adaptive null bites.} Compare two one-label strategies (Figure~\ref{fig:bites}, Appendix~\ref{app:extra}). The first promotes if the challenger wins the queried round ($Y=1$). The second promotes if it loses ($Y=0$). Under fair coins both have risk $1/2$. An adaptive null cannot push $\PP(Y=1)$ above $1/2$, so the first strategy's risk stays $1/2$. But it can set $p=0$, which makes $Y=0$ certain and gives the second strategy risk 1. Such strategies do arise. In an anti-persistent regime, a round won by the incumbent predicts that the challenger will soon be ahead, and the i.i.d.-optimal plan promotes on such events.
+\paragraph{Why the adaptive null bites.} Compare two one-label strategies (Figure~\ref{fig:bites}, Appendix~\ref{app:extra}). The first promotes if the challenger wins the queried round ($Y=1$). The second promotes if it loses ($Y=0$). Under fair coins both have risk $1/2$. An adaptive null cannot push $\PP(Y=1)$ above $1/2$, so the first strategy's risk stays $1/2$. But it can set $p=0$, which makes $Y=0$ certain and gives the second strategy risk 1; at one label this is already a constant win probability, so the composite i.i.d.\ class $p\in[0,q]$ catches it, and the premium of a single label is the cost of covering that class (Table~\ref{tab:composite}). With several labels the null that varies with the query number and with the labels seen adds to it. Such strategies do arise. In an anti-persistent regime, a round won by the incumbent predicts that the challenger will soon be ahead, and the i.i.d.-optimal plan promotes on such events.
 
 %=====================================================================
 \section{The two prices of sequential safety}
@@ -234,6 +234,70 @@ Algorithm~\ref{alg:rbdp} (Appendix~\ref{app:extra}) uses a belief grid of $G$ po
 The programme has $T(B+1)G(N+1)$ states, and each backward step costs $O(N\log N)$ per belief row. Since $W$ is concave in $\beta$ and the Bellman operator is monotone, belief interpolation gives $L\le V^\star_X$; the extracted policy, run on exact beliefs and evaluated exactly, has cost $U\ge V^\star_X$ if its risk is at most $\alpha$. The only slack is from belief interpolation.
 \end{corollary}
 In the theorems' region (Section~\ref{sec:premium}), $L=U$ to twelve digits.
+
+\subsection{Why the lattice is not a known recursion}
+\label{sec:novelty}
+
+Budgeted MDPs, constrained and recursively constrained POMDPs, robust constrained MDPs and sequence-form linear programmes all give a Bellman-type recursion with a risk or cost coordinate. None gives a finite, belief-independent lattice for that coordinate, because the lattice needs four properties of RB-DP together (Table~\ref{tab:formulations}). (H1) The budget splits with weights fixed by the null, $(1-q,q)$, not by the belief. (H2) The cost is an expectation under one alternative. (H3) Labels are binary. (H4) The constrained quantity is an event probability.
+
+\begin{table*}[t]
+\caption{The closest formulations against the properties behind the risk lattice. Budget: is the remaining constraint level a state, and how it is updated after an observation. Details and sources: Appendix~\ref{app:assumptions}.}
+\label{tab:formulations}
+\centering\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}}
+\toprule
+Formulation & Objective / constraint law & Budget after an observation & Value in the budget\\
+\midrule
+Budgeted MDP~\citep{boutilier2016budget} & one model / same model & children's budgets averaged with the model's probabilities & piecewise linear; breakpoints computed from the instance, possibly exponentially many\\
+Constrained POMDP~\citep{isom2008piecewise} & one model / same model & none (fixed level) & piecewise linear in the belief; no budget coordinate\\
+Recursively constrained POMDP~\citep{ho2024recursively} & one model / same model & state; subtracts the belief-dependent cost & sums of belief-dependent costs; point based\\
+Robust constrained MDP~\citep{kitamura2025nearoptimal} & worst case / worst case & one threshold searched outside the policy & not split along histories\\
+Sequence-form LP~\citep{vonstengel1996efficient} & any / any (exact for adaptive nulls) & one variable per learner sequence & exact; size exponential in $T$; no belief or budget structure\\
+\textbf{RB-DP} & one alternative / worst case over nulls & split by $(1-q,q)$, fixed by the null & breakpoints in a finite lattice $L_n$, the same for every belief, alternative, cost and horizon\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The difference is not cosmetic. Take the same recursion and split the remaining risk by the model's own observation law, as budgeted and recursively constrained planners do.
+
+\begin{proposition}[Same-law budget recursions have no finite lattice]
+\label{prop:samelaw}
+Take the promotion problem with $\eta_{01}=\eta_{10}=1/5$, emissions $(1/5,4/5)$, $T=2$, $B=1$, $c=k=0$ and $q=1/2$. If the constraint splits by $(1-p)w_0+pw_1\le w$ with $p=\PP(Y=1\mid\beta)$, the value has a breakpoint at $w=p=1/5+3\beta_1/5$ for $\beta_1\in(1/5,1/2)$, which takes every value in an interval as $\beta_1$ varies, so no countable set contains all breakpoints. For the adaptive and the i.i.d.\ nulls every breakpoint lies in $D_1=\{0,\tfrac12,1\}$.
+\end{proposition}
+
+The proof is the computation of case (H1) in Appendix~\ref{app:assumptions}, checked in exact arithmetic on 300 beliefs. The other three properties are also needed: for each of (H1)--(H4) there is a one-query programme that violates it, satisfies the other three and has a breakpoint outside $L_1$ (Proposition~\ref{prop:needed}). A planner that meets all four, as RB-DP does, gets the lattice, and one that drops any of them loses it.
+
+\paragraph{Exact in $w$, approximate in $\beta$.} The two discretisations differ in kind. The risk coordinate is discretised exactly: the restricted programme of Corollary~\ref{cor:finite} equals $W_X$ at every grid point. The belief coordinate is discretised approximately, by interpolation, and its only effect is the certified bracket $L\le V^\star_X\le U$ of Corollary~\ref{cor:sandwich}. Every ``exact'' in this paper refers to $w$.
+
+\subsection{Requiring affirmative evidence}
+\label{sec:evidence}
+
+A guarantee alone allows promotion without any observed label: 6.6\% to 9.1\% of RB-DP's held-out promotions come before the first label (Appendix~\ref{app:evablation}). An operator can require evidence as well, through a finite automaton on the released labels, for example at least one label or at least one challenger win.
+
+\begin{theorem}[Evidence-constrained RB-DP]
+\label{thm:evmain}
+Let $Z$ be a finite automaton read at every released label and $A\subseteq Z\times\{0,\dots,B\}$ the admissible promotion states. With $d=1$, the evidence-constrained problem has the reduction of Theorem~\ref{thm:reduction} on states $(t,\beta,n,w,z)$, and for every $z$ the value $W_X(t,\beta,n,\cdot,z)$ is piecewise linear with all breakpoints in the same lattice $L_n$ as in Theorem~\ref{thm:lattice}. Corollaries~\ref{cor:finite} and~\ref{cor:sandwich} hold.
+\end{theorem}
+
+The evidence requirement therefore costs nothing in structure: the lattice, the exact finite programme and the certificate carry over, and the rule enters only through the admissible set (Appendix~\ref{app:evlattice}, Theorem~\ref{thm:evlattice}).
+
+\begin{table}[t]
+\caption{Held-out mean cost per window at $T=128$, $B=6$, $\alpha=0.1$ (98 datasets). Evidence: at least one observed label before promotion (rule E1). The calibrated gate is the best fit-selected comparator with the same rule, whose statistics cannot cross a threshold before a label.}
+\label{tab:evidence}
+\centering\small
+\begin{tabular}{lccrc}
+\toprule
+Policy & Guarantee & Evidence & Cost & Savings\\
+\midrule
+RB-DP & yes & no & 53.080 & 25.6\%\\
+Evidence-constrained RB-DP & yes & yes & 53.101 & 25.6\%\\
+Calibrated sequential gate & yes & yes & 53.671 & 24.8\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:evidence} gives the incremental cost of the requirement: $+0.021$ per window ($[0.000,0.045]$), so evidence-constrained RB-DP keeps 99.9\% of unrestricted RB-DP's savings over never promoting and stays below the calibrated gate that is held to the same rule. Across seven configurations the label rules change the mean held-out cost by at most 0.06\% (Appendix~\ref{app:evablation}). We therefore take the evidence-constrained version as the operational algorithm, and unrestricted RB-DP as the theoretical optimum against which its cost is measured.
 
 %=====================================================================
 \section{When does safety become expensive?}
@@ -358,7 +422,7 @@ Best fit-selected & 53.667 & $-0.587$ & [$-1.195$, $-0.098$]\\
 \label{sec:panel}
 
 % Source: docs/paper4_continuation/rbdp/real_data/REAL_CHAINS.md (Phases 4b-7).
-The 44 streams (23 texts as vowel/consonant streams, five proteins as hydrophobic/polar streams, four geyser records~\citep{azzalini1990faithful}, twelve challenger-wins streams from drift benchmarks; 32 anti-persistent) give 528 fitted-model settings ($d=1$, $T\in\{16,32\}$, $B\le4$, $\alpha=0.1$, $c=0.01$; Appendix~\ref{app:protocol}) for RB-DP (P7) and eleven baselines (Table~\ref{tab:specs}): i.i.d.-calibrated gates (P3 to P5), the mixture SPRT of always-valid A/B testing~\citep{johari2022always} and their recalibrations to exact adaptive risk (P3c, P4c, P5r, P8c).
+The 44 streams (Appendix~\ref{app:protocol}) give 528 fitted-model settings ($d=1$, $T\in\{16,32\}$, $B\le4$, $\alpha=0.1$, $c=0.01$; Appendix~\ref{app:protocol}) for RB-DP (P7) and eleven baselines (Table~\ref{tab:specs}): i.i.d.-calibrated gates (P3 to P5), the mixture SPRT of always-valid A/B testing~\citep{johari2022always} and their recalibrations to exact adaptive risk (P3c, P4c, P5r, P8c).
 
 % Source: REAL_CHAINS.md, Phase 7 T16/32 panel and Phase 9 panel.
 \emph{RQ1.} RB-DP and the repaired policies are causal-safe in all 528 settings; at least one of P3, P4, P5 breaks the adaptive budget on 40 of 44 datasets, up to $8\alpha$ (geysers). \emph{RQ3.} Against the best of the six safe baselines (P1, P2, P6, P3c, P4c, P5r) RB-DP is cheaper in 268 of 528 settings and at least as cheap in all 528; the recalibrated rules capture a median 0.29 (P3c), 0.33 (P4c), 0.60 (P5r) and 0.45 (P8c) of its value of information.
@@ -368,7 +432,7 @@ The 44 streams (23 texts as vowel/consonant streams, five proteins as hydrophobi
 \section{Related work}
 \label{sec:related}
 
-Four bodies of work supply the ingredients of our problem, which this paper treats jointly (Section~\ref{sec:intro}, Appendix~\ref{app:related}). \emph{Sequential inference:} anytime-valid tests control risk against adaptive nulls with test supermartingales~\citep{ramdas2023gametheoretic,waudbysmith2024betting,ramdas2020admissible}, and forecast comparison and Markovian testing~\citep{henzi2022valid,choe2024comparing,sethi2026asymptotically} say whether evidence suffices; these procedures are valid, and RB-DP optimises cost within the same framework, including when to buy labels (Proposition~\ref{prop:supermart}). \emph{Active evaluation}~\citep{sawade2012active,kossen2021active,karimi2021online,kay2025consensus} spends labels to identify a model without a bound on ever promoting a no-better challenger, and \emph{monitoring and approval}~\citep{podkopaev2022tracking,amoukou2024sequential,zhang2026prediction,feng2020learning,shaer2026testing} flags harm or controls update errors without choosing the replacement. \emph{Constrained planning:} risk is carried as a state~\citep{chow2013stochastic,ono2015chance,isom2008piecewise,kim2011pointbased,santana2016rao,ho2024recursively}, budgeted MDPs have value piecewise linear and concave in the budget~\citep{boutilier2016budget,carrara2019budgeted}, and robust MDPs~\citep{iyengar2005robust,nilim2005robust} and robust constrained MDPs~\citep{kitamura2025nearoptimal} plan against model uncertainty. Our result is a breakpoint set fixed in advance by the cap and the labels left (Theorem~\ref{thm:lattice}, Table~\ref{tab:novelty}).
+Anytime-valid tests control risk against adaptive nulls with test supermartingales~\citep{ramdas2023gametheoretic,waudbysmith2024betting,ramdas2020admissible}, and forecast comparison and Markovian testing~\citep{henzi2022valid,choe2024comparing,sethi2026asymptotically} say whether evidence suffices; RB-DP optimises cost within the same framework, including when to buy labels (Proposition~\ref{prop:supermart}). Active evaluation~\citep{sawade2012active,kossen2021active,karimi2021online,kay2025consensus} and monitoring~\citep{podkopaev2022tracking,amoukou2024sequential,zhang2026prediction,feng2020learning,shaer2026testing} do not bound the probability of ever promoting a no-better challenger or choose the replacement. Constrained planning, from budgeted MDPs to robust constrained MDPs, is set against our lattice in Section~\ref{sec:novelty} and Table~\ref{tab:formulations}; the full discussion is in Appendix~\ref{app:related}.
 
 %=====================================================================
 \section{Discussion and limitations}
@@ -851,24 +915,7 @@ RB-DP has (H1)--(H4) because promotion is a single binary decision, the null bou
 
 \paragraph{Why the lattice is not a known property.} Three classical facts are close to Theorem~\ref{thm:lattice}, and none implies it. (a) POMDP values are piecewise linear and convex or concave in the \emph{belief}~\citep{krishnamurthy2016pomdp}, and constrained POMDP solvers keep this structure~\citep{isom2008piecewise}; Theorem~\ref{thm:lattice} concerns the \emph{constraint level} $w$, at a fixed belief. (b) In a constrained problem the optimal cost is convex in the constraint level because policies may randomise~\citep{altman1999constrained}. Convexity allows a breakpoint anywhere; Theorem~\ref{thm:lattice} says that every breakpoint lies in one finite set $L_n$, the same for every belief, every alternative HMM, every cost and every $t$. Case (H1) of Proposition~\ref{prop:needed} shows that this fails as soon as the constraint is taken under the planning model, the usual constrained POMDP: the breakpoint moves continuously with the belief. (c) The i.i.d.\ null, a single fixed law, already gives constant split weights, and Theorem~\ref{thm:lattice} covers it. What the adaptive null adds is the cap $w_0\le w'$, a second active constraint at every query; step (iii) of Appendix~\ref{app:lattice} shows that the cap starts or stops binding only on the diagonal $w_0=w_1$, at points of $L_{n-1}$, so it adds no breakpoints. A risk-budget recursion alone therefore gives neither the finite set nor the exact programme. Both come from taking the constraint under a law whose label probabilities do not depend on the planner's belief, and from the structure of the adaptive cap.
 
-\begin{table}[!htbp]
-\centering
-\caption{The closest formulations and the properties behind the risk lattice. ``Budget'': is the remaining constraint level a state of the policy, and how is it updated after an observation.}
-\label{tab:formulations}
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llll}
-\toprule
-& objective law & constraint law & budget\\
-\midrule
-Constrained POMDP~\citep{isom2008piecewise} & model & same model & none (fixed level)\\
-Recursively constrained POMDP~\citep{ho2024recursively} & model & same model & state; subtracts belief cost\\
-Robust constrained MDP~\citep{kitamura2025nearoptimal} & worst case & worst case & none (threshold search)\\
-Minimax sequential test~\citep{fauss2020minimax} & worst case & worst case & none (fixed multipliers)\\
-RB-DP & one alternative & worst case over nulls & state; split by $(1-q,q)$\\
-\bottomrule
-\end{tabular}
-\end{table}
+
 
 \section{Full premium curves}
 \label{app:curves}

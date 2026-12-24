@@ -1,4 +1,4 @@
-\begin{thebibliography}{50}
+\begin{thebibliography}{51}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -308,6 +308,12 @@ Thomas, P.~S., Theocharous, G., and Ghavamzadeh, M.
 Ville, J.
 \newblock \emph{{\'E}tude critique de la notion de collectif}.
 \newblock Gauthier-Villars, Paris, 1939.
+
+\bibitem[von Stengel(1996)]{vonstengel1996efficient}
+von Stengel, B.
+\newblock Efficient computation of behavior strategies.
+\newblock \emph{Games and Economic Behavior}, 14\penalty0 (2):\penalty0
+  220--246, 1996.
 
 \bibitem[Walraven \& Spaan(2018)Walraven and Spaan]{walraven2018column}
 Walraven, E. and Spaan, M. T.~J.
