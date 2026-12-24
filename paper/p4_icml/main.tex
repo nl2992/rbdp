@@ -268,8 +268,9 @@ Let $Z$ be a finite automaton read at every released label and $A\subseteq Z\tim
 \begin{table}[t]
 \caption{Held-out mean cost per window at $T=128$, $B=6$, $\alpha=0.1$ (98 datasets). Evidence: at least one observed label (E1). The calibrated gate is the best fit-selected comparator, re-selected with the rule imposed on it (53.667 without the rule, Table~\ref{tab:main_contemporary}).}
 \label{tab:evidence}
-\centering\small
-\begin{tabular}{lccrc}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\columnwidth}ccrc@{}}
 \toprule
 Policy & Guarantee & Evidence & Cost & Savings\\
 \midrule
