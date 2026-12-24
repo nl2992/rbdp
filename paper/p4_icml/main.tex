@@ -10,6 +10,8 @@
 \usepackage{longtable,placeins,multirow,array}
 \usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage{needspace}
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{14pt plus 2pt minus 2pt}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
 
 \theoremstyle{plain}
 \newtheorem{lemma}{Lemma}
@@ -160,7 +162,7 @@ Throughout this section $d=1$: at every decision the learner has seen every labe
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.80\linewidth]{figures/fig_overview.pdf}
+\includegraphics[width=0.92\linewidth]{figures/fig_overview.pdf}
 \caption{How RB-DP works. (a) Schematic: on disagreement rounds up to $B$ labels can be bought, giving a stream such as $Y=0\,0\,?\,?\,1\,?$ (? = not queried). (b) RB-DP filters a two-state hidden regime and carries $(t,\beta,n,w)$, $w$ the risk budget. After a query the adversary picks $p\in\{0,1/2\}$ and the budget $w'$ splits into $w_0,w_1$; the adaptive null adds the cap $w_0\le w'$ (Theorem~\ref{thm:reduction}). (c) Computed value of information $C_0-W$ at $t=1$, $n=3$, over beliefs $\beta$ and budgets $w\le0.3$: adaptive null (blue surface) below the i.i.d.\ null (red wireframe); the gap is the premium. Green: the run in (a).}
 \label{fig:overview}
 \end{figure*}
@@ -297,8 +299,8 @@ Let $Z$ be a finite automaton read at every released label and $A\subseteq Z\tim
 Policy & Guarantee & Evidence & Cost & Savings\\
 \midrule
 RB-DP & yes & no & 53.080 & 25.6\%\\
-Evidence-constrained RB-DP & yes & yes & 53.101 & 25.6\%\\
-Calibrated sequential gate & yes & yes & 53.671 & 24.8\%\\
+RB-DP with E1 & yes & yes & 53.101 & 25.6\%\\
+Gate with E1 & yes & yes & 53.671 & 24.8\%\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -390,21 +392,22 @@ We compare RB-DP with contemporary methods for sequential inference: the forecas
 
 \begin{table}[t]
 \centering
-\caption{Held-out headline at $T=128$, $B=6$, $\alpha=0.1$ (2{,}090 windows, 98 datasets). Savings are relative to never promoting (71.341 per window); the extra-savings column is RB-DP's saving relative to the method's own. Difference: RB-DP minus method in cost, with dataset-clustered 95\% interval (negative favours RB-DP); the entry for the best fit-selected comparator is the held-out contrast $\hDel$ negated. Methods are fit-selected, every policy meets the adaptive-risk constraint, and intervals are not adjusted for multiplicity.}
+\caption{Held-out headline at $T=128$, $B=6$, $\alpha=0.1$ (2{,}090 windows, 98 datasets). Savings are relative to never promoting (71.341 per window); the extra-savings column is RB-DP's saving relative to the method's own. Difference: RB-DP minus method in cost, with dataset-clustered 95\% interval (negative favours RB-DP); the entry for the best fit-selected comparator (Best) is the held-out contrast $\hDel$ negated. Methods are fit-selected, every policy meets the adaptive-risk constraint, and intervals are not adjusted for multiplicity.}
 \label{tab:main_contemporary}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lrrrrc@{}}
 \toprule
-Method & Cost & Savings & RB-DP extra & Difference & 95\% interval\\
+Method & Cost & Savings & RB-DP extra & Difference & 95\% CI\\
 \midrule
 CR & 55.321 & 22.5\% & $+14.0\%$ & $-2.241$ & [$-3.459$, $-1.275$]\\
 HZ & 54.362 & 23.8\% & $+7.5\%$ & $-1.281$ & [$-2.283$, $-0.444$]\\
 SMT & 53.759 & 24.6\% & $+3.9\%$ & $-0.678$ & [$-1.374$, $-0.090$]\\
 WSR & 53.448 & 25.1\% & $+2.1\%$ & $-0.368$ & [$-0.956$, $0.146$]\\
-Best fit-selected & 53.667 & 24.8\% & -- & $-0.587$ & [$-1.195$, $-0.098$]\\
-\textbf{RB-DP} & \textbf{53.080} & \textbf{25.6\%} & -- & -- & --\\
+Best & 53.667 & 24.8\% & -- & $-0.587$ & [$-1.195$, $-0.098$]\\
+\midrule
+\textbf{RB-DP} & \textbf{53.080} & \textbf{25.6\%} & & &\\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -418,7 +421,7 @@ Best fit-selected & 53.667 & 24.8\% & -- & $-0.587$ & [$-1.195$, $-0.098$]\\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_realscale.pdf}
-\caption{Held out on real data, RB-DP's cost reduction against the best calibrated comparator grows with the horizon on average ($\alpha=1/10$, $B\le6$; 95\% dataset-clustered intervals). (a) All 81 complete datasets; (b) the 51 with fitted-model headroom ${\ge}1\%$ (dotted: the other 30).}
+\caption{Held out on real data, RB-DP's cost reduction against the best calibrated comparator grows with the horizon on average ($\alpha=1/10$, $B\le6$; 95\% dataset-clustered intervals). (a) All 81 complete datasets; (b) the 51 with fitted-model headroom ${\ge}1\%$ (dash-dot: the other 30 datasets at $B=4$).}
 \label{fig:realscale}
 \end{figure}
 
@@ -494,7 +497,7 @@ Let $q=1/2$ and $B=1$, and let $T$, $d\ge1$, $c,k\ge0$ and $\alpha\in[0,1]$ be a
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.94\linewidth]{figures/fig_bites.pdf}
+\includegraphics[width=3.2in]{figures/fig_bites.pdf}
 \caption{Two gates that look equally safe under fair coins. The adaptive null cannot raise the risk of Gate 1, but doubles that of Gate 2.}
 \label{fig:bites}
 \end{figure}
@@ -708,8 +711,8 @@ P5 i.i.d.-optimal & 13.803 [13.672, 13.939] & & 5\\
 \end{tabular}
 \end{table}
 
-\paragraph{Delay two: summary.} At $d=2$ a label queried at $t-1$ is pending at the decision at $t$: the null has seen it and the learner has not. Lemma~\ref{lem:risk} then fails on learner histories, because the null's information is finer than the learner's. The natural extension carries one risk budget per pending value: a pair $(w^0,w^1)$ when a label is pending and a scalar otherwise, with the hull taken on $[0,1]^2$ (Appendix~\ref{app:delay2}). We built this solver; it matches the certified exact optimum on 166 small cells, but it gives an upper bound only and we have no lattice theorem for it. Its long-horizon study (81 cells: $B\le3$ to $T=100$ and $B=4$ to $T=16$, plus 24 further $B=4$ cells to $T=100$) finds an estimated premium at or below the $d=1$ premium in every cell: zero for $B=1$, zero at $T\ge32$ for $B=2,3$ except $\eta=9/10$, $B=3$ (level at 0.0399). For $B=4$ (24 cells) the premium levels at 0.0331 for $\eta=3/4$ and 0.1229 for $\eta=9/10$, and is zero for $\eta=2/3$. Values past $T=10$ are not certified. Delay $d\ge3$ is not built.
 \FloatBarrier
+\paragraph{Delay two: summary.} At $d=2$ a label queried at $t-1$ is pending at the decision at $t$: the null has seen it and the learner has not. Lemma~\ref{lem:risk} then fails on learner histories, because the null's information is finer than the learner's. The natural extension carries one risk budget per pending value: a pair $(w^0,w^1)$ when a label is pending and a scalar otherwise, with the hull taken on $[0,1]^2$ (Appendix~\ref{app:delay2}). We built this solver; it matches the certified exact optimum on 166 small cells, but it gives an upper bound only and we have no lattice theorem for it. Its long-horizon study (81 cells: $B\le3$ to $T=100$ and $B=4$ to $T=16$, plus 24 further $B=4$ cells to $T=100$) finds an estimated premium at or below the $d=1$ premium in every cell: zero for $B=1$, zero at $T\ge32$ for $B=2,3$ except $\eta=9/10$, $B=3$ (level at 0.0399). For $B=4$ (24 cells) the premium levels at 0.0331 for $\eta=3/4$ and 0.1229 for $\eta=9/10$, and is zero for $\eta=2/3$. Values past $T=10$ are not certified. Delay $d\ge3$ is not built.
 
 \section{Extended related work}
 \label{app:related}
@@ -1094,6 +1097,11 @@ On 40 cells (Table~\ref{tab:e4}) we compare RB-DP with two causal-safe alternati
 \toprule
 $T$ & chain & $B$ & $c,k$ & VOI RB-DP & repair & e-gate & i.i.d.-opt VOI & risk$/\alpha$\\
 \midrule
+\endfirsthead
+\caption[]{Synthetic chains, E4 cells (continued).}\\
+\toprule
+$T$ & chain & $B$ & $c,k$ & VOI RB-DP & repair & e-gate & i.i.d.-opt VOI & risk$/\alpha$\\
+\midrule
 \endhead
 8 & anti 2/3 & 2 & 0, 0 & 0.03121 & 0.628 & 0.744 & 0.03921 & 2.00\\
 8 & anti 2/3 & 3 & 0, 0 & 0.04388 & 0.591 & 0.818 & 0.05188 & 2.00\\
@@ -1236,13 +1244,13 @@ Each table $V(t,\beta,\cdot,n)$ is convex and piecewise linear on the lattice (T
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
 $B$ & $N_w$ & s & MB & s & MB & $U-L$\\
 \midrule
-1 & 21 & 0.2 & 64 & 0.2 & 45 & 0.0e+00\\
-2 & 41 & 0.5 & 101 & 0.4 & 47 & 1.4e-06\\
-4 & 161 & 3.1 & 262 & 0.7 & 52 & 2.2e-08\\
-6 & 641 & 19.4 & 539 & 1.4 & 53 & 4.1e-09\\
-8 & 2{,}561 & 133.6 & 857 & 3.3 & 71 & 4.3e-08\\
-10 & 10{,}241 & -- & -- & 5.5 & 84 & 1.8e-07\\
-12 & 40{,}961 & -- & -- & 10.1 & 110 & 1.6e-06\\
+1 & 21 & 0.2 & 64 & 0.2 & 45 & 0\\
+2 & 41 & 0.5 & 101 & 0.4 & 47 & $1.4\times10^{-6}$\\
+4 & 161 & 3.1 & 262 & 0.7 & 52 & $2.2\times10^{-8}$\\
+6 & 641 & 19.4 & 539 & 1.4 & 53 & $4.1\times10^{-9}$\\
+8 & 2{,}561 & 133.6 & 857 & 3.3 & 71 & $4.3\times10^{-8}$\\
+10 & 10{,}241 & -- & -- & 5.5 & 84 & $1.8\times10^{-7}$\\
+12 & 40{,}961 & -- & -- & 10.1 & 110 & $1.6\times10^{-6}$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1450,14 +1458,15 @@ RB-DP & 0.72 & 1.00 & 0.72 & 1.06\\
 \small
 \begin{tabular}{lcccc}
 \toprule
- & \multicolumn{2}{c}{Textbook} & \multicolumn{2}{c}{Calibrated}\\
+  & \multicolumn{2}{c}{Textbook} & \multicolumn{2}{c}{Calibrated}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Method & Risk$/\alpha$ & Cost & Risk$/\alpha$ & Cost\\
 \midrule
 HZ & 0.12 & 64.1 & 0.88 & 60.3\\
 CR & 0.00 & 73.6 & 0.89 & 60.5\\
 WSR & 0.13 & 64.5 & 0.87 & 59.6\\
 SMT & 0.00 & 73.6 & 0.86 & 59.9\\
-RB-DP & \multicolumn{2}{c}{--} & 0.90 & 58.9\\
+RB-DP & -- & -- & 0.90 & 58.9\\
 \bottomrule
 \end{tabular}
 \end{table}

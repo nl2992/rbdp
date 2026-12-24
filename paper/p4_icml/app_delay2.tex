@@ -32,8 +32,13 @@ The hull is two-dimensional because $\pi$ and $\kappa$ are shared across the two
 
 \paragraph{Solver and validation.} The solver uses a uniform risk grid of $N=d_\alpha\cdot2^B$ cells per pending value ($d_\alpha$ the denominator of $\alpha$) and returns only an upper bound $U$: the extracted policy's cost, evaluated exactly, with its worst-case risk computed by the recursion above. Hull vertices of the same type are merged and their budgets averaged, which keeps risk within budget because $m$ is convex. Against the exact sequence-form solver at $d=2$, $|U-V^\star|\le9\times10^{-16}$ on 130 random cells ($T\le7$, $B\le3$, both modes) and $8.9\times10^{-16}$ on 36 further anti-persistent cells, 9 of them with a positive premium. Coarser grids ($N=d_\alpha$ or $2d_\alpha$) are not exact in general (12 of 130 cells, worst gap 0.053). Refining the grid three times on six long-horizon cells changed $U$ by at most $3.2\times10^{-13}$.
 
-\paragraph{Long-horizon premium at $d=2$.} Symmetric chains, $e=1/10$, $\alpha=1/10$, $c=k=0$, 401 belief points.
-\begin{center}
+\paragraph{Long-horizon premium at $d=2$.} Table~\ref{tab:d2long} gives the estimated premium.
+In every cell the estimated $d=2$ premium is at or below the $d=1$ premium of the same cell; past $T=10$ it is not certified, since both the i.i.d.-mode and the adaptive-mode values there are upper bounds. Where it is positive, the i.i.d.-mode policy has adaptive risk $2\alpha$ or more; the adaptive-mode policy is at $\alpha$ in all cells. At $T\ge11$ the values are costs of feasible policies; values at $T\le10$ agree with the exact solver to $4.4\times10^{-16}$. A label queried at $t$ is used at $t+2$, and the two-step chain has eigenvalue $(1-\eta_{01}-\eta_{10})^2\ge0$, so it is persistent whatever the one-step chain is. A label 1 is then good news when it arrives. With a single query the learner wants its risk on the branch the adaptive constraint never caps. A premium at $d=2$ needs at least two interacting labels.
+
+\begin{table}[!htbp]
+\centering
+\caption{Estimated $d=2$ premium on symmetric chains, $e=1/10$, $\alpha=1/10$, $c=k=0$, 401 belief points.}
+\label{tab:d2long}
 \small
 \begin{tabular}{lcccccc}
 \toprule
@@ -50,7 +55,7 @@ any $\eta$, $B=1$ & 0 & 0 & 0 & 0 & 0\\
 9/10, $B=4$ & 0.4262 & 0.2435 & 0.1296 & 0.1231 & 0.1229\\
 \bottomrule
 \end{tabular}
-\end{center}
-In every cell the estimated $d=2$ premium is at or below the $d=1$ premium of the same cell; past $T=10$ it is not certified, since both the i.i.d.-mode and the adaptive-mode values there are upper bounds. Where it is positive, the i.i.d.-mode policy has adaptive risk $2\alpha$ or more; the adaptive-mode policy is at $\alpha$ in all cells. At $T\ge11$ the values are costs of feasible policies; values at $T\le10$ agree with the exact solver to $4.4\times10^{-16}$. A label queried at $t$ is used at $t+2$, and the two-step chain has eigenvalue $(1-\eta_{01}-\eta_{10})^2\ge0$, so it is persistent whatever the one-step chain is. A label 1 is then good news when it arrives. With a single query the learner wants its risk on the branch the adaptive constraint never caps. A premium at $d=2$ needs at least two interacting labels.
+\end{table}
+
 
 \paragraph{Scope of the exactness result.} At $d=2$ the programme has the Bellman structure of Lemma~\ref{lem:risk} on pending-label states, and the grid $d_\alpha\cdot2^B$ was exact on every cell tried. Extending Theorem~\ref{thm:lattice} to $d=2$ is the next theoretical step: the facets of a two-dimensional hull can meet the diagonal off the dyadic grid, so the staircase argument needs a new ingredient.
