@@ -77,7 +77,7 @@ This raises two questions. What is the lowest expected cost of promotion under a
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_two_prices.pdf}
-\caption{The two prices. (a) Fitted-model means over the 528 cross-domain settings by $B$ and $T$: price of safety $\Gamma=V_A-V_I$ and evaluated price of restriction $\Delta=V_G-V_A$ (fitted-model optima). (b) Held-out replay at $T=128$, $B=6$, $\alpha=0.1$: the held-out contrasts $\hGam$ (RB-DP minus the unrepaired i.i.d.-optimal planner) and $\hDel$ (best fit-selected comparator minus RB-DP), with dataset-clustered 95\% intervals; $\hGam$ is zero within its interval.}
+\caption{The two prices. (a) Fitted-model means over the 528 cross-domain settings by $B$ and $T$: price of safety $\Gamma=V_A-V_I$ and evaluated price of restriction $\Delta=V_G-V_A$ (fitted-model optima). (b) Held-out replay at $T=128$, $B=6$, $\alpha=0.1$: the held-out contrasts $\hGam$ (RB-DP minus the unrepaired i.i.d.-optimal planner) and $\hDel$ (best fit-selected comparator minus RB-DP), with dataset-clustered 95\% intervals; on held-out data the guarantee costs nothing measurable ($\hGam=0.023$).}
 \label{fig:prices}
 \end{figure}
 
@@ -138,7 +138,7 @@ $V_I\le V_A\le \Vg$, so $\Vg-V_I=\Gamma+\Delta$ with the \emph{price of safety} 
 \end{proposition}
 The proof is the inclusion $\mathcal G\cap\Pi_A\subseteq\Pi_A\subseteq\Pi_I$. Section~\ref{sec:method} computes $V_A$ and $V_I$ to certified bounds, which makes both prices measurable. $\Gamma$ asks what the guarantee costs, and $\Delta$ what a restricted way of deciding costs beyond what the guarantee requires. We report both in units of one round's loss, $\Gamma$ also as a share $\rhoG$ of the value of information, and the policy gap $(\Vg-V_A)/(C_0-V_A)$, the share of RB-DP's achievable savings that the best gate leaves unrealised.
 
-\paragraph{How the prices are measured.} (i) $\Vg$ is the cheapest of 21 evaluated calibrated variants (42 with the textbook thresholds), found by a coarse-to-fine search, so the measured $\Delta$ is an upper bound on $\Vg-V_A$ for this family. (ii) $\Gamma$ and $\Delta$ are certified quantities of the fitted model. The held-out contrasts $\hGam$ and $\hDel$ are differences in mean realised cost on replay windows: $\hGam$ is RB-DP minus the unrepaired i.i.d.-optimal planner, and $\hDel$ is the best fit-selected comparator minus RB-DP, each with its own dataset-clustered interval. They show what choosing RB-DP changes in deployment, and they track $\Gamma$ and $\Delta$ as far as the fitted model describes the held-out stream. (iii) $\Delta$ is defined relative to the family $\mathcal G$. Section~\ref{sec:real} measures both prices (Figure~\ref{fig:prices}).
+\paragraph{How the prices are measured.} (i) $\Vg$ is the cheapest of 21 evaluated calibrated variants (42 with the textbook thresholds), found by a coarse-to-fine search, so the measured $\Delta$ is an upper bound on $\Vg-V_A$ for this family. (ii) $\Gamma$ and $\Delta$ are certified quantities of the fitted model. The held-out contrasts $\hGam$ and $\hDel$ are differences in mean realised cost on replay windows: $\hGam$ is RB-DP minus the unrepaired i.i.d.-optimal planner, and $\hDel$ is the best fit-selected comparator minus RB-DP, each with its own dataset-clustered interval. They show what choosing RB-DP changes in deployment. Section~\ref{sec:real} measures both prices (Figure~\ref{fig:prices}).
 
 
 %=====================================================================
@@ -362,7 +362,7 @@ The replay runs calibrated policies on real label sequences from model promotion
 % Source: docs/paper4_continuation/rbdp/real_data/results/safety_cost_summary.json (safety_cost_summary.py).
 \paragraph{RQ2: safety costs little here.} Over the eight cells $T\in\{16,32\}$, $B\le4$ of the fitted model, the i.i.d.-optimal policy has adaptive risk at most $\alpha$ and $\rhoG\le10^{-3}$ on 91 of the 102 datasets. On the other 11, at their worst cell, its adaptive risk is $1.5\alpha$ to $4\alpha$, and RB-DP restores the guarantee for an extra cost $\Gamma\le0.013$ per window, under 0.2\% of the cost of never promoting.
 
-RB-DP's pooled realised cost is 13.799 per window. That is within $0.0005$ ($[-0.009,0.009]$) of the best safe baseline, the repaired planner P5r (Table~\ref{tab:replay}), and below the fixed-sample test (P1), the e-process gate (P6), the myopic gate (P4c) and the mSPRT, with paired intervals that exclude zero. \emph{RQ1:} policies calibrated to the i.i.d.\ null, which are close to RB-DP in cost, break the adaptive budget in the base cell ($T=32$, $B=4$; Table~\ref{tab:replay}): P3 on 21 and P5 on 5 of the 100 replay datasets, with the base-cell maximum for P5 at $2\alpha$. In the longer-horizon setting $B=6$, $\alpha=0.05$ the unrepaired i.i.d.-optimal planner breaks it on 11 datasets (Appendix~\ref{app:sota}). At $T=128$, $B=6$, $\alpha=0.1$ the held-out contrast $\hGam$ is 0.023 per window with a dataset-clustered 95\% interval of $-0.15$ to $0.20$, zero within its interval, while $\hDel=0.587$ (Figure~\ref{fig:prices}b).
+RB-DP's pooled realised cost is 13.799 per window. That is within $0.0005$ ($[-0.009,0.009]$) of the best safe baseline, the repaired planner P5r (Table~\ref{tab:replay}), and below the fixed-sample test (P1), the e-process gate (P6), the myopic gate (P4c) and the mSPRT, with paired intervals that exclude zero. \emph{RQ1:} policies calibrated to the i.i.d.\ null, which are close to RB-DP in cost, break the adaptive budget in the base cell ($T=32$, $B=4$; Table~\ref{tab:replay}): P3 on 21 and P5 on 5 of the 100 replay datasets, with the base-cell maximum for P5 at $2\alpha$. In the longer-horizon setting $B=6$, $\alpha=0.05$ the unrepaired i.i.d.-optimal planner breaks it on 11 datasets (Appendix~\ref{app:sota}). At $T=128$, $B=6$, $\alpha=0.1$ the held-out contrast $\hGam$ is 0.023 per window with a dataset-clustered 95\% interval of $-0.15$ to $0.20$: the adaptive guarantee costs nothing measurable on held-out data, while $\hDel=0.587$ (Figure~\ref{fig:prices}b).
 % Source: docs/paper4_continuation/rbdp/real_data/results/phase12a_cluster.md and phase12b_summary.md.
 Varying one factor at a time ($B=6$, $T\in\{64,128\}$, $k\in\{0.05,0.2\}$, three misspecified planning models), RB-DP keeps adaptive risk $\alpha$ while the unrepaired i.i.d.\ planner reaches $6.25\alpha$ (Table~\ref{tab:robust}).
 
@@ -478,7 +478,7 @@ Let $q=1/2$ and $B=1$, and let $T$, $d\ge1$, $c,k\ge0$ and $\alpha\in[0,1]$ be a
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.94\linewidth]{figures/fig_bites.pdf}
-\caption{Two gates that look equally safe under fair coins. The adaptive null cannot raise the risk of Gate 1, but doubles that of Gate 2. Conceptual, $q=1/2$.}
+\caption{Two gates that look equally safe under fair coins. The adaptive null cannot raise the risk of Gate 1, but doubles that of Gate 2.}
 \label{fig:bites}
 \end{figure}
 
