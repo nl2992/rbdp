@@ -56,7 +56,7 @@ and the last three terms are below $1/8$. \qed
 
 \paragraph{Larger budgets: the advantage grows.} At stronger dependence we measure the gap between RB-DP and the best stake-1 gate over every query rule, threshold $2^k$ and mixing, for budgets up to $16$ (Figure~\ref{fig:stake1gap}). A pure stake-1 plan with threshold $2^k$ has risk $2^{-k}$ under both nulls, so the best gate is the upper concave envelope of the points (risk, largest gain) over $k$ and the origin. At $T=100$ the gap stays at the value of part~1, to within $10^{-4}$, up to $B=10,6,2$ for $\eta=2/3,3/4,9/10$, and then increases, reaching $0.022$, $0.133$ and $2.44$ at $B=16$: $8\%$, $18\%$ and $43\%$ of RB-DP's value of information.
 
-\begin{figure*}[!htbp]
+\begin{figure*}[!htb]
 \centering
 \includegraphics[width=5.73in]{figures/fig_stake1_gap}
 \caption{Synthetic chains. RB-DP's advantage over the best calibrated stake-1 e-process gate persists and then grows with the label budget ($e=1/10$, $\alpha=1/10$, $c=k=0$, $d=1$, symmetric chains). (a) Gap in value of information, in units of one round's loss; dotted: $\alpha gr/(2(1+r))$. (b) The gap as a share of RB-DP's value of information. RB-DP values are exact costs of its policy (belief-interpolation brackets at most $1.2\times10^{-3}$).}
@@ -64,7 +64,7 @@ and the last three terms are below $1/8$. \qed
 \end{figure*}
 
 % Source: docs/paper4_continuation/rbdp/results/phase15/stake1_scaling.jsonl (scripts/paper4_continuation/rbdp/phase15/synthetic.py; design frozen in config_synthetic.json).
-\begin{table}[!htbp]
+\begin{table}[!htb]
 \centering
 \caption{Synthetic chains. Share (\%) of RB-DP's value of information lost by the best calibrated stake-1 e-process gate, at matched adaptive risk $\alpha=1/10$, on symmetric anti-persistent chains with switching probability $\eta$ ($e=1/10$, $c=k=0$, $d=1$; 72 cells). The share is positive in every cell. At $B\le4$ both values of information are small and the absolute gap is about $0.01$ to $0.02$ of one round's loss; beyond that the gap grows with $B$, steeply under strong dependence (to $2.05$ rounds at $B=16$, $T=64$, $\eta=9/10$), and changes little with $T$.}
 \label{tab:synscale}

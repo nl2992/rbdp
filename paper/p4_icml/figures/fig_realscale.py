@@ -52,7 +52,7 @@ axes[1].set_ylim(-3.5, 12)
 from matplotlib.lines import Line2D
 h, l = axes[0].get_legend_handles_labels()
 h.append(Line2D([0], [0], color="#555555", lw=1.1, ls=(0, (4, 1.5, 1, 1.5)))); l.append("other 30 ($B=4$)")
-fig.legend(h, l, loc="upper center", ncol=4, fontsize=6.5, handlelength=1.5, columnspacing=1.0, handletextpad=0.4, bbox_to_anchor=(0.5, 1.04), frameon=False)
+fig.legend(h, l, loc="upper center", ncol=4, fontsize=7, handlelength=1.5, columnspacing=1.0, handletextpad=0.4, bbox_to_anchor=(0.5, 1.04), frameon=False)
 panel_label(axes[0], "a", dx=-0.34, dy=1.0)
 panel_label(axes[1], "b", dx=-0.30, dy=1.0)
 for ax in axes:

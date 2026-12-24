@@ -484,6 +484,11 @@ This paper presents work whose goal is to advance the field of machine learning,
 Let $q=1/2$ and $B=1$, and let $T$, $d\ge1$, $c,k\ge0$ and $\alpha\in[0,1]$ be arbitrary. If $\eta_{01}+\eta_{10}\le1$, $e_1>e_0$, and $\PP_A(Y_\tau=1)\ge1/2$ for every query time $\tau\le T-d$, then $\Gamma=0$.
 \end{proposition}
 
+\paragraph{Definitions and the $B=8$ column.} Headroom is the fitted-model gain at $T=128$, $B=4$, (cost of never promoting $-$ RB-DP's cost)/(cost of never promoting), computed from fitted-model costs and no held-out outcome; datasets with headroom at least 1\% form the Headroom block and the rest the Complement. The comparator is fit-selected over all 42 variants (21 calibrated, 21 at the textbook threshold) with exact adaptive risk at most $\alpha$. Intervals use 2{,}000 bootstrap draws with one resample shared by all cells of a block, and 10{,}000 draws for the slopes. The cell $(T,B)=(256,8)$ covers the 9 datasets that fit in 42\,GB, and the synthetic grid (Table~\ref{tab:synscale}) covers $B=12$ and $16$. At $B=8$ RB-DP's saving over never promoting still rises with $B$, but the best comparator catches up: on the 65 headroom datasets at $T=128$, RB-DP saves 44.1, 47.8 and 50.3\% of the cost of never promoting at $B=4$, 6 and 8, the best comparator 42.2, 46.3 and 49.5\%.
+
+\paragraph{Delay two: summary.} At $d=2$ a label queried at $t-1$ is pending at the decision at $t$: the null has seen it and the learner has not. Lemma~\ref{lem:risk} then fails on learner histories, because the null's information is finer than the learner's. The natural extension carries one risk budget per pending value: a pair $(w^0,w^1)$ when a label is pending and a scalar otherwise, with the hull taken on $[0,1]^2$ (Appendix~\ref{app:delay2}). We built this solver; it matches the certified exact optimum on 166 small cells, but it gives an upper bound only and we have no lattice theorem for it. Its long-horizon study (81 cells: $B\le3$ to $T=100$ and $B=4$ to $T=16$, plus 24 further $B=4$ cells to $T=100$) finds an estimated premium at or below the $d=1$ premium in every cell: zero for $B=1$, zero at $T\ge32$ for $B=2,3$ except $\eta=9/10$, $B=3$ (level at 0.0399). For $B=4$ (24 cells) the premium levels at 0.0331 for $\eta=3/4$ and 0.1229 for $\eta=9/10$, and is zero for $\eta=2/3$. Values past $T=10$ are not certified. Delay $d\ge3$ is not built.
+
+
 \begin{figure*}[!htb]
 \centering
 \includegraphics[width=5.57in]{figures/fig_split.pdf}
@@ -533,7 +538,7 @@ $B$ & $T$ & strict wins & $\Gamma$ & $\Delta$ & $\Delta>\Gamma$\\
 
 % Source: docs/paper4_continuation/rbdp/results/phase15/realscale.json (scripts/paper4_continuation/rbdp/phase15/realscale.py, which reads results/phase15/*.jsonl through analyze.py and the subset of headroom_subset.json; the rows between the BEGIN/END markers are written by realscale.py --tex).
 
-\paragraph{Definitions and the $B=8$ column.} Headroom is the fitted-model gain at $T=128$, $B=4$, (cost of never promoting $-$ RB-DP's cost)/(cost of never promoting), computed from fitted-model costs and no held-out outcome; datasets with headroom at least 1\% form the Headroom block and the rest the Complement. The comparator is fit-selected over all 42 variants (21 calibrated, 21 at the textbook threshold) with exact adaptive risk at most $\alpha$. Intervals use 2{,}000 bootstrap draws with one resample shared by all cells of a block, and 10{,}000 draws for the slopes. The cell $(T,B)=(256,8)$ covers the 9 datasets that fit in 42\,GB, and the synthetic grid (Table~\ref{tab:synscale}) covers $B=12$ and $16$. At $B=8$ RB-DP's saving over never promoting still rises with $B$, but the best comparator catches up: on the 65 headroom datasets at $T=128$, RB-DP saves 44.1, 47.8 and 50.3\% of the cost of never promoting at $B=4$, 6 and 8, the best comparator 42.2, 46.3 and 49.5\%.
+
 
 \begin{table*}[!htb]
 \centering
@@ -709,7 +714,8 @@ $T$ & chain & $B$ & $c,k$ & VOI RB-DP & repair & e-gate & i.i.d.-opt risk$/\alph
 \end{figure*}
 
 % Source: docs/paper4_continuation/rbdp/E2_E3_SCALING_PREMIUM.md section 4 (shared machine; timings pessimistic).
-\begin{table}[!htb]
+\FloatBarrier
+\begin{table}[H]
 \centering
 \caption{Synthetic chains. Run time of RB-DP (one CPU thread, shared machine; $\eta=3/4$, $e=1/10$, adaptive mode, $G=401$). $N_w$ is the size of the risk lattice. Left: growth in $T$ at $B=3$. Right: growth in $B$ at $T=32$.}
 \label{tab:scaling}
@@ -728,7 +734,7 @@ $T$ & $B$ & seconds & $T$ & $B$ ($N_w$) & seconds\\
 \end{table}
 
 % Source: REAL_CHAINS.md Phase 8 replay table and Phase 9 replay table.
-\begin{table}[!htb]
+\begin{table}[H]
 \centering
 \caption{Held-out replay on 9{,}525 real windows from 100 promotion datasets ($T=32$, $B=4$, $\alpha=0.1$, $c=0.01$). Mean realised cost with 95\% window-bootstrap interval, paired difference to RB-DP (negative: RB-DP cheaper), and number of datasets on which the exact adaptive risk of the policy designed with the fitted model exceeds $\alpha$. Step-by-step executors matched their exact in-model costs on three datasets over 20{,}000 simulated windows each: P1--P7 with $|z|\le2.16$, P3c, P4c, P5r with $|z|\le1.42$, and P8c with $|z|\le1.91$. Table~\ref{tab:cluster} gives dataset-clustered intervals for the safe baselines.}
 \label{tab:replay}
@@ -756,7 +762,7 @@ P5 i.i.d.-optimal & 13.803 [13.672, 13.939] & & 5\\
 \end{table}
 
 
-\paragraph{Delay two: summary.} At $d=2$ a label queried at $t-1$ is pending at the decision at $t$: the null has seen it and the learner has not. Lemma~\ref{lem:risk} then fails on learner histories, because the null's information is finer than the learner's. The natural extension carries one risk budget per pending value: a pair $(w^0,w^1)$ when a label is pending and a scalar otherwise, with the hull taken on $[0,1]^2$ (Appendix~\ref{app:delay2}). We built this solver; it matches the certified exact optimum on 166 small cells, but it gives an upper bound only and we have no lattice theorem for it. Its long-horizon study (81 cells: $B\le3$ to $T=100$ and $B=4$ to $T=16$, plus 24 further $B=4$ cells to $T=100$) finds an estimated premium at or below the $d=1$ premium in every cell: zero for $B=1$, zero at $T\ge32$ for $B=2,3$ except $\eta=9/10$, $B=3$ (level at 0.0399). For $B=4$ (24 cells) the premium levels at 0.0331 for $\eta=3/4$ and 0.1229 for $\eta=9/10$, and is zero for $\eta=2/3$. Values past $T=10$ are not certified. Delay $d\ge3$ is not built.
+
 
 \section{Extended related work}
 \label{app:related}
@@ -781,15 +787,15 @@ P5 i.i.d.-optimal & 13.803 [13.672, 13.939] & & 5\\
 \toprule
 Ingredient & Status & Prior work & RB-DP\\
 \midrule
-Constraint level carried with the state & inherited & remaining risk or cost as a state or a per-belief budget~\citep{chow2013stochastic,kim2011pointbased,santana2016rao,ho2024recursively} & risk budget $w$, the worst-case probability of a later first promotion (Theorem~\ref{thm:reduction})\\
-Randomised policies; value convex in the level & inherited & constrained MDPs and POMDPs~\citep{altman1999constrained,kim2011pointbased} & lower convex hull in $w$; deterministic gates can lose all the value of information (Table~\ref{tab:derand})\\
-Belief state; value concave in it & inherited & POMDP dynamic programming~\citep{krishnamurthy2016pomdp}; piecewise-linear constrained updates~\citep{isom2008piecewise} & forward filter of a $K$-regime HMM; concave in $\beta$, bounded by interpolation (Corollary~\ref{cor:sandwich})\\
-Laws of the objective and of the constraint & different & one model for both~\citep{isom2008piecewise,kim2011pointbased,santana2016rao,ho2024recursively}; a worst case for both in robust constrained MDPs~\citep{kitamura2025nearoptimal}; separate worst-case sets for run length and errors in minimax sequential tests~\citep{fauss2020minimax} & cost under one alternative HMM; risk as a supremum over the adaptive nulls (Definitions~\ref{def:null} and~\ref{def:premium})\\
-Constrained quantity & different & expected cumulative cost~\citep{isom2008piecewise,kim2011pointbased} or a chance constraint~\citep{santana2016rao} & probability of a first promotion, a type-I error\\
-Level after an observation & new (adaptive) & for an expected cost or a probability under one model, an average of the children's levels with the model's observation probabilities, which depend on the belief & $m(w_0,w_1)=\max\{w_0,(1-q)w_0+qw_1\}$, with weights fixed by the null (Lemma~\ref{lem:risk}, Corollary~\ref{cor:oneconstraint})\\
-Breakpoints of the value in the level fixed in advance & new (adaptive) & value piecewise linear and concave in the budget, useful levels computed from the instance and possibly exponentially many in the horizon~\citep{boutilier2016budget}; with belief-dependent split weights the breakpoints leave every fixed lattice (Proposition~\ref{prop:needed}) & breakpoints in a finite lattice $L_n$; a finite grid is exact (Theorem~\ref{thm:lattice}, Corollary~\ref{cor:finite})\\
-Certified bounds & new ($w$ exact) & point-based constrained solvers are approximate~\citep{kim2011pointbased} & $L\le V^\star\le U$, with belief interpolation the only slack (Corollary~\ref{cor:sandwich})\\
-Link to anytime-valid testing & inherited & test supermartingales certify a gate but do not plan labels or cost~\citep{ramdas2023gametheoretic,waudbysmith2024betting} & risk-to-go$/\alpha$, the minimal certifying supermartingale for a fixed gate, is optimised over (Proposition~\ref{prop:supermart})\\
+Constraint level carried with the state & inherited & remaining risk or cost as a state or a per-belief budget~\citep{chow2013stochastic,kim2011pointbased,santana2016rao,ho2024recursively} & risk budget $w$, the worst-case probability of a later first promotion (Theorem~\ref{thm:reduction})\\[2pt]
+Randomised policies; value convex in the level & inherited & constrained MDPs and POMDPs~\citep{altman1999constrained,kim2011pointbased} & lower convex hull in $w$; deterministic gates can lose all the value of information (Table~\ref{tab:derand})\\[2pt]
+Belief state; value concave in it & inherited & POMDP dynamic programming~\citep{krishnamurthy2016pomdp}; piecewise-linear constrained updates~\citep{isom2008piecewise} & forward filter of a $K$-regime HMM; concave in $\beta$, bounded by interpolation (Corollary~\ref{cor:sandwich})\\[2pt]
+Laws of the objective and of the constraint & different & one model for both~\citep{isom2008piecewise,kim2011pointbased,santana2016rao,ho2024recursively}; a worst case for both in robust constrained MDPs~\citep{kitamura2025nearoptimal}; separate worst-case sets for run length and errors in minimax sequential tests~\citep{fauss2020minimax} & cost under one alternative HMM; risk as a supremum over the adaptive nulls (Definitions~\ref{def:null} and~\ref{def:premium})\\[2pt]
+Constrained quantity & different & expected cumulative cost~\citep{isom2008piecewise,kim2011pointbased} or a chance constraint~\citep{santana2016rao} & probability of a first promotion, a type-I error\\[2pt]
+Level after an observation & new (adaptive) & for an expected cost or a probability under one model, an average of the children's levels with the model's observation probabilities, which depend on the belief & $m(w_0,w_1)=\max\{w_0,(1-q)w_0+qw_1\}$, with weights fixed by the null (Lemma~\ref{lem:risk}, Corollary~\ref{cor:oneconstraint})\\[2pt]
+Breakpoints of the value in the level fixed in advance & new (adaptive) & value piecewise linear and concave in the budget, useful levels computed from the instance and possibly exponentially many in the horizon~\citep{boutilier2016budget}; with belief-dependent split weights the breakpoints leave every fixed lattice (Proposition~\ref{prop:needed}) & breakpoints in a finite lattice $L_n$; a finite grid is exact (Theorem~\ref{thm:lattice}, Corollary~\ref{cor:finite})\\[2pt]
+Certified bounds & new ($w$ exact) & point-based constrained solvers are approximate~\citep{kim2011pointbased} & $L\le V^\star\le U$, with belief interpolation the only slack (Corollary~\ref{cor:sandwich})\\[2pt]
+Link to anytime-valid testing & inherited & test supermartingales certify a gate but do not plan labels or cost~\citep{ramdas2023gametheoretic,waudbysmith2024betting} & risk-to-go$/\alpha$, the minimal certifying supermartingale for a fixed gate, is optimised over (Proposition~\ref{prop:supermart})\\[2pt]
 Evidence requirements & new & -- & finite automata of the released labels keep the reduction, lattice and sandwich (Theorem~\ref{thm:evmain})\\
 \bottomrule
 \end{tabular}
@@ -1019,11 +1025,11 @@ RB-DP has (H1)--(H4) because promotion is a single binary decision, the null bou
 \toprule
 Formulation & Objective / constraint law & Budget after an observation & Breakpoints in the budget\\
 \midrule
-Budgeted MDP~\citep{boutilier2016budget} & model / model & model-weighted average & computed from the instance\\
-Constrained POMDP~\citep{isom2008piecewise} & model / model & fixed level & no budget coordinate\\
-Recursive constraint~\citep{ho2024recursively} & model / model & minus belief-dependent cost & sums of belief-dependent costs\\
-Robust constrained MDP~\citep{kitamura2025nearoptimal} & worst case / worst case & one searched threshold & not split along histories\\
-Sequence-form LP~\citep{vonstengel1996efficient} & any / any & one variable per sequence & exact, size exponential in $T$\\
+Budgeted MDP~\citep{boutilier2016budget} & model / model & model-weighted average & computed from the instance\\[2pt]
+Constrained POMDP~\citep{isom2008piecewise} & model / model & fixed level & no budget coordinate\\[2pt]
+Recursive constraint~\citep{ho2024recursively} & model / model & minus belief-dependent cost & sums of belief-dependent costs\\[2pt]
+Robust constrained MDP~\citep{kitamura2025nearoptimal} & worst case / worst case & one searched threshold & not split along histories\\[2pt]
+Sequence-form LP~\citep{vonstengel1996efficient} & any / any & one variable per sequence & exact, size exponential in $T$\\[2pt]
 \textbf{RB-DP} & one alternative / worst case over nulls & split by $(1-q,q)$ & \textbf{finite lattice $L_n$ for every belief, alternative, cost and horizon}\\
 \bottomrule
 \end{tabular}
@@ -1033,11 +1039,12 @@ Sequence-form LP~\citep{vonstengel1996efficient} & any / any & one variable per 
 
 
 
+\needspace{12\baselineskip}
 \section{Full premium curves}
 \label{app:curves}
 
 % Source: docs/paper4_continuation/rbdp/E2_E3_SCALING_PREMIUM.md section 1 (lattice solver, G = 401).
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
 \caption{Synthetic chains. $\rhoG(T)$ for $\eta=2/3$ ($r=1/3$), $e=1/10$, $\alpha=1/10$, $c=k=0$, $d=1$.}
 \small
@@ -1055,7 +1062,7 @@ $B$ & $T=6$ & 8 & 12 & 16 & 24 & 32 & 64 & 100\\
 \end{tabular}
 \end{table}
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
 \caption{Synthetic chains. $\rhoG(T)$ for $\eta=3/4$ ($r=1/2$), same settings. ``--'': not run.}
 \small
@@ -1075,7 +1082,7 @@ $B$ & $T=6$ & 8 & 12 & 16 & 32 & 64 & 100 & 200\\
 \end{tabular}
 \end{table}
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
 \caption{Synthetic chains. $\rhoG(T)$ for $\eta=9/10$ ($r=4/5$), same settings.}
 \small
@@ -1092,11 +1099,9 @@ $B$ & $T=6$ & 8 & 12 & 16 & 24 & 32 & 64 & 100\\
 \bottomrule
 \end{tabular}
 \end{table}
-\FloatBarrier
 
 % Source: docs/paper4_continuation/rbdp/results/kstate_premium_v{1,2,3}.jsonl; rows from scripts/paper4_continuation/rbdp/kstate/make_kstate_table.py.
 
-\FloatBarrier
 
 \section{Full baseline table}
 \label{app:e4}
@@ -1104,55 +1109,48 @@ $B$ & $T=6$ & 8 & 12 & 16 & 24 & 32 & 64 & 100\\
 \paragraph{How each baseline was run.} Table~\ref{tab:specs} lists the settings. Every policy is a rule for querying and for the first promotion, sees a label one round after querying it, and uses RB-DP's controller after promotion, so differences come from the gate and the query rule. All searches use the fitted model only; no held-out outcome enters.
 
 % Source: scripts/paper4_continuation/rbdp/{iid_failure/iidlib.py, iid_failure/runner.py, real_data/run_phase9.py, real_data/run_phase11_msprt.py, baselines/betting_gate.py, phase13/comparators.py}.
-\needspace{14\baselineskip}
-{\footnotesize
+\begin{table}[!t]
+\centering
+\caption{Baseline settings. ``Every round'': query each round until the $B$ labels are spent. Ties are randomised to reach risk $\alpha$. ``Mixed'': run with probability $\min\{1,\alpha/R\}$, else never promote, with $R$ the gate's exact adaptive risk (for P6, its Ville bound $1/\theta$).}\label{tab:specs}
+\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
-\caption{Baseline settings. ``Every round'': query each round until the $B$ labels are spent. Ties are randomised to reach risk $\alpha$. ``Mixed'': run with probability $\min\{1,\alpha/R\}$, else never promote, with $R$ the gate's exact adaptive risk (for P6, its Ville bound $1/\theta$).}\label{tab:specs}\\
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
 \toprule
 Policy & Statistic & Queries & Search and calibration\\
 \midrule
-\endfirsthead
-\caption[]{Baseline settings (continued).}\\
-\toprule
-Policy & Statistic & Queries & Search and calibration\\
-\midrule
-\endhead
-P1 fixed sample & number of wins in the first $B$ labels & every round; decides at round $B+1$ & win threshold with i.i.d.\ risk exactly $\alpha$ \\
-P2 count SPRT & log-likelihood ratio of i.i.d.\ $\mathrm{Bernoulli}(e_1)$ against $1/2$, upper boundary only & every round & smallest threshold with i.i.d.\ risk exactly $\alpha$ \\
-P3 / P3c filter & belief $\beta_t$ of the fitted HMM & every round & smallest threshold on $\beta_t$ with i.i.d.\ / exact adaptive risk $\alpha$ \\
-P4 / P4c myopic VOI & belief $\beta_t$ & query if the one-step value of information exceeds $0.01$ & as P3 / P3c \\
-P5 i.i.d.-optimal & full state of the i.i.d.\ programme & optimised & RB-DP's solver with the i.i.d.\ null (belief grid 201) \\
-P5r repaired & as P5 & optimised & cheaper of a re-solve at the largest safe level among $\alpha p/q$, $1\le p\le q\le8$ (a finite grid searched by bisection, with risk nondecreasing in the design level), and P5 mixed \\
-P6 e-process gate & stake-1 wealth: doubles on a win, zero after a loss & cost-optimal controller under the gate & $\theta\in\{2,4,\dots,2^B\}$, mixed, cheapest \\
-P8 / P8c mSPRT & mixture of likelihood ratios, uniform on $[1/2,1]$ & every round & P8: threshold $1/\alpha$; P8c: cheapest member with exact adaptive risk at most $\alpha$ \\
-P9 Kelly gate & wealth with HMM-informed Kelly stakes $f\in\{\tfrac12,1,2\}$ or stake 1 & cost-optimal controller under the gate & 14 thresholds from $1.25$ to $32$, mixed, cheapest \\
-HZ & binary growth-optimal e-value, alternative $\max(\hat p_t,1/2)$ & every round; when the HMM predicts a lead; or optimised under the gate & calibrated to exact adaptive risk $\alpha$ by threshold path with ties or mixing, cheapest \\
-CR & one- and two-sided empirical-Bernstein confidence sequences, sub-exponential mixture e-process & as HZ & as HZ \\
-WSR & one-sided betting: aGRAPA, predictable plug-in empirical Bernstein & as HZ & as HZ \\
-SMT & Algorithm 1 of~\citet{sethi2026asymptotically} on the queried-label chain & as HZ & as HZ \\
+
+P1 fixed sample & number of wins in the first $B$ labels & every round; decides at round $B+1$ & win threshold with i.i.d.\ risk exactly $\alpha$ \\[2pt]
+P2 count SPRT & log-likelihood ratio of i.i.d.\ $\mathrm{Bernoulli}(e_1)$ against $1/2$, upper boundary only & every round & smallest threshold with i.i.d.\ risk exactly $\alpha$ \\[2pt]
+P3 / P3c filter & belief $\beta_t$ of the fitted HMM & every round & smallest threshold on $\beta_t$ with i.i.d.\ / exact adaptive risk $\alpha$ \\[2pt]
+P4 / P4c myopic VOI & belief $\beta_t$ & query if the one-step value of information exceeds $0.01$ & as P3 / P3c \\[2pt]
+P5 i.i.d.-optimal & full state of the i.i.d.\ programme & optimised & RB-DP's solver with the i.i.d.\ null (belief grid 201) \\[2pt]
+P5r repaired & as P5 & optimised & cheaper of a re-solve at the largest safe level among $\alpha p/q$, $1\le p\le q\le8$ (a finite grid searched by bisection, with risk nondecreasing in the design level), and P5 mixed \\[2pt]
+P6 e-process gate & stake-1 wealth: doubles on a win, zero after a loss & cost-optimal controller under the gate & $\theta\in\{2,4,\dots,2^B\}$, mixed, cheapest \\[2pt]
+P8 / P8c mSPRT & mixture of likelihood ratios, uniform on $[1/2,1]$ & every round & P8: threshold $1/\alpha$; P8c: cheapest member with exact adaptive risk at most $\alpha$ \\[2pt]
+P9 Kelly gate & wealth with HMM-informed Kelly stakes $f\in\{\tfrac12,1,2\}$ or stake 1 & cost-optimal controller under the gate & 14 thresholds from $1.25$ to $32$, mixed, cheapest \\[2pt]
+HZ & binary growth-optimal e-value, alternative $\max(\hat p_t,1/2)$ & every round; when the HMM predicts a lead; or optimised under the gate & calibrated to exact adaptive risk $\alpha$ by threshold path with ties or mixing, cheapest \\[2pt]
+CR & one- and two-sided empirical-Bernstein confidence sequences, sub-exponential mixture e-process & as HZ & as HZ \\[2pt]
+WSR & one-sided betting: aGRAPA, predictable plug-in empirical Bernstein & as HZ & as HZ \\[2pt]
+SMT & Algorithm 1 of~\citet{sethi2026asymptotically} on the queried-label chain & as HZ & as HZ \\[2pt]
 RB-DP (P7) & belief, labels left, risk budget & optimised & adaptive-null programme at level $\alpha$ \\
 \bottomrule
-\end{longtable}}
+\end{tabular}
+\end{table}
 
 
 
 On 40 cells (Table~\ref{tab:e4}) we compare RB-DP with two causal-safe alternatives at $\alpha=1/10$: the i.i.d.-optimal policy repaired by mixing with never-promote, and a stake-1 e-process gate with threshold $\theta\in\{2,4,8\}$, safe by Ville's inequality~\citep{ville1939etude,ramdas2023gametheoretic}. No safe baseline beats RB-DP. On anti-persistent chains the repair captures 0.47 to 0.68 of RB-DP's value of information and the e-process gate 0.74 to 0.96; with $c=1/100$, $k=1/20$ the order flips (0.89 to 0.92 and 0.72 to 0.80). The unrepaired i.i.d.\ policy has more value of information than RB-DP but is unsafe ($2\alpha$ to $4\alpha$ without costs, $1.33\alpha$ with them).
 
 % Source: docs/paper4_continuation/rbdp/E1_E4_VALIDATION_BASELINES.md E4 table. Rows with zero VOI (asym(1/4,3/4)) omitted.
-\needspace{14\baselineskip}
-{\small
-\begin{longtable}{rlrcrrrrr}
-\caption{Synthetic chains. All E4 cells with nonzero value of information ($\alpha=1/10$, $e=1/10$, prior $1/2$, $d=1$). Shares are of RB-DP's VOI. The e-gate risk is the Ville bound; $T=8$ RB-DP values equal the certified exact causal VOI to five digits.}\\
+\begin{table}[!t]
+\centering
+\caption{Synthetic chains. All E4 cells with nonzero value of information ($\alpha=1/10$, $e=1/10$, prior $1/2$, $d=1$). Shares are of RB-DP's VOI. The e-gate risk is the Ville bound; $T=8$ RB-DP values equal the certified exact causal VOI to five digits.}
+\small
+\begin{tabular}{rlrcrrrrr}
 \toprule
 $T$ & chain & $B$ & $c,k$ & VOI RB-DP & repair & e-gate & i.i.d.-opt VOI & risk$/\alpha$\\
 \midrule
-\endfirsthead
-\caption[]{Synthetic chains, E4 cells (continued).}\\
-\toprule
-$T$ & chain & $B$ & $c,k$ & VOI RB-DP & repair & e-gate & i.i.d.-opt VOI & risk$/\alpha$\\
-\midrule
-\endhead
+
 8 & anti 2/3 & 2 & 0, 0 & 0.03121 & 0.628 & 0.744 & 0.03921 & 2.00\\
 8 & anti 2/3 & 3 & 0, 0 & 0.04388 & 0.591 & 0.818 & 0.05188 & 2.00\\
 8 & anti 3/4 & 2 & 0, 0 & 0.05800 & 0.593 & 0.815 & 0.06875 & 2.00\\
@@ -1186,7 +1184,8 @@ $T$ & chain & $B$ & $c,k$ & VOI RB-DP & repair & e-gate & i.i.d.-opt VOI & risk$
 32 & asym & 2 & 0, 0 & 0.53567 & 0.537 & 1.000 & 0.57574 & 2.00\\
 32 & asym & 3 & 0, 0 & 0.65517 & 0.602 & 1.000 & 0.78824 & 2.00\\
 \bottomrule
-\end{longtable}}
+\end{tabular}
+\end{table}
 
 % Source: docs/paper4_continuation/rbdp/results/betting_baseline_v1.jsonl (scripts/paper4_continuation/rbdp/baselines/betting_gate.py, run_betting.py).
 \paragraph{An HMM-informed betting gate.} The e-process gate above bets its whole stake on every label. The stronger gate P9 starts with wealth $E=1$ and, on a queried label $y$, updates $E\leftarrow E\,(1+\lambda(y-q))$ with the predictable stake $\lambda=\min\{f\max(\hat p-q,0)/(q(1-q)),1/q\}$, where $\hat p=\pos(\beta)$ is the fitted HMM's predicted win probability and $f\in\{1/2,1,2\}$ is a Kelly multiple, or the stake-1 bet $\lambda=1/q$. $E$ is a nonnegative supermartingale under every adaptive null. A cost-optimal controller on $(t,n,\beta,E)$ decides when to query and may promote only when $E\ge\theta$. Instead of Ville's bound, P9 is mixed with never-promote so that its exact worst-case adaptive risk is $\alpha$, and $f$ and $\theta\in[1.25,32]$ (14 values) are chosen to minimise cost. P6x is the stake-1 gate with the same exact calibration. The settings are $\eta\in\{1/4,2/3,3/4,9/10\}$ (symmetric chains, $e=1/10$, prior $1/2$), $(T,B)\in\{(16,2),(16,3),(16,4),(32,2),(32,3)\}$, $c\in\{0,1/100\}$, $k=0$ and $\alpha=1/10$. All three policies have adaptive risk exactly $\alpha$, and no betting gate is cheaper than RB-DP in any of the 40 settings (Table~\ref{tab:betting}). P9 ties RB-DP in 16 settings. It is cheaper than P6x only on $\eta=9/10$ with $B\ge3$, where Kelly stakes reach RB-DP's cost; elsewhere the stake-1 bet does as well as any Kelly stake. The gate's wealth grows only with challenger wins, so it cannot promote on an incumbent win, which on $\eta\in\{2/3,3/4\}$ predicts a challenger lead; RB-DP can spend part of its budget there.
@@ -1217,10 +1216,11 @@ $T$ & $B$ & pers $1/4$ & anti $2/3$ & anti $3/4$ & anti $9/10$\\
 \caption{Synthetic chains. Share, in per cent, of RB-DP's value of information lost by the calibrated stake-1 gate under four post-promotion rules, at $T=64$.}
 \label{tab:postrule}
 \small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lccccccccc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l@{\quad}ccc@{\quad}ccc@{\quad}ccc}
 \toprule
  & \multicolumn{3}{c}{$\eta=2/3$} & \multicolumn{3}{c}{$\eta=3/4$} & \multicolumn{3}{c}{$\eta=9/10$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
 Rule, $B=$ & 2 & 4 & 6 & 2 & 4 & 6 & 2 & 4 & 6\\
 \midrule
 Revise, keep buying labels & 25 & 12 & 8 & 17 & 8 & 6 & 6 & 4 & 13\\
@@ -1265,7 +1265,7 @@ switch rates doubled$^\dagger$ & 0.332 ($-0.201$) & 0.214 (0.000)\\
 Each table $V(t,\beta,\cdot,n)$ is convex and piecewise linear on the lattice (Theorem~\ref{thm:lattice}) but has few vertices. The sparse solver stores every belief row by its vertex list and carries out the Bellman step on vertex lists. Belief interpolation and the weights $p_0,p_1$ are evaluated on the union of the two rows' vertices. The query split $\min_{w_0\le w'}p_0V_0(w_0)+p_1V_1(\min(1,2w'-w_0))$ is an infimal convolution: merging the two rows' slope segments (with a flat tail for the clip at 1) gives the unconstrained minimiser, and the split is linear between known lattice candidates (merge boundaries, the points where the causal cap starts or stops binding, and the input vertices), so evaluating it there is exact. The hull vertices of $\min(F_1,F_2)$ are vertices of $F_1$ or $F_2$, so the hull over their union is exact. All values are therefore exact evaluations on the same lattice as the dense solver; only the work per row changes, from $O(2^B)$ to the number of vertices. At $T=32$, $\eta=3/4$, the dense solver takes 186\,s at $B=8$ and 445\,s at $B=9$, the sparse one 3.4\,s and 6.4\,s, and 11\,s at $B=12$; the $B=16$ cells take 5 to 70 minutes (both modes). On 81 cells ($T=12$, $B\le4$, five chains, both modes, $c\in\{0,1/100\}$, and one cell with $k>0$, $\alpha=1/20$) every table entry, root value, exact policy cost and risk agrees with the dense solver to $8\times10^{-15}$, and on the 12 long-horizon cells of Table~\ref{tab:e3} with $B\in\{6,8\}$, $\rhoG$ agrees to $4.3\times10^{-6}$. Rows have at most 8, 58 and 4{,}079 vertices (adaptive mode, $\eta=2/3,3/4,9/10$, $B=16$) against 655{,}361 lattice points. In all 45 cells run ($T\in\{32,64,100\}$; Table~\ref{tab:largeB} shows $T=100$) RB-DP has adaptive risk 0.1000 and $L$--$U$ brackets are at most $1.2\times10^{-3}$ wide in value.
 
 % Source: figures/fig_scaling_regimes.py (results/icml_extension/wp4_panel2.jsonl, wp4_panel3.jsonl, wp4_structure.jsonl).
-\begin{figure}[!htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_scaling.pdf}
 \caption{Synthetic chains. Scaling in the label budget at $T=128$, symmetric chains with $\eta=0.1$ (persistent) and $\eta=3/4$ (anti-persistent), emissions $(0.2,0.8)$, $c=k=0$, $G=201$, adaptive null. (a) Solve time and (b) peak resident memory of the dense and sparse solvers; (c) most breakpoints retained in any belief row of the sparse solver, against the $10\cdot2^B+1$ lattice points. Cells with $B\le8$ were capped at 600\,s and 2\,GB, those with $B\ge12$ at one hour and 3\,GB; a missing point is a capped run (dense at $B=8$, sparse persistent at $B=16$).}
@@ -1273,7 +1273,7 @@ Each table $V(t,\beta,\cdot,n)$ is convex and piecewise linear on the lattice (T
 \end{figure}
 
 % Source: figures/fig_scaling_regimes.py (results/icml_extension/wp5_sweeps.jsonl, wp5_both_large.jsonl, wp5_restriction_b.jsonl).
-\begin{figure}[!htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.68\textwidth]{figures/fig_regimes.pdf}
 \caption{Synthetic chains. Where each price is large: 44 solved cells from a one-factor sweep around $\eta=0.1$ to $0.9$, a targeted grid at $\eta\ge0.85$ and longer horizons with larger budgets (cell counts in the legend). Shares are of the i.i.d.\ value of information. Dotted and dashed lines mark 1\% and 5\%. The price of restriction is against the cheapest evaluated calibrated gate. Safety alone exceeds 1\% in 26 cells, restriction exceeds safety in 1, neither reaches 1\% in 2, both exceed 1\% with safety larger in 13, and both exceed 5\% in 2 ($\eta=0.9$, $B=6$, $T\in\{64,128\}$). These are chosen grids, so the counts describe them and not prevalence. Certified brackets on $V_A$ are at most $3.1\times10^{-4}$ wide.}
@@ -1283,7 +1283,7 @@ Each table $V(t,\beta,\cdot,n)$ is convex and piecewise linear on the lattice (T
 % Source: docs/paper4_continuation/rbdp/results/envelope_v1.json (scripts/paper4_continuation/rbdp/sparse/profile_envelope.py).
 \paragraph{Computational envelope.} The risk lattice has $N_w=10\cdot2^B+1$ points, so the dense solver's time and memory grow exponentially in $B$. The sparse solver stores only hull vertices, whose number stays small in practice, so its cost grows far more slowly over the budgets we use (Table~\ref{tab:envelope}; one thread, each solve in a fresh process, peak resident memory of that process). Both solvers return the same $L$ and $U$ to $10^{-14}$ where both run. The worst case of the sparse solver is still exponential in $B$; in the premium runs (both modes, shared machine) $B=16$ took 5 to 70 minutes per cell for $T\in\{32,64,100\}$.
 
-\begin{table}[!htbp]
+\begin{table}[!htb]
 \centering
 \caption{Synthetic chains. Run time and peak memory of dense and sparse RB-DP against the label budget ($T=32$, $\eta=3/4$, $e=1/10$, $\alpha=1/10$, adaptive mode, $G=401$). Last column: certified gap $U-L$ of the sparse solve.}
 \label{tab:envelope}
@@ -1305,7 +1305,7 @@ $B$ & $N_w$ & s & MB & s & MB & $U-L$\\
 \end{tabular}
 \end{table}
 
-\begin{table}[!htbp]
+\begin{table}[!htb]
 \centering
 \caption{Synthetic chains. Premium for larger label budgets with the sparse solver at $T=100$: relative premium $\rhoG$ and absolute premium $\Gamma$ in units of one round's loss. Same chains and settings as Table~\ref{tab:e3}; the $B=6,8$ entries match it.}
 \label{tab:largeB}

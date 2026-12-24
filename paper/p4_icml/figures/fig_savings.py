@@ -41,9 +41,9 @@ for i, n in enumerate(order, 1):
     a.barh(ys[i], vals[n], color="#CFCECE", edgecolor="black", lw=0.8, zorder=3)
     a.text(vals[n] + 0.3, ys[i], f"{vals[n]:.1f}%", va="center", fontsize=7.5)
     a.text(41, ys[i], f"+{100 * (rb / vals[n] - 1):.1f}%", va="center", ha="right", fontsize=7.5, color=P["red_strong"], fontweight="bold")
-a.text(41, ys[0], "extra savings\nof RB-DP", va="center", ha="right", fontsize=6.5, color=P["red_strong"])
+a.text(41, ys[0], "extra savings\nof RB-DP", va="center", ha="right", fontsize=7.5, color=P["red_strong"])
 a.set_yticks(ys); a.set_yticklabels(["RB-DP"] + order); a.invert_yaxis()
-a.set_xlim(0, 41); a.set_xticks([0, 10, 20, 30]); a.set_xlabel("savings over never promoting (%)"); grid(a, "x")
+a.set_xlim(0, 41); a.set_xticks([0, 10, 20, 30]); a.set_xlabel("savings over never promoting (%)")
 a.set_title("$T=128$, $B=6$, $\\alpha=0.1$", fontsize=8.5)
 panel_label(a, "a", dx=-0.28)
 cfgs = [(64, 6, 0.05), (64, 6, 0.1), (64, 8, 0.05), (64, 8, 0.1), (128, 6, 0.05), (128, 6, 0.1), (128, 8, 0.05), (128, 8, 0.1)]

@@ -65,7 +65,7 @@ def regimes():
     for sel, lab, col, mk in groups:
         g = [p for p in pts if sel(p[0])]
         ax.scatter([p[1] for p in g], [p[2] for p in g], s=22, color=col, marker=mk, label=f"{lab} ({len(g)})",
-                   zorder=3, linewidths=0, alpha=0.65)
+                   zorder=3, linewidths=0.4, edgecolors="white", alpha=0.8)
     for v, ls in ((0.01, ":"), (0.05, "--")):
         ax.axvline(v, color="black", ls=ls, lw=0.7); ax.axhline(v, color="black", ls=ls, lw=0.7)
     ax.set_xlabel(r"price of safety, share of VOI ($\Gamma/\mathrm{VOI}_{\mathrm{IID}}$)")
