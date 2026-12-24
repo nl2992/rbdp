@@ -7,7 +7,7 @@
 Under the adaptive null a learner may switch after an incumbent win: the branch budgets after a query need only satisfy $\max\{w_0,(w_0+w_1)/2\}\le w'$ (Corollary~\ref{cor:oneconstraint}, $q=1/2$). A test that switches as soon as its wealth first reaches a threshold above its start cannot: it switches only after the challenger has won. We bound what that costs on the symmetric anti-persistent chain, with $d=1$, $c=k=0$ and $q=1/2$.
 
 \begin{definition}[Evidence bar]
-A strategy has \emph{evidence bar} $m\ge1$ if, on every path, its first promotion comes after at least $m$ released labels, the latest of which is a challenger win. Let $\Delta_m$ be the smallest cost of a strategy with evidence bar $m$ and adaptive risk at most $\alpha$, minus $\Vc$.
+A strategy has \emph{evidence bar} $m\ge1$ if, on every path, its first promotion comes after at least $m$ released labels, the latest of which is a challenger win. Let $\Theta_m$ be the smallest cost of a strategy with evidence bar $m$ and adaptive risk at most $\alpha$, minus $\Vc$.
 \end{definition}
 
 The query rule, the randomisation and everything after the first promotion are unrestricted. Consider an e-process gate: its wealth starts at $1$, is multiplied on each queried label by a predictable factor $f(Y)\ge0$ with $(1-p)f(0)+pf(1)\le1$ for all $p\in[0,1/2]$, and it promotes, if at all, at a decision at which the wealth is at least $\theta>1$. Taking $p=0$ and $p=1/2$ gives $f(0)\le1$ and $f(1)\le2$. So the wealth rises only on a win and at most doubles, and the gate needs at least $\lceil\log_2\theta\rceil$ released labels. A \emph{first-crossing} gate promotes only at the first decision at which the wealth reaches $\theta$; its latest label is then a win. The \emph{stake-1} gate ($f(0)=0$, $f(1)=2$) may wait, since one loss ends its wealth. Both have evidence bar $\lceil\log_2\theta\rceil$, whatever the query rule or the mixing with never-promote, and for first-crossing gates whatever the bets. The condition $\theta>1$ matters: a threshold at the starting wealth promotes without evidence.
@@ -18,11 +18,11 @@ Let the chain be symmetric, anti-persistent and started from its stationary law 
 \begin{enumerate}
 \item ($B\in\{1,2\}$, $\alpha\le1/2$, every such chain.)
 \[
-\lim_{T\to\infty}\Delta_1=\frac{\alpha gr}{2(1+r)},
+\lim_{T\to\infty}\Theta_1=\frac{\alpha gr}{2(1+r)},
 \]
 attained in the limit by the stake-1 gate with $\theta=2$.
 \item (Any $B\ge1$, $0<r<r_0(B)=1/[16(B+2)(6B^3+3B+2)]$, $\alpha\in(0,1]$, $T\ge3B$, $1\le m\le B$.) Every strategy with evidence bar $m$ and i.i.d.\ risk at most $\alpha$ costs at least $\Vc+\alpha gr(\tfrac m2-\tfrac1{16})$. Every strategy with that risk whose first promotion comes after at least $m$ released labels, the latest of either value, costs at least $\Vc+\alpha gr(\tfrac m2-\tfrac{17}{16})$.
-\item (As in part~2, with $\alpha\le2^{-m}$.) $\Delta_m\le\alpha gr\big(\tfrac m2+\tfrac1{2(B+2)}+\tfrac18\big)$, and a stake-1 gate with $\theta=2^m$ meets this bound.
+\item (As in part~2, with $\alpha\le2^{-m}$.) $\Theta_m\le\alpha gr\big(\tfrac m2+\tfrac1{2(B+2)}+\tfrac18\big)$, and a stake-1 gate with $\theta=2^m$ meets this bound.
 \end{enumerate}
 \end{theorem}
 
@@ -34,7 +34,7 @@ $B=1$: the plan promotes only after $Y_\tau=1$, so its risk is $1/2$ and its gai
 
 $B=2$: let the first query be at $\tau$. The ratio of a plan is at most the larger of its two branch ratios (gain over risk, given $Y_\tau=y$). A branch that promotes does so either before the second label is released, which needs $y=1$ and is worth at most $\bar G_1^\infty+v_1=\tfrac{1+3r}2u$ per unit risk, or only after a second label $Y=1$, with branch risk $1/2$ and ratio at most $(1+\epsilon_y\rho^\delta)ru\le(1+r)ru$ by Lemma~\ref{lem:M41}. Since $\tfrac{1+3r}2-(1+r)r=\tfrac{(1-r)(1+2r)}2>0$, every ratio is at most $\tfrac{1+3r}2u$. The stake-1 plan ``query at $1$; if $Y_1=1$ promote at $3$, query again at $1+\delta$ with $\delta\ge2$ and follow the sign of the gain'' has risk $1/2$ and ratio $H_1(\delta;T)\to\tfrac{1+3r}2u$ as $\delta,T-\delta\to\infty$; mix it with never-promote with probability $2\alpha$. By the proof of Theorem~\ref{thm:premium}(2), $\mathrm{VOI}_{\mathrm{causal}}\to\alpha(1+r)u$.
 
-In both cases $\Delta_1$ tends to $\alpha u(1-r)/2=\alpha gr/(2(1+r))$. \hfill$\square$
+In both cases $\Theta_1$ tends to $\alpha u(1-r)/2=\alpha gr/(2(1+r))$. \hfill$\square$
 
 \paragraph{Proof of part 2.} Steps 1--4 of the proof of Theorem~\ref{thm:premium}(4) use $g<1$ and not $2/5<g<1/2$.
 
@@ -48,7 +48,7 @@ In both cases $\Delta_1$ tends to $\alpha u(1-r)/2=\alpha gr/(2(1+r))$. \hfill$\
 
 \paragraph{Proof of part 3.} With probability $\alpha2^m\le1$ run the following, and otherwise never promote. Query at $3i-2$, $i=1,\dots,m$, as long as every label is a win; after the $m$th win promote at $3m$, where the posterior gain $a\rho^2\psi_{+1}(x_m)$ is positive ($x_m$ is the spin mean before the $m$th query); then query at $3m-2+3j$, $j=1,\dots,B-m$, and play the sign of the posterior gain. An adaptive null gives $m$ queried wins probability at most $2^{-m}$, so the risk is at most $\alpha$. The all-wins history has alternative probability $2^{-m}D_m$ with $D_m\ge1-2B^2r$ (Step 2), so the gain is at least $\alpha D_mV$, where $V$ is the value of the continuation. As above, $|x|\le2ar^3$ at the first query after promotion and $\E|x|=r^3a$ at later ones, so by (E.4) $V\ge(B-m)\tfrac{gr}2(1-2r^3)$; all gains used fall in rounds up to $3B-1\le T$. Hence the gain is at least $\alpha gr\,[(B-m)/2-B^3r-Br^3]$. By (E.6), $\mathrm{VOI}_{\mathrm{causal}}\le\alpha gr\,[C_B+(B+1)H_Br]$ with $C_B=\tfrac B2+\tfrac1{2(B+2)}$; (E.6) holds for every $\alpha$. Subtracting,
 \[
-\Delta_m\le\alpha gr\Big[\frac m2+\frac1{2(B+2)}+(B+1)H_Br+B^3r+Br^3\Big],
+\Theta_m\le\alpha gr\Big[\frac m2+\frac1{2(B+2)}+(B+1)H_Br+B^3r+Br^3\Big],
 \]
 and the last three terms are below $1/8$. \hfill$\square$
 
