@@ -364,7 +364,7 @@ The replay runs calibrated policies on real label sequences from model promotion
 
 RB-DP's pooled realised cost is 13.799 per window. That is within $0.0005$ ($[-0.009,0.009]$) of the best safe baseline, the repaired planner P5r (Table~\ref{tab:replay}), and below P1, P6, P4c and the textbook mSPRT, with paired intervals that exclude zero. \emph{RQ1:} policies calibrated to the i.i.d.\ null, which are close to RB-DP in cost, break the adaptive budget in the base cell ($T=32$, $B=4$; Table~\ref{tab:replay}): P3 on 21 and P5 on 5 of the 100 replay datasets, with the base-cell maximum for P5 at $2\alpha$. In the longer-horizon setting $B=6$, $\alpha=0.05$ the unrepaired i.i.d.-optimal planner breaks it on 11 datasets (Appendix~\ref{app:sota}). At $T=128$, $B=6$, $\alpha=0.1$ the held-out contrast $\hGam$ is 0.023 per window with a dataset-clustered 95\% interval of $-0.15$ to $0.20$, zero within its interval, while $\hDel=0.587$ (Figure~\ref{fig:prices}b).
 % Source: docs/paper4_continuation/rbdp/real_data/results/phase12a_cluster.md and phase12b_summary.md.
-Fitted headroom $(C_0-V_A)/C_0$ predicts held-out savings over never promoting (Spearman 0.56 to 0.82 in each longer-horizon configuration). Varying one factor at a time ($B=6$, $T\in\{64,128\}$, $k\in\{0.05,0.2\}$, three misspecified planning models), RB-DP keeps adaptive risk $\alpha$ while the unrepaired i.i.d.\ planner reaches $6.25\alpha$ (Table~\ref{tab:robust}).
+Varying one factor at a time ($B=6$, $T\in\{64,128\}$, $k\in\{0.05,0.2\}$, three misspecified planning models), RB-DP keeps adaptive risk $\alpha$ while the unrepaired i.i.d.\ planner reaches $6.25\alpha$ (Table~\ref{tab:robust}).
 
 
 \subsection{RQ3: comparison with contemporary sequential inference}
