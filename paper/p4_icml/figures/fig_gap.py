@@ -59,7 +59,7 @@ for cfg, key in cfgs:
 apply_style(8.5)
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.55, 1.55), gridspec_kw=dict(width_ratios=[0.8, 1.9], wspace=0.32))
 for T, col, mk in ((16, P["blue_secondary"], "s"), (32, P["blue_main"], "o")):
-    a1.plot([2, 3, 4], [share[(T, B)] for B in (2, 3, 4)], marker=mk, color=col, ms=4.5, label=f"T = {T}")
+    a1.plot([2, 3, 4], [share[(T, B)] for B in (2, 3, 4)], marker=mk, color=col, ms=4.5, mfc=("white" if T == 16 else col), label=f"T = {T}")
 a1.set_xticks([2, 3, 4]); a1.set_xlabel("label budget B"); a1.set_ylim(0, 60); a1.set_yticks([0, 20, 40, 60])
 a1.set_ylabel("strictly cheaper (%)")
 a1.set_title("fitted model, 528 settings", loc="left", fontsize=8.5)

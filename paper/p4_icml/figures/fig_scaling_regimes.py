@@ -42,7 +42,7 @@ def scaling():
         ax.set_yscale("log"); ax.set_xlabel("label budget $B$"); ax.set_title(title, loc="left", fontsize=8)
         ax.set_ylabel(lab); ax.set_xticks(bs); grid(ax)
     axes[0].legend(fontsize=6.5, handlelength=2.2, loc="upper center", bbox_to_anchor=(1.3, -0.27), ncol=4)
-    axes[2].legend(fontsize=6.5, handlelength=1.8, loc="upper left")
+    axes[2].legend(fontsize=6.5, handlelength=1.8, loc="upper left", frameon=True, facecolor="white", edgecolor="none", framealpha=1)
     for ax, s in zip(axes, "abc"):
         panel_label(ax, s, dx=-0.3)
     save(fig, "scaling")
@@ -65,12 +65,12 @@ def regimes():
     for sel, lab, col, mk in groups:
         g = [p for p in pts if sel(p[0])]
         ax.scatter([p[1] for p in g], [p[2] for p in g], s=22, color=col, marker=mk, label=f"{lab} ({len(g)})",
-                   zorder=3, linewidths=0)
+                   zorder=3, linewidths=0, alpha=0.65)
     for v, ls in ((0.01, ":"), (0.05, "--")):
         ax.axvline(v, color="black", ls=ls, lw=0.7); ax.axhline(v, color="black", ls=ls, lw=0.7)
     ax.set_xlabel(r"price of safety, share of VOI ($\Gamma/\mathrm{VOI}_{\mathrm{IID}}$)")
     ax.set_ylabel("price of restriction, share of VOI")
-    ax.legend(fontsize=6.5, loc="upper left", bbox_to_anchor=(1.0, 1.0), handletextpad=0.3)
+    ax.legend(fontsize=7.5, loc="upper left", bbox_to_anchor=(1.0, 1.0), handletextpad=0.3)
     save(fig, "regimes")
     T = 0.01
     print("regimes: cells", len(pts), {f: sum(p[3] == f for p in pts) for f in {p[3] for p in pts}})

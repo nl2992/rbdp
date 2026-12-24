@@ -43,7 +43,7 @@ for i, n in enumerate(order, 1):
     a.text(41, ys[i], f"+{100 * (rb / vals[n] - 1):.1f}%", va="center", ha="right", fontsize=7.5, color=P["red_strong"], fontweight="bold")
 a.text(41, ys[0], "extra savings\nof RB-DP", va="center", ha="right", fontsize=6.5, color=P["red_strong"])
 a.set_yticks(ys); a.set_yticklabels(["RB-DP"] + order); a.invert_yaxis()
-a.set_xlim(0, 41); a.set_xlabel("savings over never promoting (%)"); grid(a, "x")
+a.set_xlim(0, 41); a.set_xticks([0, 10, 20, 30]); a.set_xlabel("savings over never promoting (%)"); grid(a, "x")
 a.set_title("$T=128$, $B=6$, $\\alpha=0.1$", fontsize=8.5)
 panel_label(a, "a", dx=-0.28)
 cfgs = [(64, 6, 0.05), (64, 6, 0.1), (64, 8, 0.05), (64, 8, 0.1), (128, 6, 0.05), (128, 6, 0.1), (128, 8, 0.05), (128, 8, 0.1)]
@@ -51,8 +51,8 @@ x = np.arange(len(cfgs)); w = 0.38
 r1 = [save_pct(by[c], "P7") for c in cfgs]; r2 = [save_pct(by[c], "best") for c in cfgs]
 b.bar(x - w / 2, r1, w, color=P["blue_main"], edgecolor="black", lw=0.6, label="RB-DP", zorder=3)
 b.bar(x + w / 2, r2, w, color="#CFCECE", edgecolor="black", lw=0.6, label="best fit-selected test", zorder=3)
-b.set_xticks(x); b.set_xticklabels([f"{t}\n{B}\n{al:g}" for t, B, al in cfgs], fontsize=6.5)
-b.annotate("$T$\n$B$\n$\\alpha$", xy=(-0.78, 0), xycoords=("data", "axes fraction"), xytext=(0, -7.5), textcoords="offset points", fontsize=6.5, ha="center", va="top", color="#4D4D4D")
+b.set_xticks(x); b.set_xticklabels([f"{t}\n{B}\n{al:g}" for t, B, al in cfgs], fontsize=7.5)
+b.annotate("$T$\n$B$\n$\\alpha$", xy=(-0.78, 0), xycoords=("data", "axes fraction"), xytext=(0, -7.5), textcoords="offset points", fontsize=7.5, ha="center", va="top", color="#4D4D4D")
 b.set_ylabel("savings (%)"); b.set_ylim(0, 36); grid(b, "y")
 b.legend(frameon=False, fontsize=7, loc="upper center", ncol=2)
 panel_label(b, "b", dx=-0.24)

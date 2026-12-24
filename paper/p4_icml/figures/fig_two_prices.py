@@ -28,7 +28,7 @@ for i, (d, col) in enumerate(((S, P["red_2"]), (R, P["blue_main"]))):
     b.bar(i, d["mean"], 0.6, color=col, yerr=[[d["mean"] - d["ci"][0]], [d["ci"][1] - d["mean"]]], capsize=2, error_kw=dict(lw=0.8))
 b.axhline(0, color="black", lw=0.6)
 b.set_yticks([0, 0.5, 1.0])
-b.set_xticks([0, 1]); b.set_xticklabels(["safety", "restric-\ntion"], fontsize=7)
+b.set_xticks([0, 1]); b.set_xticklabels(["safety", "restrict."], fontsize=7)
 b.set_title("held-out", loc="left", fontsize=8); b.set_ylabel("price (rounds' loss)", fontsize=7)
 panel_label(a, "a", dx=-0.33, dy=1.06); panel_label(b, "b", dx=-0.55, dy=1.06)
 h, l = a.get_legend_handles_labels()
