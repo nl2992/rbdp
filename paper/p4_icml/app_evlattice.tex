@@ -8,10 +8,10 @@
 
 An operator may want promotions to rest on observed evidence as well as on the risk budget: at least one label, say, or at least one challenger win. An \emph{evidence automaton} is a finite set $Z$ with a start state $z_0$, a transition $\delta(z,y)$ read at every released label and an admissible set $A\subseteq Z\times\{0,\dots,B\}$. With $d=1$ every queried label is released before the next decision, so at a pre-promotion history with $n$ labels left, $B-n$ labels have been released and the state $z(h)$ is a function of them. A strategy is \emph{admissible} if it never promotes first at a history with $(z(h),B-n(h))\notin A$. The label count, the number of wins, the latest label and a fixed-bet e-process are automata of this kind. Let $W_X(t,\beta,n,w,z)$ be the infimum of expected alternative cost over admissible continuations with worst-case risk-to-go at most $w$, started unpromoted in $(t,\beta,n,z)$, and $V^\star_{X,A}$ the value of the constrained problem.
 
-\begin{theorem}[Exactness under evidence constraints]
+\begin{thmdetail}[Theorem~\ref{thm:evmain} in detail: exactness under evidence constraints]
 \label{thm:evlattice}
 Let $X\in\{\mathrm{causal},\mathrm{IID}\}$ and assume the conditions of Lemma~\ref{lem:risk} ($d=1$, fresh private coins). (a) $V^\star_{X,A}=W_X(1,\beta_1,B,\alpha,z_0)$, $W_X(T+1,\cdot)=0$, and $W_X(t,\beta,n,\cdot,z)$ is the lower convex hull on $[0,1]$ of $f(w')=\min\{C_N(w'),C_Q(w')\}$ for $w'<1$ and $f(1)=\min\{C_N(1),C_Q(1),P_A\}$, with $P_A=P(t,n,\beta)$ if $(z,B-n)\in A$ and $P_A=+\infty$ otherwise, $C_N$ built from $W_X(t+1,\beta',n,\cdot,z)$ and $C_Q$ from $W_X(t+1,\beta_y,n-1,\cdot,\delta(z,y))$ as in Theorem~\ref{thm:reduction}. (b) $W_X$ is nonincreasing and convex in $w$ and concave in $\beta$. (c) For rational $q=a/b$, $W_X(t,\beta,n,\cdot,z)$ is piecewise linear with all breakpoints in $L_n$ of Theorem~\ref{thm:lattice}, and in fact in $L_{\min(n,T-t)}$, for every $z$ and $t\le T$. (d) For $q=a/b$ and budgets restricted to a grid $\{j/N\}$ with $b^B\mid N$, the certified sandwich of Corollary~\ref{cor:sandwich} holds, with at most $T(B+1)G(N+1)|Z|$ states (only the $z$ reachable after exactly $B-n\le t-1$ labels are needed).
-\end{theorem}
+\end{thmdetail}
 
 \begin{proof}
 \emph{Risk recursion.} Admissibility restricts $\pi(h)$ to be zero at some histories. It does not restrict the null, so Lemma~\ref{lem:risk} holds for every admissible strategy.

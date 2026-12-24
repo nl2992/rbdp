@@ -37,11 +37,11 @@ fig, axes = plt.subplots(1, 3, figsize=(6.75, 1.95), sharey=True, gridspec_kw=di
 for i, t in enumerate(("2/3", "3/4", "9/10")):
     ax = axes[i]
     r = 2 * eval(t) - 1
-    # Theorem 3 limits for B = 1 and B = 2 (d = 1); asserted against the computed curves at the largest horizon
+    # Theorem 4 limits for B = 1 and B = 2 (d = 1); asserted against the computed curves at the largest horizon
     for B, lim in ((1, (1 - r) / 2), (2, (1 - r) / (3 + r))):
         assert abs(curves[(t, B)][max(curves[(t, B)])] - lim) < 2e-4, (t, B, lim)
         ax.axhline(lim, color=P["red_strong"], lw=0.8, ls=(0, (4, 2)), zorder=1, xmax=0.76,
-                   label="Theorem 3 limit ($B=1,2$)" if B == 1 and i == 0 else None)
+                   label="Theorem 4 limit ($B=1,2$)" if B == 1 and i == 0 else None)
     ends = []
     for B in sorted(B for (tt, B) in curves if tt == t):
         T = sorted(curves[(t, B)]); y = [curves[(t, B)][x] for x in T]
