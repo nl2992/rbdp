@@ -307,7 +307,7 @@ Gate with E1 & yes & yes & 53.671 & 24.8\%\\
 \end{tabular}
 \end{table}
 
-Evidence-constrained RB-DP keeps 99.9\% of RB-DP's savings (Table~\ref{tab:evidence}; $+0.021$ per window, $[0.000,0.045]$) and beats the calibrated gate under the same rule. Requiring that the latest label is a win changes RB-DP's held-out cost by $-0.007$ ($[-0.061,0.038]$, Appendix~\ref{app:evablation}). The constrained programme is the operational algorithm, and unrestricted RB-DP is the optimum. A stronger bar has a closed-form price: on symmetric anti-persistent chains, $m$ released labels with the latest a win cost about $\alpha gr\,m/2$ above the adaptive optimum (Theorem~\ref{thm:evidence}, with $r,g$ as in Section~\ref{sec:premium}), which exact solutions match at $m=1$, $B=2$ ($0.008$, $0.0107$, $0.0142$ at $\eta=2/3,3/4,9/10$, $\alpha=0.1$).
+Evidence-constrained RB-DP keeps 99.9\% of RB-DP's savings (Table~\ref{tab:evidence}; $+0.021$ per window, $[0.000,0.045]$) and beats the calibrated gate under the same rule. Requiring that the latest label is a win changes RB-DP's held-out cost by $-0.007$ ($[-0.061,0.038]$, Appendix~\ref{app:evablation}). The constrained programme is the operational algorithm, and unrestricted RB-DP is the optimum. A stronger bar has a closed-form price on symmetric anti-persistent chains (Theorem~\ref{thm:evidence}; $r,g$ as in Section~\ref{sec:premium}): $\alpha gr/(2(1+r))$ for one label and $B\le2$, which exact solutions match ($0.008$, $0.0107$, $0.0142$ at $\eta=2/3,3/4,9/10$, $\alpha=0.1$), and about $\alpha gr\,m/2$ for $m$ labels at small $r$.
 
 %=====================================================================
 \section{When does safety become expensive?}
