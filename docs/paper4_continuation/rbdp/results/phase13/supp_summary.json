@@ -1,0 +1,108 @@
+{
+ "adversarial_null": {
+  "datasets": 16,
+  "nsim": 4000,
+  "P3": {
+   "exact_over_alpha_mean": 3.2343750000000004,
+   "exact_over_alpha_max": 3.25,
+   "mc_over_alpha_mean": 3.22078125,
+   "mc_over_alpha_max": 3.2399999999999998,
+   "max_abs_gap": 0.004500000000000004,
+   "above_alpha_3se": 16
+  },
+  "P4": {
+   "exact_over_alpha_mean": 1.484375,
+   "exact_over_alpha_max": 3.25,
+   "mc_over_alpha_mean": 1.5434375,
+   "mc_over_alpha_max": 3.3175,
+   "max_abs_gap": 0.00675000000000002,
+   "above_alpha_3se": 4
+  },
+  "P7": {
+   "exact_over_alpha_mean": 0.7500000000000001,
+   "exact_over_alpha_max": 1.0,
+   "mc_over_alpha_mean": 0.7357812499999999,
+   "mc_over_alpha_max": 1.0125,
+   "max_abs_gap": 0.009750000000000009,
+   "above_alpha_3se": 0
+  }
+ },
+ "unspent_budget": {
+  "datasets": 98,
+  "HZ/tb": {
+   "risk_over_alpha": 0.12436224489795918,
+   "mean_fitted_cost": 64.13822907392557
+  },
+  "HZ/cal": {
+   "risk_over_alpha": 0.8810586734727549,
+   "mean_fitted_cost": 60.30812025667632
+  },
+  "CR/tb": {
+   "risk_over_alpha": 0.0,
+   "mean_fitted_cost": 73.56499186763442
+  },
+  "CR/cal": {
+   "risk_over_alpha": 0.8941326530625506,
+   "mean_fitted_cost": 60.54414100271781
+  },
+  "WSR/tb": {
+   "risk_over_alpha": 0.1291454081632653,
+   "mean_fitted_cost": 64.46606621380172
+  },
+  "WSR/cal": {
+   "risk_over_alpha": 0.8673469387772449,
+   "mean_fitted_cost": 59.58915568044588
+  },
+  "SMT/tb": {
+   "risk_over_alpha": 0.0,
+   "mean_fitted_cost": 73.56499186763442
+  },
+  "SMT/cal": {
+   "risk_over_alpha": 0.8628826530628572,
+   "mean_fitted_cost": 59.909749886960405
+  },
+  "RB-DP": {
+   "risk_over_alpha": 0.8979591836734693,
+   "mean_fitted_cost": 58.90667446466971
+  },
+  "never": {
+   "risk_over_alpha": 0.0,
+   "mean_fitted_cost": 73.56499186763418
+  }
+ },
+ "labels_and_timing": {
+  "datasets": 98,
+  "note": "fitted-model expectations; RB-DP from 500 simulated windows per dataset",
+  "HZ": {
+   "labels": 2.184877828057702,
+   "promote": 0.30006259806823515,
+   "mean_round": 8.430192028888834
+  },
+  "CR": {
+   "labels": 1.9600418865220517,
+   "promote": 0.29006791905443946,
+   "mean_round": 7.26778191361731
+  },
+  "WSR": {
+   "labels": 2.1837273133964796,
+   "promote": 0.31267524375461153,
+   "mean_round": 8.910237961428097
+  },
+  "SMT": {
+   "labels": 2.009454620448699,
+   "promote": 0.3070216662186263,
+   "mean_round": 9.11459520775268
+  },
+  "ALL": {
+   "labels": 1.9970994046373827,
+   "promote": 0.3164080053783562,
+   "mean_round": 9.44145375152115
+  },
+  "RB-DP": {
+   "labels": 2.3464392344497607,
+   "promote": 0.3281301435406699,
+   "mean_round": 11.303433110914096,
+   "share_of_promotions_before_any_label": 0.05646026783631188
+  }
+ }
+}
