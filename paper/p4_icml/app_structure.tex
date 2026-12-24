@@ -126,7 +126,7 @@ In branch $y$ one label remains, so the branch event is empty, everything, or $\
 \paragraph{Proof of Theorem~\ref{thm:premium}(2), odd $d$.} Let $\zeta(T)=\max_\delta H_0(\delta;T)$ be the finite-horizon value of the plan ``query at 1; if $Y_1=0$ promote at $1+d$, query again at $1+\delta$ and follow the sign of the gain; if $Y_1=1$ do nothing''. It has i.i.d.\ risk $1/2\ge\alpha$ and ratio $\zeta(T)$. Lemma~\ref{lem:M42} gives $S'\le\max(2v_1,s_1^\infty,(s_0^\infty+s_1^\infty)/2)=(s_0^\infty+s_1^\infty)/2$ and $S_I\le s_0^\infty$, so Lemma~\ref{lem:M3}(iii) yields
 \[
 \rhoG(T)\ \ge\ \frac{[\zeta(T)-(s_0^\infty+s_1^\infty)/2]^+}{s_0^\infty}.
-\tag{E.1}
+\tag{F.1}
 \]
 Truncating at $T$ loses at most $\sum_{j\ge T-\delta}gr^j$ after the second release, so $\zeta(T)\ge s_0^\infty-g(r^{d+\delta}/2+r^{T-\delta})/(1-r)$ for every $1\le\delta\le T-d$, and $\zeta(T)\to s_0^\infty$. Since $s_0^\infty-s_1^\infty=gr^d/(2(1+r))$,
 \[
@@ -159,39 +159,39 @@ Here $d=1$, $c=k=0$, $\alpha=1/10$. Let $X_t\in\{-1,1\}$ be the spin of the symm
 \paragraph{Step 1: cylinder densities.} For ordered times $v_1<\dots<v_{2q}$, $\E\prod_\ell X_{v_\ell}=\rho^{\sum_{\ell=1}^q(v_{2\ell}-v_{2\ell-1})}$ and odd moments vanish (write each $X_v$ as the initial spin times the transition signs up to $v$). Fix the learner's private seed and a realised decision-tree cylinder with $m\le B$ released signs $s_1,\dots,s_m$ at query times $u_1<\dots<u_m$; these times are fixed on the cylinder because each query decision is determined by earlier signs. Expanding $\E\prod_i(1+as_iX_{u_i})$ gives alternative probability $2^{-m}D_m$ with
 \[
 D_m=\sum_{J\subseteq[m],\,|J|\text{ even}}a^{|J|}s_J\,\rho^{\sum_\ell(u_{j_{2\ell}}-u_{j_{2\ell-1}})},
-\tag{E.2}
+\tag{F.2}
 \]
 and, for $n\ge u_m+1$ with no further labels, posterior gain
 \[
 w_n=\frac1{D_m}\sum_{J\subseteq[m],\,|J|\text{ odd}}a^{|J|+1}s_J\,\rho^{\sum_{\ell\le(|J|-1)/2}(u_{j_{2\ell}}-u_{j_{2\ell-1}})+n-u_{j_{|J|}}}.
-\tag{E.3}
+\tag{F.3}
 \]
 
-\paragraph{Step 2: uniform bounds.} Put $x=B^2r<1/288$. Every paired gap is at least one and $g<1$, so $|D_m-1|\le\delta_B(r):=\sum_{q\ge1}\binom{B}{2q}r^q\le x/(1-x)\le2B^2r$. In (E.3) isolate the latest singleton, whose term is $gs_m\rho^{n-u_m}$; its positive-part tail is $G_0=gr/(1-r^2)$ after a zero label and $G_1=gr^2/(1-r^2)$ after a one. Older singletons have $n-u_i\ge2$, and an odd subset of size $2q+1$ carries at least $q$ powers of $r$ from its paired gaps. Summing absolute values over $n>u_m$ and dividing by $gr$ bounds the rest by $P_B(r)\le2Br+4B^3r$.
+\paragraph{Step 2: uniform bounds.} Put $x=B^2r<1/288$. Every paired gap is at least one and $g<1$, so $|D_m-1|\le\delta_B(r):=\sum_{q\ge1}\binom{B}{2q}r^q\le x/(1-x)\le2B^2r$. In (F.3) isolate the latest singleton, whose term is $gs_m\rho^{n-u_m}$; its positive-part tail is $G_0=gr/(1-r^2)$ after a zero label and $G_1=gr^2/(1-r^2)$ after a one. Older singletons have $n-u_i\ge2$, and an odd subset of size $2q+1$ carries at least $q$ powers of $r$ from its paired gaps. Summing absolute values over $n>u_m$ and dividing by $gr$ bounds the rest by $P_B(r)\le2Br+4B^3r$.
 
 \paragraph{Step 3: Bellman envelope.} For a spin mean $x$, the posterior after sign $s$ is $\psi_s(x)=(x+as)/(1+asx)$ with probability $(1+asx)/2$; then $\E\psi_S(x)=x$, $\E|\psi_S(x)|=\max(|x|,a)$, and for $j\ge1$
 \[
 \E[(a\rho^j\psi_S(x))^+]-(a\rho^jx)^+=\tfrac{gr^j}{2}\big(1-|x|/a\big)^+.
-\tag{E.4}
+\tag{F.4}
 \]
-Let $F_t(x)=\sum_{j=0}^{T-t}(a\rho^jx)^+$ and $W_{t,b}(x)$ the largest expected future gain with $b$ queries left. Backward induction over $(t,b)$ gives $W_{t,b}(x)\le F_t(x)+bv_1$ with $v_1=gr/(2(1-r))$: the current action contributes at most $(ax)^+$; without a query the continuation is at most $F_{t+1}(\rho x)+bv_1$; with a query (released at $t+1$) it is at most $\E F_{t+1}(\rho\psi_S(x))+(b-1)v_1$, and by (E.4) the expected increase over $F_{t+1}(\rho x)$ is at most $\sum_{j\ge1}gr^j/2\le v_1$. Since actions do not affect observations and costs are zero, this covers rollback, re-promotion and a query on the promotion step.
+Let $F_t(x)=\sum_{j=0}^{T-t}(a\rho^jx)^+$ and $W_{t,b}(x)$ the largest expected future gain with $b$ queries left. Backward induction over $(t,b)$ gives $W_{t,b}(x)\le F_t(x)+bv_1$ with $v_1=gr/(2(1-r))$: the current action contributes at most $(ax)^+$; without a query the continuation is at most $F_{t+1}(\rho x)+bv_1$; with a query (released at $t+1$) it is at most $\E F_{t+1}(\rho\psi_S(x))+(b-1)v_1$, and by (F.4) the expected increase over $F_{t+1}(\rho x)$ is at most $\sum_{j\ge1}gr^j/2\le v_1$. Since actions do not affect observations and costs are zero, this covers rollback, re-promotion and a query on the promotion step.
 
 \paragraph{Step 4: leaf bounds.} On a first-promotion leaf $h$ with $m\ge1$ labels, latest label $y$ and $n=B-m$ queries left, Steps 2 and 3 give $D_mV(h)/(gr)\le G_y/(gr)+P_B(r)+(1+\delta_B)n/(2(1-r))$. For $r<1/2$, $G_0/(gr)-1\le2r$, $G_1/(gr)\le2r$ and $\tfrac n2(\tfrac{1+\delta_B}{1-r}-1)\le2B^3r+Br$, so
 \[
 D_mV(h)/(gr)\ \le\ \one\{y=0\}+n/2+H_Br.
-\tag{E.5}
+\tag{F.5}
 \]
 For $m=0$ the spin mean is zero and $V(h)/(gr)\le B/(2(1-r))\le B/2+Br$.
 
 \paragraph{Step 5: null certificate.} Let $\nu_j$ force the $j$th queried label to zero and use fair labels elsewhere; it is adaptive because the query ordinal is public. The mixture $Q=(\mathrm{IID}+\nu_1+\dots+\nu_B)/(B+1)$ gives a cylinder with $z$ zeros the mass $Q(h)=2^{-m}(B+1-m+2z)/(B+1)$, so $\PP_A(h)/Q(h)=(B+1)D_m/(B+1-m+2z)$. First-promotion leaves are disjoint and gain before promotion is zero, so for each seed $\mathrm{gain}\le R_Q\max_h\PP_A(h)V(h)/Q(h)$. If the latest label is zero then $z\ge1$ and the leading term is at most $\frac{B+1}{n+3}(1+\frac n2)\le\frac{(B+1)^2}{2(B+2)}=:C_B$; if it is one, at most $\frac{B+1}{n+1}\frac n2\le C_B$; for $m=0$ it is $B/2\le C_B$. The prefactor on the remainder is at most $B+1$. Averaging over the seed (no conditional feasibility is needed, since $R_Q$ is an average of admissible nulls' risks),
 \[
 \mathrm{VOI}_{\mathrm{causal}}\le\alpha gr[C_B+(B+1)H_Br],\qquad \mathrm{VOI}_{\mathrm{IID}}\le\alpha gr[I_B+H_Br],\quad I_B=\tfrac{B+1}{2}.
-\tag{E.6}
+\tag{F.6}
 \]
 
-\paragraph{Step 6: i.i.d.\ witness.} For $B\ge2$: query at 1; promote at 2 exactly when $Y_1=0$; on that branch query at $5,8,\dots,3B-1$ and play the sign of the posterior gain. Its i.i.d.\ risk is $1/2$. The time-2 gain is $gr$; the time-5 query has prior mean of magnitude $ar^4$ and, by (E.4), adds $gr(1-r^4)/2$; each later query has prior magnitude below $a$ with $\E[|x|/a]=r^3$ and adds $gr(1-r^3)/2$. Release times are distinct and $T\ge3B$ includes them all, so $\zeta_T/(gr)\ge\frac{B+1}{2}-\frac{r^4+(B-2)r^3}{2}$; for $B=1$, $\zeta_T/(gr)\ge1=I_1$. Mixing with never-promote to risk $\alpha$ gives $\mathrm{VOI}_{\mathrm{IID}}\ge\alpha\zeta_T$.
+\paragraph{Step 6: i.i.d.\ witness.} For $B\ge2$: query at 1; promote at 2 exactly when $Y_1=0$; on that branch query at $5,8,\dots,3B-1$ and play the sign of the posterior gain. Its i.i.d.\ risk is $1/2$. The time-2 gain is $gr$; the time-5 query has prior mean of magnitude $ar^4$ and, by (F.4), adds $gr(1-r^4)/2$; each later query has prior magnitude below $a$ with $\E[|x|/a]=r^3$ and adds $gr(1-r^3)/2$. Release times are distinct and $T\ge3B$ includes them all, so $\zeta_T/(gr)\ge\frac{B+1}{2}-\frac{r^4+(B-2)r^3}{2}$; for $B=1$, $\zeta_T/(gr)\ge1=I_1$. Mixing with never-promote to risk $\alpha$ gives $\mathrm{VOI}_{\mathrm{IID}}\ge\alpha\zeta_T$.
 
-\paragraph{Proof of Theorem~\ref{thm:premium}(4).} The witness remainder and the certificate remainder are each below $(B+1)/(16(B+2))$ under $r<r_0(B)$, and $I_B-C_B=(B+1)/(2(B+2))$. Hence $\Gamma\ge\alpha gr\,\frac{3(B+1)}{8(B+2)}$. Also $I_B+H_Br<B+1$, and dividing by (E.6) gives $\rhoG(T)\ge3/(8(B+2))$ for every $T\ge3B$. Since $H_B\le11B^3$ and $B+2\le3B$, $r_0(B)\ge1/(528B^4)$: for $0<r<1/1056$ every $B\le\lfloor(1056r)^{-1/4}\rfloor$ is covered. \hfill$\square$
+\paragraph{Proof of Theorem~\ref{thm:premium}(4).} The witness remainder and the certificate remainder are each below $(B+1)/(16(B+2))$ under $r<r_0(B)$, and $I_B-C_B=(B+1)/(2(B+2))$. Hence $\Gamma\ge\alpha gr\,\frac{3(B+1)}{8(B+2)}$. Also $I_B+H_Br<B+1$, and dividing by (F.6) gives $\rhoG(T)\ge3/(8(B+2))$ for every $T\ge3B$. Since $H_B\le11B^3$ and $B+2\le3B$, $r_0(B)\ge1/(528B^4)$: for $0<r<1/1056$ every $B\le\lfloor(1056r)^{-1/4}\rfloor$ is covered. \hfill$\square$
 
 \paragraph{A sharper leaf envelope.} For $J=\{j_1<\dots<j_k\}\subseteq[m]$ put $p(J)=\sum_{l\le\lfloor k/2\rfloor}(j_{2l}-j_{2l-1})$ and
 \[
@@ -209,8 +209,8 @@ Divided by $gr$, each bound is increasing in $r$ and in $g$.
 \end{lemma}
 
 \begin{proof}
-\emph{Arbitrary gaps.} Query times satisfy $u_{j}-u_{i}\ge j-i$ for $j>i$, and $n-u_{j}\ge(n-u_m)+(m-j)$ for $n>u_m$. As $0<r<1$, replacing each time difference by its smallest value only increases $r^{(\cdot)}$. In (E.2) this bounds the term of $J$ by $g^{|J|/2}r^{p(J)}$, so $|D_m-1|\le\delta_m$.
-\emph{Tail of the gains.} In (E.3) the term of $J=\{m\}$ is $gs_m\rho^{n-u_m}$, whose positive part summed over $n>u_m$ is at most $G_y$ (Step 2). The term of any other odd $J$ is at most $g^{(|J|+1)/2}r^{p(J)+(m-\max J)+(n-u_m)}$ in absolute value; summing $n-u_m=1,2,\dots$ gives its part of $\epsilon_m$. So $D_m\sum_{n>u_m}w_n^+\le G_y+\epsilon_m$, and a finite horizon only drops terms. By Step~3, $V(h)\le\sum_{n>u_m}w_n^++(B-m)v_1$, and $D_m\le1+\delta_m$. For $m=0$ the prior spin mean is zero, so $V(h)\le Bv_1$.
+\emph{Arbitrary gaps.} Query times satisfy $u_{j}-u_{i}\ge j-i$ for $j>i$, and $n-u_{j}\ge(n-u_m)+(m-j)$ for $n>u_m$. As $0<r<1$, replacing each time difference by its smallest value only increases $r^{(\cdot)}$. In (F.2) this bounds the term of $J$ by $g^{|J|/2}r^{p(J)}$, so $|D_m-1|\le\delta_m$.
+\emph{Tail of the gains.} In (F.3) the term of $J=\{m\}$ is $gs_m\rho^{n-u_m}$, whose positive part summed over $n>u_m$ is at most $G_y$ (Step 2). The term of any other odd $J$ is at most $g^{(|J|+1)/2}r^{p(J)+(m-\max J)+(n-u_m)}$ in absolute value; summing $n-u_m=1,2,\dots$ gives its part of $\epsilon_m$. So $D_m\sum_{n>u_m}w_n^+\le G_y+\epsilon_m$, and a finite horizon only drops terms. By Step~3, $V(h)\le\sum_{n>u_m}w_n^++(B-m)v_1$, and $D_m\le1+\delta_m$. For $m=0$ the prior spin mean is zero, so $V(h)\le Bv_1$.
 \emph{Likelihood ratio.} By Step 5, $\PP_A(h)/Q(h)=(B+1)D_m/(B+1-m+2z)$, which is largest at the smallest $z$ allowed by $y$.
 \emph{Monotonicity.} $G_0/(gr)=1/(1-r^2)$, $G_1/(gr)=r/(1-r^2)$ and $v_1/(gr)=1/(2(1-r))$, and $\delta_m$ and $\epsilon_m/(gr)$ are sums of products of nonnegative powers of $r$ and $g$, with a factor $1/(1-r)$ in $\epsilon_m$ (the exponent of $r$ in $\epsilon_m$ is at least one). All have power series in $r$ and $g$ with nonnegative coefficients, so they, their sums and their products increase.
 \end{proof}
@@ -244,7 +244,7 @@ $m$ & $y$ & $B=3$ & $B=4$ & $B=5$ & $B=6$\\
 \paragraph{Proof of Theorem~\ref{thm:premium}(3).} On the rectangle $r\in(1/200,1/100)$, $g\in(2/5,1/2)$:
 \begin{itemize}
 \item $B=1$: part 1 gives $\rhoG\ge(1-r)/2>99/200$.
-\item $B=2$: take $\delta=2$ in (E.1) with the truncation bound; with $d=1$ this gives
+\item $B=2$: take $\delta=2$ in (F.1) with the truncation bound; with $d=1$ this gives
 \[
 \rhoG\ \ge\ \Big[\tfrac1{4(1+r)}-\tfrac{r^2/2+r^{T-3}}{1-r}\Big]\Big/\tfrac{3+r}{2(1-r^2)},
 \]

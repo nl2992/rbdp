@@ -30,7 +30,7 @@ for ax, part, title in [(axes[0], "full", "Full inventory (81)"), (axes[1], "hea
     ax.axhline(0, color="black", lw=0.6, ls=(0, (2, 2)), zorder=1)
     if part == "headroom":
         cc = R["complement"]["cells"]
-        ax.plot(Ts, [cc[f"T{T}_B4"]["rel"] for T in Ts], color="#555555", lw=1.1, ls=(0, (4, 1.5, 1, 1.5)), zorder=4)
+        ax.plot(Ts, [cc[f"T{T}_B4"]["rel"] for T in Ts], color="#222222", lw=1.3, ls=(0, (4, 1.5, 1, 1.5)), zorder=6)
     for B in Bs:
         y = [c[f"T{T}_B{B}"]["rel"] for T in Ts]
         lo = [c[f"T{T}_B{B}"]["ci"][0] for T in Ts]

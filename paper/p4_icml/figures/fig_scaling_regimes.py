@@ -44,7 +44,7 @@ def scaling():
     axes[0].legend(fontsize=6.5, handlelength=2.2, loc="upper center", bbox_to_anchor=(1.3, -0.27), ncol=4)
     axes[2].legend(fontsize=6.5, handlelength=1.8, loc="upper left")
     for ax, s in zip(axes, "abc"):
-        panel_label(ax, f"({s})", dx=-0.3)
+        panel_label(ax, s, dx=-0.3)
     save(fig, "scaling")
 
 

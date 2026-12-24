@@ -121,7 +121,7 @@ On real promotion data the two prices behave differently. Where the i.i.d.-optim
 An adaptive (causal) null $\nu$ with cap $q\in(0,1)$ assigns to each queried round a conditional probability $p_t=\PP_\nu(Y_t=1\mid\mathcal{H}_t,\text{query at }t)\in[0,q]$, where $\mathcal{H}_t$ is the public history: past queries, their labels (released or still pending) and the fact that no promotion has happened. It does not see the learner's private random coins. Formally, $\nu$ maps every public history, reachable or not, to $[0,q]$. $\Ncaus$ is the set of all such $\nu$. The i.i.d.\ null fixes $p_t=q$. Our default is $q=1/2$, a conditionally no-better challenger; $q>1/2$ asks it to win by a margin. The guarantee is conditional, as in anytime-valid inference (Appendix~\ref{app:nullscope}).
 \end{definition}
 
-\begin{definition}[Problems and premium]
+\begin{definition}[Premium]
 \label{def:premium}
 For $X\in\{\mathrm{causal},\mathrm{IID}\}$,
 \begin{align*}
@@ -529,9 +529,12 @@ $B$ & $T$ & strict wins & $\Gamma$ & $\Delta$ & $\Delta>\Gamma$\\
 \end{table}
 
 % Source: docs/paper4_continuation/rbdp/results/phase15/realscale.json (scripts/paper4_continuation/rbdp/phase15/realscale.py, which reads results/phase15/*.jsonl through analyze.py and the subset of headroom_subset.json; the rows between the BEGIN/END markers are written by realscale.py --tex).
+\FloatBarrier
+\paragraph{Definitions and the $B=8$ column.} Headroom is the fitted-model gain at $T=128$, $B=4$, (cost of never promoting $-$ RB-DP's cost)/(cost of never promoting), computed from fitted-model costs and no held-out outcome; datasets with headroom at least 1\% form the Headroom block and the rest the Complement. The comparator is fit-selected over all 42 variants (21 calibrated, 21 at the textbook threshold) with exact adaptive risk at most $\alpha$. Intervals use 2{,}000 bootstrap draws with one resample shared by all cells of a block, and 10{,}000 draws for the slopes. The cell $(T,B)=(256,8)$ covers the 9 datasets that fit in 42\,GB, and the synthetic grid (Table~\ref{tab:synscale}) covers $B=12$ and $16$. At $B=8$ RB-DP's saving over never promoting still rises with $B$, but the best comparator catches up: on the 65 headroom datasets at $T=128$, RB-DP saves 44.1, 47.8 and 50.3\% of the cost of never promoting at $B=4$, 6 and 8, the best comparator 42.2, 46.3 and 49.5\%.
+
 \begin{table*}[!htbp]
 \centering
-\caption{Real-data scaling grid: RB-DP's held-out cost reduction, in per cent, relative to the best calibrated comparator (fit-selected over all 42 variants, 21 calibrated and 21 at the textbook threshold, those with exact adaptive risk at most $\alpha$), $\alpha=1/10$, on the datasets complete in every cell of a block. \emph{Full}: every complete dataset. \emph{Headroom $\ge1\%$}: datasets whose fitted-model headroom at $T=128$, $B=4$, (cost of never promoting $-$ RB-DP's cost)/(cost of never promoting), computed from fitted-model costs and no held-out outcome, is at least 1\%. \emph{Complement}: the other datasets. Cells: dataset-clustered 95\% bootstrap intervals (2{,}000 draws, one resample shared by all cells of a block). Slope rows: average OLS slope of the reduction on $\log_2B$ (per $2\times B$, averaged over $T$) or on $\log_2T$ (per $2\times T$, averaged over $B$), in points per doubling, with 10{,}000-draw intervals. Blocks (a) and (b) are the two largest complete sub-grids ($(T,B)=(256,8)$ covers the 9 datasets that fit in 42\,GB); the synthetic grid (Table~\ref{tab:synscale}) covers $B=12$ and $16$. At $B=8$ RB-DP's own saving over never promoting still rises with $B$, but the best comparator catches up: on the 65 headroom datasets at $T=128$, RB-DP saves 44.1, 47.8 and 50.3\% of the cost of never promoting at $B=4$, 6 and 8, the best comparator 42.2, 46.3 and 49.5\%. Blocks (c) and (d): the same quantities by tercile of the fitted dependence $|1-\eta_{01}-\eta_{10}|$ (the planned secondary split, with cuts at the tercile quantiles of each block's own inventory).}
+\caption{Real-data scaling grid: RB-DP's held-out cost reduction (\%) relative to the best calibrated comparator at $\alpha=1/10$, with dataset-clustered 95\% bootstrap intervals. Blocks (a) $B\le6$, $T\le256$ and (b) $B\le8$, $T\le128$ cover the datasets complete in every cell; \emph{Headroom} and \emph{Complement} split them by fitted headroom at $T=128$, $B=4$. Slope rows give the average OLS slope per doubling of $B$ or $T$. Definitions are in Appendix~\ref{app:extra}.}
 \label{tab:realscale}
 \scriptsize
 \setlength{\tabcolsep}{1.5pt}
@@ -564,9 +567,23 @@ per $2\times T$ & \multicolumn{4}{c}{$+0.32$ {\tiny[0.06, 0.63]}} & \multicolumn
  & {\tiny[$-$0.03, 0.09]} & {\tiny[0.23, 2.60]} & {\tiny[0.17, 2.20]} & {\tiny[$-$0.35, 1.51]} & {\tiny[$-$0.01, 0.23]} & {\tiny[0.75, 5.83]} & {\tiny[0.39, 5.36]} & {\tiny[$-$0.78, 4.13]} & {\tiny[$-$0.08, 0.02]} & {\tiny[$-$0.13, 0.02]} & {\tiny[$-$0.07, 0.15]} & {\tiny[$-$0.23, 0.04]}\\[1pt]
 per $2\times B$ & \multicolumn{4}{c}{$+0.25$ {\tiny[0.06, 0.48]}} & \multicolumn{4}{c}{$+0.66$ {\tiny[0.17, 1.17]}} & \multicolumn{4}{c}{$0.00$ {\tiny[$-$0.04, 0.03]}}\\
 per $2\times T$ & \multicolumn{4}{c}{$+0.24$ {\tiny[0.01, 0.51]}} & \multicolumn{4}{c}{$+0.68$ {\tiny[0.09, 1.30]}} & \multicolumn{4}{c}{$-0.03$ {\tiny[$-$0.08, 0.01]}}\\
-\midrule
+% END realscale rows
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!htbp]
+\centering
+\caption{Real-data scaling grid by tercile of fitted dependence $|1-\eta_{01}-\eta_{10}|$: RB-DP's held-out cost reduction (\%) as in Table~\ref{tab:realscale}, for the datasets in blocks (a) and (b), split at each block's own tercile quantiles.}
+\label{tab:realscale_terc}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{l cccc cccc cccc}
+\toprule
  & \multicolumn{4}{c}{Weak dependence} & \multicolumn{4}{c}{Medium dependence} & \multicolumn{4}{c}{Strong dependence}\\
 \cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+$T$ & $B=2$ & $4$ & $6$ & $8$ & $B=2$ & $4$ & $6$ & $8$ & $B=2$ & $4$ & $6$ & $8$\\
+\midrule
 \multicolumn{13}{l}{\textit{(c) terciles of (a)}: 27 / 27 / 27 datasets}\\[1pt]
 32 & $+0.01$ & $+0.34$ & $+0.26$ & -- & $+0.03$ & $+0.06$ & $+1.31$ & -- & $+0.03$ & $-0.31$ & $-0.08$ & --\\
  & {\tiny[$-$0.01, 0.03]} & {\tiny[$-$0.10, 0.91]} & {\tiny[$-$0.10, 0.76]} &  & {\tiny[$-$0.04, 0.13]} & {\tiny[$-$0.79, 1.10]} & {\tiny[0.07, 2.61]} &  & {\tiny[0.00, 0.09]} & {\tiny[$-$1.13, 0.29]} & {\tiny[$-$1.53, 1.26]} & \\[1pt]
@@ -588,7 +605,6 @@ per $2\times T$ & \multicolumn{4}{c}{$-0.04$ {\tiny[$-$0.13, 0.04]}} & \multicol
  & {\tiny[$-$0.02, 0.02]} & {\tiny[$-$0.45, 1.60]} & {\tiny[$-$0.36, 0.88]} & {\tiny[$-$0.37, 0.86]} & {\tiny[$-$0.09, 0.05]} & {\tiny[0.03, 5.36]} & {\tiny[$-$0.48, 7.40]} & {\tiny[$-$2.01, 4.90]} & {\tiny[$-$0.08, 0.28]} & {\tiny[$-$0.23, 5.10]} & {\tiny[$-$0.61, 3.99]} & {\tiny[$-$1.26, 3.36]}\\[1pt]
 per $2\times B$ & \multicolumn{4}{c}{$+0.15$ {\tiny[$-$0.01, 0.38]}} & \multicolumn{4}{c}{$+0.30$ {\tiny[$-$0.26, 0.95]}} & \multicolumn{4}{c}{$+0.41$ {\tiny[$-$0.07, 0.96]}}\\
 per $2\times T$ & \multicolumn{4}{c}{$-0.02$ {\tiny[$-$0.19, 0.16]}} & \multicolumn{4}{c}{$+0.70$ {\tiny[0.01, 1.58]}} & \multicolumn{4}{c}{$+0.40$ {\tiny[$-$0.18, 1.05]}}\\
-% END realscale rows
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -863,7 +879,7 @@ $\eta$ & $B=1$ & $B=2$ & $B=3$ & $B=4$ & $B=5$ & $B=6$ & $B=4$ & $B=4$\\
 
 \paragraph{Proof of Corollary~\ref{cor:finite}.} Here $q=1/2$. By Theorem~\ref{thm:lattice} it suffices that optimal controls can be taken on the grid when $w'$ is on it. Hull vertices are in $D_n$, which is contained in the grid because $2^B$ divides $N$. For $w'=j/N$ the sum $s=2w'$ is a multiple of $1/N$. A staircase minimiser for $s$ has one coordinate at a corner value in $D_{n-1}$, which is on the grid, so the other coordinate, $s$ minus it, is on the grid too. In the capped case $w_0=w_1=w'$ is on the grid. \hfill$\square$
 
-\paragraph{Rational cap.} For $q=a/b$ the same holds for the values of $W_X$ when $b^B$ divides $N$: the restricted $C_Q$ is no smaller than the true one and equals it at its breakpoints, which lie in $L_n$, so the hull is unchanged (as in the proof of Theorem~\ref{thm:evlattice}(d)).
+\paragraph{Rational cap.} For $q=a/b$ the same holds for the values of $W_X$ when $b^B$ divides $N$: the restricted $C_Q$ is no smaller than the true one and equals it at its breakpoints, which lie in $L_n$, so the hull is unchanged (as in part (d) of the detailed statement of Theorem~\ref{thm:evmain}, Appendix~\ref{app:evlattice}).
 
 \paragraph{Proof of Corollary~\ref{cor:sandwich} (lower bound).} Interpolated rows are convex combinations, at the same $n$, of convex nonincreasing functions of $w$ with breakpoints in $L_n$, so Theorem~\ref{thm:lattice} and Corollary~\ref{cor:finite} apply to the interpolated programme, which the $w$ grid therefore solves exactly. $W$ is concave in $\beta$ and the belief grid contains the vertices of the simplex, so each interpolated row lies below the true one and, by monotonicity of the Bellman operator, $L\le V^\star_X$. The post-promotion value $P$ is itself computed on the belief grid; let $I$ denote barycentric belief interpolation. For any concave exact continuation row $J$, grid values $\widehat J\le J$ give $I\widehat J\le IJ\le J$. Applying this by backward induction in the post-promotion belief programme (exact terminal value; continuation values concave as infima of fixed-policy linear costs; monotone Bellman operator) gives $\widehat P\le P$, and the same induction for $W_X$, started at zero with $\widehat P$ in the promotion branch, gives $L\le V^\star_X$. The upper bound holds because $U$ is the exact cost of a policy whose exact risk is at most $\alpha$. Both are evaluated in double precision; in the checks of Appendix~\ref{app:stress} the computed risk exceeds $\alpha$ by at most $3\times10^{-17}$, and mixing at the root with never promoting removes any such excess at a cost change of the same order. The evaluation is memoised on $(t,n,w,\beta)$ with exact $\beta$, which is a function of the query times and labels, so it visits at most $(B+1)(N+1)\sum_{t\le T}\sum_{k\le\min(B,t-1)}\binom{t-1}{k}2^k$ nodes: polynomial in $T$ for fixed $B$. \hfill$\square$
 
