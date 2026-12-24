@@ -1192,7 +1192,7 @@ Each table $V(t,\beta,\cdot,n)$ is convex and piecewise linear on the lattice (T
 \end{figure}
 
 % Source: docs/paper4_continuation/rbdp/results/envelope_v1.json (scripts/paper4_continuation/rbdp/sparse/profile_envelope.py).
-\paragraph{Computational envelope.} The risk lattice has $N_w=10\cdot2^B+1$ points, so the dense solver's time and memory grow exponentially in $B$, and we do not claim otherwise. The sparse solver stores only hull vertices, whose number stays small in practice, so its cost grows far more slowly over the budgets we use (Table~\ref{tab:envelope}; one thread, each solve in a fresh process, peak resident memory of that process). Both solvers return the same $L$ and $U$ to $10^{-14}$ where both run. The worst case of the sparse solver is still exponential in $B$; in the premium runs (both modes, shared machine) $B=16$ took 5 to 70 minutes per cell for $T\in\{32,64,100\}$.
+\paragraph{Computational envelope.} The risk lattice has $N_w=10\cdot2^B+1$ points, so the dense solver's time and memory grow exponentially in $B$. The sparse solver stores only hull vertices, whose number stays small in practice, so its cost grows far more slowly over the budgets we use (Table~\ref{tab:envelope}; one thread, each solve in a fresh process, peak resident memory of that process). Both solvers return the same $L$ and $U$ to $10^{-14}$ where both run. The worst case of the sparse solver is still exponential in $B$; in the premium runs (both modes, shared machine) $B=16$ took 5 to 70 minutes per cell for $T\in\{32,64,100\}$.
 
 \begin{table}[!htbp]
 \centering
