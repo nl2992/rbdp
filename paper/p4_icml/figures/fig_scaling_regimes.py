@@ -42,7 +42,7 @@ def scaling():
         ax.set_yscale("log"); ax.set_xlabel("label budget $B$"); ax.set_title(title, loc="left", fontsize=8)
         ax.set_ylabel(lab); ax.set_xticks(bs); grid(ax)
     axes[0].legend(fontsize=6.5, handlelength=3.2, loc="upper center", bbox_to_anchor=(1.3, -0.27), ncol=4)
-    axes[2].text(11.5, 10 * 2 ** 11.5 * 0.18, "lattice points", fontsize=6.5, color="0.35", ha="right", va="top")
+    axes[2].text(9.3, 1.4e4, "lattice points", fontsize=6.5, color="0.35", ha="right", va="bottom")
     for ax, s in zip(axes, "abc"):
         panel_label(ax, s, dx=-0.3)
     save(fig, "scaling")
