@@ -216,8 +216,15 @@ The coordinate $w$ is continuous, but it can be discretised without loss.
 Let $q=a/b$ be rational, $L_0=\{0,1\}$ and $L_n=\{(1-q)x+qy:x,y\in L_{n-1}\}$, so that $L_{n-1}\subseteq L_n\subseteq\{k/b^n\}$. For $X\in\{\mathrm{causal},\mathrm{IID}\}$ and every $t,\beta,n$, $W_X(t,\beta,n,\cdot)$ is piecewise linear with all breakpoints in $L_n$. For $q=1/2$, $L_n=D_n=\{k/2^n:k=0,\dots,2^n\}$.
 \end{theorem}
 
-The proof is a backward induction (Appendix~\ref{app:lattice}). The no-query branch inherits its breakpoints from the next layer. In the i.i.d.\ query branch the constraint is tight, and $C_Q$ is the infimal convolution of the two continuation values, rescaled by $1-q$ and $q$. Its breakpoints are partial sums of piece lengths and have the form $(1-q)x+qy$ with $x,y\in L_{n-1}$. One query therefore adds one level of the lattice (one bit when $q=1/2$). In the adaptive branch, the extra cap $w_0\le w'$ starts or stops binding only where the minimising staircase crosses the diagonal $w_0=w_1$, and these crossings lie in $L_{n-1}$. Finally, taking a lower convex hull adds no breakpoints. Section~\ref{sec:novelty} sets out which properties the argument needs and why the adaptive cap is the new step. Figure~\ref{fig:lattice} (Appendix~\ref{app:extra}) shows the kinks; an exact-rational check against an LP agrees to $1.8\times10^{-15}$ (Appendix~\ref{app:lattice}).
+The proof is a backward induction (Appendix~\ref{app:lattice}). The no-query branch inherits its breakpoints from the next layer. In the i.i.d.\ query branch $C_Q$ is the infimal convolution of the two continuation values, rescaled by $1-q$ and $q$, so its breakpoints have the form $(1-q)x+qy$ with $x,y\in L_{n-1}$: one query adds one level of the lattice (one bit when $q=1/2$). In the adaptive branch the extra cap $w_0\le w'$ adds no breakpoint (Lemma~\ref{lem:cap}). Finally, taking a lower convex hull adds no breakpoints. Section~\ref{sec:novelty} sets out which properties the argument needs and why the adaptive cap is the new step. Figure~\ref{fig:lattice} (Appendix~\ref{app:extra}) shows the kinks; an exact-rational check against an LP agrees to $1.8\times10^{-15}$ (Appendix~\ref{app:lattice}).
 
+
+\begin{lemma}[Capped split]
+\label{lem:cap}
+Let $g_0,g_1$ be convex, nonincreasing and piecewise linear on $[0,1]$ with breakpoints in $L_{n-1}$, and let $C^{\mathrm{cap}}(w')=\min\{g_0(w_0)+g_1(w_1):\max\{w_0,(1-q)w_0+qw_1\}\le w'\}$. Then $C^{\mathrm{cap}}$ is convex and piecewise linear with all breakpoints in $L_n$. The cap $w_0\le w'$ starts or stops binding only where the minimising staircase crosses the diagonal $w_0=w_1$, at points of $L_{n-1}$.
+\end{lemma}
+
+It needs nothing else about $g_0,g_1$, so it also covers evidence constraints (Theorem~\ref{thm:evmain}); the proof is step (iii) of Appendix~\ref{app:lattice}.
 
 \begin{corollary}[Exact finite programme]
 \label{cor:finite}
@@ -254,7 +261,7 @@ Take $\eta_{01}=\eta_{10}=1/5$, emissions $(1/5,4/5)$, $T=2$, $B=1$, $c=k=0$ and
 
 The computation is case (H1) of Appendix~\ref{app:assumptions}, checked in exact arithmetic on 300 beliefs. Dropping any of (H1)--(H4) gives a one-query programme with a breakpoint outside $L_1$ (Proposition~\ref{prop:needed}).
 
-\paragraph{Where the adaptive null enters.} For the i.i.d.\ null the lattice has a short route: risk is linear in mixtures of pure plans, so the value is the lower hull of finitely many (risk, cost) points, each with risk in $L_n$ (Appendix~\ref{app:lattice}). The adaptive null removes this route: its worst-case risk is a maximum of linear functions of the mixture, so the attainable set is no longer the hull of pure-plan points. Theorem~\ref{thm:lattice} shows that the vertices nevertheless stay on $L_n$: the extra cap $w_0\le w'$ binds only where the minimising staircase meets the diagonal $w_0=w_1$, at points of $L_{n-1}$. This step is the new content of the theorem.
+\paragraph{Where the adaptive null enters.} For the i.i.d.\ null the lattice has a short route: risk is linear in mixtures of pure plans, so the value is the lower hull of finitely many points with risks in $L_n$ (Appendix~\ref{app:lattice}). The adaptive null removes this route, since its worst-case risk is a maximum of linear functions of the mixture. Lemma~\ref{lem:cap} is the new step.
 
 \paragraph{Exact in $w$, approximate in $\beta$.} The risk coordinate is discretised exactly: the restricted programme of Corollary~\ref{cor:finite} equals $W_X$ at every grid point. The belief coordinate is discretised by interpolation, whose only effect is the certified bracket $L\le V^\star_X\le U$ of Corollary~\ref{cor:sandwich}.
 
@@ -285,7 +292,7 @@ Calibrated sequential gate & yes & yes & 53.671 & 24.8\%\\
 \end{tabular}
 \end{table}
 
-Evidence-constrained RB-DP keeps 99.9\% of RB-DP's savings (Table~\ref{tab:evidence}; $+0.021$ per window, $[0.000,0.045]$) and beats the calibrated gate under the same rule. Requiring that the latest label is a win changes RB-DP's held-out cost by $-0.007$ ($[-0.061,0.038]$, Appendix~\ref{app:evablation}). It is the operational algorithm; unrestricted RB-DP is the optimum.
+Evidence-constrained RB-DP keeps 99.9\% of RB-DP's savings (Table~\ref{tab:evidence}; $+0.021$ per window, $[0.000,0.045]$) and beats the calibrated gate under the same rule. Requiring that the latest label is a win changes RB-DP's held-out cost by $-0.007$ ($[-0.061,0.038]$, Appendix~\ref{app:evablation}). It is the operational algorithm; unrestricted RB-DP is the optimum. A stronger bar has a closed-form price: on symmetric anti-persistent chains, $m$ released labels with the latest a win cost about $\alpha gr\,m/2$ above the adaptive optimum (Theorem~\ref{thm:evidence}).
 
 %=====================================================================
 \section{When does safety become expensive?}
@@ -317,7 +324,7 @@ Part 4 holds for any fixed $B$, in a region that shrinks as $B^{-4}$. Part 5 cov
 
 All chains in this subsection are synthetic. Here $d=1$, with lattice mode, $N=10\cdot2^B$ and $G=401$ unless stated.
 
-\paragraph{Agreement with certified optima, and scaling.}\label{sec:e1}\label{sec:e2} All 190 certified cells satisfy $L\le V^\star\le U$ against an exact sequence-form solver ($B\le4$, $T\le16$); 60 certified premium cells agree on $\rhoG$ to $4.2\times10^{-13}$; and Theorem~\ref{thm:lattice} was verified in exact rational arithmetic on 45{,}768 value rows with no breakpoint off the dyadic grid. Run time is linear in $T$ (8.3\,s at $T=256$, $B=3$) and exponential in $B$ (122\,s at $B=8$, $T=32$), as Corollary~\ref{cor:sandwich} predicts (Table~\ref{tab:scaling}); a sparse variant solves $B=16$ (Figure~\ref{fig:scaling}, Appendix~\ref{app:sparse}). The lattice beats uniform risk grids $\{j/M\}$ by up to 19\% of the value of information (Appendix~\ref{app:grid}).
+\paragraph{Agreement with certified optima, and scaling.}\label{sec:e1}\label{sec:e2} All 190 certified cells satisfy $L\le V^\star\le U$ against an exact sequence-form solver ($B\le4$, $T\le16$); 60 certified premium cells agree on $\rhoG$ to $4.2\times10^{-13}$; and Theorem~\ref{thm:lattice} was verified in exact rational arithmetic on 45{,}768 value rows with no breakpoint off the dyadic grid. Run time is linear in $T$ (8.3\,s at $T=256$, $B=3$) and exponential in $B$ (122\,s at $B=8$, $T=32$), as Corollary~\ref{cor:sandwich} predicts (Table~\ref{tab:scaling}); a sparse variant solves $B=16$ (Figure~\ref{fig:scaling}, Appendix~\ref{app:sparse}). The lattice also certifies what uniform risk grids $\{j/M\}$ cannot: their own bracket $U_M-L_M$ has median width 0.023 to 0.13 of one round's loss (maximum up to 3.0) against $1.8\times10^{-15}$ for RB-DP, and their policies cost up to 19\% of the value of information more (Appendix~\ref{app:grid}).
 
 \paragraph{The premium at long horizons.}\label{sec:e3}
 For every $B\le6$ and $\eta\in\{2/3,3/4,9/10\}$, $\rhoG(T)$ stays positive and flattens (Figure~\ref{fig:premium}, Table~\ref{tab:e3}; Appendices~\ref{app:extra} and~\ref{app:curves}). From $T=64$ on, consecutive values agree to $5\times10^{-4}$ for $\eta\in\{2/3,3/4\}$ and drift down by at most $3\times10^{-3}$ to $T=100$ for $\eta=9/10$. The absolute premium $\Gamma$ levels off as well, at 0.008 to 0.48 of one round's loss (Table~\ref{tab:e3}). In every cell of Table~\ref{tab:e3} the i.i.d.-mode policy has adaptive risk 0.2 to 0.4 against $\alpha=0.1$, and RB-DP's sits at 0.1000. From $B=6$ to $B=16$, $\rhoG$ stays between 0.14 and 0.41 and $\Gamma$ grows with $B$ (Table~\ref{tab:largeB}).
@@ -357,7 +364,7 @@ The replay runs calibrated policies on real label sequences from model promotion
 
 RB-DP's pooled realised cost is 13.799 per window. That is within $0.0005$ ($[-0.009,0.009]$) of the best safe baseline, the repaired planner P5r (Table~\ref{tab:replay}), and below P1, P6, P4c and the textbook mSPRT, with paired intervals that exclude zero. \emph{RQ1:} policies calibrated to the i.i.d.\ null, which are close to RB-DP in cost, break the adaptive budget in the base cell ($T=32$, $B=4$; Table~\ref{tab:replay}): P3 on 21 and P5 on 5 of the 100 replay datasets, with the base-cell maximum for P5 at $2\alpha$. In the longer-horizon setting $B=6$, $\alpha=0.05$ the unrepaired i.i.d.-optimal planner breaks it on 11 datasets (Appendix~\ref{app:sota}). At $T=128$, $B=6$, $\alpha=0.1$ the held-out contrast $\hGam$ is 0.023 per window with a dataset-clustered 95\% interval of $-0.15$ to $0.20$, zero within its interval, while $\hDel=0.587$ (Figure~\ref{fig:prices}b).
 % Source: docs/paper4_continuation/rbdp/real_data/results/phase12a_cluster.md and phase12b_summary.md.
-Varying one factor at a time ($B=6$, $T\in\{64,128\}$, $k\in\{0.05,0.2\}$, three misspecified planning models), RB-DP keeps adaptive risk $\alpha$ while the unrepaired i.i.d.\ planner reaches $6.25\alpha$ (Table~\ref{tab:robust}).
+Fitted headroom $(C_0-V_A)/C_0$ predicts held-out savings over never promoting (Spearman 0.56 to 0.82 in each longer-horizon configuration). Varying one factor at a time ($B=6$, $T\in\{64,128\}$, $k\in\{0.05,0.2\}$, three misspecified planning models), RB-DP keeps adaptive risk $\alpha$ while the unrepaired i.i.d.\ planner reaches $6.25\alpha$ (Table~\ref{tab:robust}).
 
 
 \subsection{RQ3: comparison with contemporary sequential inference}
