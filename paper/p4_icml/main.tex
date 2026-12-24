@@ -280,7 +280,7 @@ Calibrated sequential gate & yes & yes & 53.671 & 24.8\%\\
 \end{tabular}
 \end{table}
 
-Evidence-constrained RB-DP keeps 99.9\% of the savings of RB-DP (Table~\ref{tab:evidence}; $+0.021$ per window, $[0.000,0.045]$) and is cheaper than the calibrated gate under the same rule. The rule ``the latest label is a win'' changes the cost by $-0.007$ ($[-0.061,0.038]$, Appendix~\ref{app:evablation}). It is the operational algorithm; unrestricted RB-DP is the optimum.
+Evidence-constrained RB-DP keeps 99.9\% of RB-DP's savings (Table~\ref{tab:evidence}; $+0.021$ per window, $[0.000,0.045]$) and beats the calibrated gate under the same rule. The rule ``the latest label is a win'' changes it by $-0.007$ ($[-0.061,0.038]$, Appendix~\ref{app:evablation}). It is the operational algorithm; unrestricted RB-DP is the optimum.
 
 %=====================================================================
 \section{When does safety become expensive?}
@@ -408,23 +408,23 @@ Best fit-selected & 53.667 & $-0.587$ & [$-1.195$, $-0.098$]\\
 The 44 streams (Appendix~\ref{app:protocol}) give 528 fitted-model settings ($d=1$, $T\in\{16,32\}$, $B\le4$, $\alpha=0.1$, $c=0.01$) for RB-DP (P7) and eleven baselines (Table~\ref{tab:specs}), among them i.i.d.-calibrated gates (P3 to P5), the mixture SPRT~\citep{johari2022always} and their recalibrations to exact adaptive risk (P3c, P4c, P5r, P8c).
 
 % Source: REAL_CHAINS.md, Phase 7 T16/32 panel and Phase 9 panel.
-\emph{RQ1.} RB-DP and the repaired policies are causal-safe in all 528 settings; at least one of P3, P4, P5 breaks the adaptive budget on 40 of 44 datasets, up to $8\alpha$ (geysers). \emph{RQ3.} Against the best of the six safe baselines (P1, P2, P6, P3c, P4c, P5r) RB-DP is cheaper in 268 of 528 settings and at least as cheap in all 528; the recalibrated rules capture a median 0.29 to 0.60 of its value of information.
+\emph{RQ1.} RB-DP and the repaired policies are causal-safe in all 528 settings; at least one of P3, P4, P5 breaks the adaptive budget on 40 of 44 datasets, up to $8\alpha$. \emph{RQ3.} Against the best of the six safe baselines RB-DP is cheaper in 268 of 528 settings and at least as cheap in all 528; the recalibrated rules capture a median 0.29 to 0.60 of its value of information.
 
 
 %=====================================================================
 \section{Related work}
 \label{sec:related}
 
-Anytime-valid tests control risk against adaptive nulls with test supermartingales~\citep{ramdas2023gametheoretic,waudbysmith2024betting,ramdas2020admissible}, and forecast comparison and Markovian testing~\citep{henzi2022valid,choe2024comparing,sethi2026asymptotically} say whether evidence suffices; RB-DP optimises cost within the same framework, including when to buy labels (Proposition~\ref{prop:supermart}). Active evaluation~\citep{sawade2012active,kossen2021active,karimi2021online,kay2025consensus} and monitoring~\citep{podkopaev2022tracking,amoukou2024sequential,zhang2026prediction,feng2020learning,shaer2026testing} do not bound the probability of ever promoting a no-better challenger or choose the replacement. Constrained planning, from budgeted MDPs to robust constrained MDPs, is set against our lattice in Section~\ref{sec:novelty} and Table~\ref{tab:formulations} (full discussion: Appendix~\ref{app:related}).
+Anytime-valid tests control risk against adaptive nulls with test supermartingales~\citep{ramdas2023gametheoretic,waudbysmith2024betting,ramdas2020admissible}, and forecast comparison and Markovian testing~\citep{henzi2022valid,choe2024comparing,sethi2026asymptotically} say whether evidence suffices; RB-DP optimises cost within the same framework, including when to buy labels (Proposition~\ref{prop:supermart}). Active evaluation~\citep{sawade2012active,kossen2021active,karimi2021online,kay2025consensus} and monitoring~\citep{podkopaev2022tracking,amoukou2024sequential,zhang2026prediction,feng2020learning,shaer2026testing} do not bound the probability of promoting a no-better challenger. Constrained planning, from budgeted MDPs to robust constrained MDPs, is set against our lattice in Section~\ref{sec:novelty} and Table~\ref{tab:formulations} (full discussion: Appendix~\ref{app:related}).
 
 %=====================================================================
 \section{Discussion and limitations}
 \label{sec:conclusion}
 \label{sec:limitations}
 
-Statistical validity and decision optimality can be planned together. With one-round delay, one extra scalar and a finite risk lattice make the adaptive-null problem an exact dynamic programme whose policies carry their own supermartingale certificates, so the two prices of sequential safety are measurable. On model-promotion data the adaptive guarantee costs at most 0.013 of one round's loss per window (fitted-model cost, $T\le32$, $B\le4$, 102 datasets), and on synthetic anti-persistent chains it persists. Direct optimisation recovers value beyond calibrated tests, and on held-out promotion data that value grows with the horizon.
+Statistical validity and decision optimality can be planned together. With one-round delay, one extra scalar and a finite risk lattice make the adaptive-null problem an exact dynamic programme whose policies carry their own supermartingale certificates, so the two prices of sequential safety are measurable. On model-promotion data the adaptive guarantee costs at most 0.013 of one round's loss per window (fitted-model cost, $T\le32$, $B\le4$, 102 datasets), and on synthetic anti-persistent chains it persists. Direct optimisation recovers value beyond calibrated tests, growing with the horizon on held-out data.
 
-\emph{Limitations.} Exact results are for one-round delay, $d=1$, and a rational cap; $d=2$ has an upper-bound solver (Appendix~\ref{app:delay2}), and extending the lattice theorem to $d=2$ or to a belief-dependent cap is the natural next step for the theory. The 44 streams are the sources with temporal dependence, a valid two-state fit and enough observations. The guarantee is model-free over conditional, not average, no-better challengers (Appendix~\ref{app:nullscope}); cost optimality assumes the fitted alternative.
+\emph{Limitations.} Exact results are for one-round delay, $d=1$, and a rational cap; $d=2$ has an upper-bound solver (Appendix~\ref{app:delay2}), and extending the lattice theorem to $d=2$ or to a belief-dependent cap is the natural next step for the theory. The 44 streams are the sources with temporal dependence, a valid two-state fit and enough observations. The guarantee holds for conditional, not average, no-better challengers (Appendix~\ref{app:nullscope}); cost optimality assumes the fitted alternative.
 
 \clearpage
 \section*{Impact Statement}
