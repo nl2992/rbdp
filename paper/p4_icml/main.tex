@@ -1039,7 +1039,6 @@ Sequence-form LP~\citep{vonstengel1996efficient} & any / any & one variable per 
 
 
 
-\needspace{12\baselineskip}
 \section{Full premium curves}
 \label{app:curves}
 
@@ -1501,7 +1500,10 @@ RB-DP & 0.72 & 1.00 & 0.72 & 1.06\\
 
 \paragraph{How much of the certificate a textbook gate uses.} Proposition~\ref{prop:supermart}(c) says that any e-process gate satisfies $\alpha E_t\ge M_t$, where $M_t$ is the risk-to-go. We evaluate both sides exactly on every reachable state of the five e-process gates (HZ, SMT, WSR-aG, WSR-PE, CR-E) at their textbook thresholds, under the front and HMM query schedules, on the 98 datasets at $T=128$, $B=6$, $\alpha=0.1$. The inequality holds on every state, as (c) requires: the smallest value of $\alpha E_t-M_t$ is positive in all ten gate and schedule combinations. The root risk $M_1$ is, on average over datasets, $0.12\alpha$ for HZ, between $0.12\alpha$ and $0.16\alpha$ for WSR-PE, and $0$ for SMT, WSR-aG and CR-E, whose thresholds a budget of six labels cannot reach. A textbook gate therefore leaves 84--100\% of the budget unspent, while RB-DP carries $M_t$ itself and spends $0.90\alpha$ on average (Table~\ref{tab:supp_use}). Calibrating the threshold to the adaptive null moves the four tests to $0.86$--$0.89\alpha$, and recovers most of the cost saving over never promoting.
 
+\paragraph{Labels and promotion timing.} Table~\ref{tab:supp_time} gives the expected number of labels used, the probability of promoting, and the mean promotion round, as expectations under the fitted chains, weighted by window count. The published tests are their fit-selected variants, evaluated exactly; RB-DP is simulated on 5{,}000 windows per dataset. RB-DP queries 2.35 labels per window against 1.96--2.18 for the four tests, waits until round 11.3 against 7.3--9.1, and promotes in 33.0\% of windows against 29.0--31.3\%. Only 5.1\% of its promotions come before any label. The plan buys a little more information and spends it on a later, better-informed decision, which promotes more often under the same budget.
+
 \begin{table}[!htbp]
+\begin{minipage}[t]{0.48\textwidth}
 \centering
 \caption{Exact worst-case adaptive risk in units of $\alpha$ and mean fitted cost, 98 datasets, $T=128$, $B=6$, $\alpha=0.1$. Textbook: the published threshold. Calibrated: threshold fitted to the adaptive null.}
 \label{tab:supp_use}
@@ -1519,11 +1521,8 @@ SMT & 0.00 & 73.6 & 0.86 & 59.9\\
 RB-DP & -- & -- & 0.90 & 58.9\\
 \bottomrule
 \end{tabular}
-\end{table}
-
-\paragraph{Labels and promotion timing.} Table~\ref{tab:supp_time} gives the expected number of labels used, the probability of promoting, and the mean promotion round, as expectations under the fitted chains, weighted by window count. The published tests are their fit-selected variants, evaluated exactly; RB-DP is simulated on 5{,}000 windows per dataset. RB-DP queries 2.35 labels per window against 1.96--2.18 for the four tests, waits until round 11.3 against 7.3--9.1, and promotes in 33.0\% of windows against 29.0--31.3\%. Only 5.1\% of its promotions come before any label. The plan buys a little more information and spends it on a later, better-informed decision, which promotes more often under the same budget.
-
-\begin{table}[!htbp]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
 \centering
 \caption{Labels used, promotion probability and mean promotion round per window under the fitted chains, $T=128$, $B=6$, $\alpha=0.1$, 98 datasets, window-weighted.}
 \label{tab:supp_time}
@@ -1540,6 +1539,7 @@ Best & 2.00 & 0.316 & 9.4\\
 RB-DP & 2.35 & 0.330 & 11.3\\
 \bottomrule
 \end{tabular}
+\end{minipage}
 \end{table}
 
 \section{Dataset selection and experimental provenance}

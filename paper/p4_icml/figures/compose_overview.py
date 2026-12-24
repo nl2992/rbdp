@@ -141,7 +141,7 @@ S.text(224, 166, "Policy", size=10, weight="normal", fill=C["dlav"])
 ly, lx, vx, ux = 180, 262, 296, 330
 S.path("M240,%g L342,%g" % (ly, ly), stroke=INK, sw=1.1)
 S.rect(lx, ly - 3.5, ux - lx, 7, fill=C["blue_main"], opacity=0.5)
-for xx, lb, colr in ((lx, "<i>L</i>", C["blue_main"]), (vx, "<i>V</i><sup>*</sup>", INK), (ux, "<i>U</i>", C["blue_main"])):
+for xx, lb, colr in ((lx, "<i>L</i>", C["blue_main"]), (vx, "<i>V</i> <sup>*</sup>", INK), (ux, "<i>U</i>", C["blue_main"])):
     S.circle(xx, ly, 3.6, fill=colr, stroke=INK, sw=0.9)
     S.text(xx, ly - 7, lb, size=10.5, anchor="middle")
 S.text(vx, ly + 16, "certified bounds", size=9.6, fill="#000000", anchor="middle")
