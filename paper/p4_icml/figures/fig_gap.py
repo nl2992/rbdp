@@ -41,7 +41,7 @@ cfgs = [((32, 4, 0.1), None), ((64, 6, 0.1), "(64, 6, 0.1)"), ((64, 8, 0.1), "(6
         ((128, 6, 0.1), "(128, 6, 0.1)"), ((128, 8, 0.1), "(128, 8, 0.1)")]
 cfgs = [c for c in cfgs if c[1] is None or c[1] in S4]
 METHODS = [("HZ", "HZ", P["red_strong"]), ("CR", "CR", "#E08E45"),
-           ("WSR", "WSR", P["violet"]), ("SMT", "SMT", P["teal"]), ("ALL", "best", P["dark"])]
+           ("WSR", "WSR", P["violet"]), ("SMT", "SMT", P["teal"]), ("ALL", "Best", P["dark"])]
 diff, lo, hi, ndat = {m: [] for m, _, _ in METHODS}, {m: [] for m, _, _ in METHODS}, {m: [] for m, _, _ in METHODS}, []
 s4rows = read_jsonl(R13 / "stage4.jsonl")
 for cfg, key in cfgs:

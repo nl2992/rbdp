@@ -34,7 +34,7 @@ $B=1$: the plan promotes only after $Y_\tau=1$, so its risk is $1/2$ and its gai
 
 $B=2$: let the first query be at $\tau$. The ratio of a plan is at most the larger of its two branch ratios (gain over risk, given $Y_\tau=y$). A branch that promotes does so either before the second label is released, which needs $y=1$ and is worth at most $\bar G_1^\infty+v_1=\tfrac{1+3r}2u$ per unit risk, or only after a second label $Y=1$, with branch risk $1/2$ and ratio at most $(1+\epsilon_y\rho^\delta)ru\le(1+r)ru$ by Lemma~\ref{lem:M41}. Since $\tfrac{1+3r}2-(1+r)r=\tfrac{(1-r)(1+2r)}2>0$, every ratio is at most $\tfrac{1+3r}2u$. The stake-1 plan ``query at $1$; if $Y_1=1$ promote at $3$, query again at $1+\delta$ with $\delta\ge2$ and follow the sign of the gain'' has risk $1/2$ and ratio $H_1(\delta;T)\to\tfrac{1+3r}2u$ as $\delta,T-\delta\to\infty$; mix it with never-promote with probability $2\alpha$. By the proof of Theorem~\ref{thm:premium}(2), $\mathrm{VOI}_{\mathrm{causal}}\to\alpha(1+r)u$.
 
-In both cases $\Theta_1$ tends to $\alpha u(1-r)/2=\alpha gr/(2(1+r))$. \hfill$\square$
+In both cases $\Theta_1$ tends to $\alpha u(1-r)/2=\alpha gr/(2(1+r))$. \qed
 
 \paragraph{Proof of part 2.} Steps 1--4 of the proof of Theorem~\ref{thm:premium}(4) use $g<1$ and not $2/5<g<1/2$.
 
@@ -44,13 +44,13 @@ In both cases $\Theta_1$ tends to $\alpha u(1-r)/2=\alpha gr/(2(1+r))$. \hfill$\
 \tag{F.7}
 \]
 
-\emph{What the gate gets.} Fix its private seed. Each first-promotion leaf $h$ has $m_h\ge m$ released labels, so at most $B-m$ queries remain; gain before promotion is zero. The leaf has probability $2^{-m_h}D_{m_h}$ under the alternative and $2^{-m_h}$ under the i.i.d.\ null. The leaves are disjoint, so the gain of the seed is at most its i.i.d.\ risk times $\max_hD_{m_h}V(h)$. If the latest label is a win, (F.5) gives $D_{m_h}V(h)\le gr\,[(B-m)/2+H_Br]$. Averaging over the seed, the gain is at most $\alpha gr\,[(B-m)/2+H_Br]$. Subtracting from (F.7), the extra cost is at least $\alpha gr\,[\tfrac m2-\tfrac{(B-1)r^3}2-H_Br]$, and $r<r_0(B)$ makes the last two terms together smaller than $1/16$. Without the condition on the latest label, (F.5) carries an extra $1$. \hfill$\square$
+\emph{What the gate gets.} Fix its private seed. Each first-promotion leaf $h$ has $m_h\ge m$ released labels, so at most $B-m$ queries remain; gain before promotion is zero. The leaf has probability $2^{-m_h}D_{m_h}$ under the alternative and $2^{-m_h}$ under the i.i.d.\ null. The leaves are disjoint, so the gain of the seed is at most its i.i.d.\ risk times $\max_hD_{m_h}V(h)$. If the latest label is a win, (F.5) gives $D_{m_h}V(h)\le gr\,[(B-m)/2+H_Br]$. Averaging over the seed, the gain is at most $\alpha gr\,[(B-m)/2+H_Br]$. Subtracting from (F.7), the extra cost is at least $\alpha gr\,[\tfrac m2-\tfrac{(B-1)r^3}2-H_Br]$, and $r<r_0(B)$ makes the last two terms together smaller than $1/16$. Without the condition on the latest label, (F.5) carries an extra $1$. \qed
 
 \paragraph{Proof of part 3.} With probability $\alpha2^m\le1$ run the following, and otherwise never promote. Query at $3i-2$, $i=1,\dots,m$, as long as every label is a win; after the $m$th win promote at $3m$, where the posterior gain $a\rho^2\psi_{+1}(x_m)$ is positive ($x_m$ is the spin mean before the $m$th query); then query at $3m-2+3j$, $j=1,\dots,B-m$, and play the sign of the posterior gain. An adaptive null gives $m$ queried wins probability at most $2^{-m}$, so the risk is at most $\alpha$. The all-wins history has alternative probability $2^{-m}D_m$ with $D_m\ge1-2B^2r$ (Step 2), so the gain is at least $\alpha D_mV$, where $V$ is the value of the continuation. As above, $|x|\le2ar^3$ at the first query after promotion and $\E|x|=r^3a$ at later ones, so by (F.4) $V\ge(B-m)\tfrac{gr}2(1-2r^3)$; all gains used fall in rounds up to $3B-1\le T$. Hence the gain is at least $\alpha gr\,[(B-m)/2-B^3r-Br^3]$. By (F.6), $\mathrm{VOI}_{\mathrm{causal}}\le\alpha gr\,[C_B+(B+1)H_Br]$ with $C_B=\tfrac B2+\tfrac1{2(B+2)}$; (F.6) holds for every $\alpha$. Subtracting,
 \[
 \Theta_m\le\alpha gr\Big[\frac m2+\frac1{2(B+2)}+(B+1)H_Br+B^3r+Br^3\Big],
 \]
-and the last three terms are below $1/8$. \hfill$\square$
+and the last three terms are below $1/8$. \qed
 
 \paragraph{Numerical check.} We solved the restricted programmes exactly on reachable beliefs. Part~1 holds to $10^{-6}$ for $\eta\in\{0.6,2/3,3/4\}$ and to $3\times10^{-4}$ for $\eta=9/10$ at $T=32$. In the region of parts~2--3 ($B\le4$, $T=3B$, three values of $g$ and of $\alpha$) all bounds hold, and for $\alpha\le2^{-m}$ the extra cost of the best strategy with evidence bar $m$ is within $10^{-3}\alpha gr$ of $\alpha gr\,m/2$.
 
@@ -90,4 +90,3 @@ $\eta$ & $T$ & $B=2$ & $B=4$ & $B=6$ & $B=8$ & $B=12$ & $B=16$\\
 \bottomrule
 \end{tabular}
 \end{table}
-\FloatBarrier

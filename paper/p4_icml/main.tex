@@ -41,7 +41,7 @@
 \newif\ifdraft \draftfalse
 \newcommand{\draftnote}[1]{\ifdraft{\color{red}[Draft: #1]}\fi}
 
-\raggedbottom
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\renewcommand{\qedsymbol}{$\square$}
 \icmltitlerunning{The Two Prices of Sequential Safety}
 
 \begin{document}
@@ -484,35 +484,35 @@ This paper presents work whose goal is to advance the field of machine learning,
 Let $q=1/2$ and $B=1$, and let $T$, $d\ge1$, $c,k\ge0$ and $\alpha\in[0,1]$ be arbitrary. If $\eta_{01}+\eta_{10}\le1$, $e_1>e_0$, and $\PP_A(Y_\tau=1)\ge1/2$ for every query time $\tau\le T-d$, then $\Gamma=0$.
 \end{proposition}
 
-\begin{figure*}[!htbp]
+\begin{figure*}[!htb]
 \centering
 \includegraphics[width=5.57in]{figures/fig_split.pdf}
 \caption{Feasible child risk budgets $(w_0,w_1)$ after a query, for a parent budget $w'$. (a) Under the i.i.d.\ null the two branches are averaged, so the learner may give the branch after $Y=0$ more than $w'$ if it gives the other branch less. (b) The adaptive null can make $Y=0$ certain, so it adds the cap $w_0\le w'$ (Corollary~\ref{cor:oneconstraint}). The red triangle is the region the adaptive programme loses; every unit of premium $\Gamma$ comes from optimal i.i.d.\ plans that use it. The point $(1.5w',0.5w')$ has average branch budget $w'$ but $w_0>w'$, so only the i.i.d.\ null allows it. Conceptual figure, no data.}
 \label{fig:split}
 \end{figure*}
 
-\begin{figure*}[!htbp]
+\begin{figure*}[!htb]
 \centering
 \includegraphics[width=0.82\linewidth]{figures/fig_lattice.pdf}
 \caption{The value is piecewise linear in $w$ with breakpoints on the dyadic grid. Each curve is the value of information $C_0-W_X(1,\beta_1,n,w)$ from the lattice solver on one synthetic cell ($T=6$, $B=3$, both transition probabilities $19/20$, $e_1=1-e_0=49/50$, $\alpha=1/10$, $G=401$), for $n=1,2,3$ labels remaining under the i.i.d.\ null (red, filled markers) and the adaptive null (blue dashed, open markers). Markers are the kinks of each curve. Every kink lies on $\{k/2^n\}$ (grey lines). The gap between the curves is the cost of the extra cap $w_0\le w'$. The red bracket in (c) marks the premium at $w=1/2$.}
 \label{fig:lattice}
 \end{figure*}
 
-\begin{figure}[!htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=3.2in]{figures/fig_bites.pdf}
 \caption{Two gates that look equally safe under fair coins. The adaptive null cannot raise the risk of Gate 1, but doubles that of Gate 2.}
 \label{fig:bites}
 \end{figure}
 
-\begin{figure*}[!htbp]
+\begin{figure*}[!htb]
 \centering
 \includegraphics[width=0.84\linewidth]{figures/fig_premium.pdf}
 \caption{Synthetic chains. Relative premium $\rhoG$ against horizon $T$ for label budgets $B=1,\dots,6$ (and $B=7,8$ for $\eta=3/4$), symmetric anti-persistent chains with switching probability $\eta$, $e=1/10$, $\alpha=1/10$, $c=k=0$, $d=1$; 223 solver cells. Dashed red: the limits of Theorem~\ref{thm:premium}(1) and (2) for $B=1,2$, on which the curves settle.}
 \label{fig:premium}
 \end{figure*}
 
-\begin{table}[!htbp]
+\begin{table}[!htb]
 \centering
 \caption{Fitted-model prices on the 528 cross-domain settings by label budget $B$ and horizon $T$ (88 settings each): settings where RB-DP is strictly cheaper than the best calibrated comparator, mean price of safety $\Gamma=V_A-V_I$, mean evaluated price of restriction $\Delta=V_G-V_A$ (one round's loss), and settings with $\Delta>\Gamma$.}
 \label{tab:twoprice}
@@ -532,10 +532,10 @@ $B$ & $T$ & strict wins & $\Gamma$ & $\Delta$ & $\Delta>\Gamma$\\
 \end{table}
 
 % Source: docs/paper4_continuation/rbdp/results/phase15/realscale.json (scripts/paper4_continuation/rbdp/phase15/realscale.py, which reads results/phase15/*.jsonl through analyze.py and the subset of headroom_subset.json; the rows between the BEGIN/END markers are written by realscale.py --tex).
-\FloatBarrier
+
 \paragraph{Definitions and the $B=8$ column.} Headroom is the fitted-model gain at $T=128$, $B=4$, (cost of never promoting $-$ RB-DP's cost)/(cost of never promoting), computed from fitted-model costs and no held-out outcome; datasets with headroom at least 1\% form the Headroom block and the rest the Complement. The comparator is fit-selected over all 42 variants (21 calibrated, 21 at the textbook threshold) with exact adaptive risk at most $\alpha$. Intervals use 2{,}000 bootstrap draws with one resample shared by all cells of a block, and 10{,}000 draws for the slopes. The cell $(T,B)=(256,8)$ covers the 9 datasets that fit in 42\,GB, and the synthetic grid (Table~\ref{tab:synscale}) covers $B=12$ and $16$. At $B=8$ RB-DP's saving over never promoting still rises with $B$, but the best comparator catches up: on the 65 headroom datasets at $T=128$, RB-DP saves 44.1, 47.8 and 50.3\% of the cost of never promoting at $B=4$, 6 and 8, the best comparator 42.2, 46.3 and 49.5\%.
 
-\begin{table*}[!htbp]
+\begin{table*}[!htb]
 \centering
 \caption{Real-data scaling grid: RB-DP's held-out cost reduction (\%) relative to the best calibrated comparator at $\alpha=1/10$, with dataset-clustered 95\% bootstrap intervals. Blocks (a) $B\le6$, $T\le256$ and (b) $B\le8$, $T\le128$ cover the datasets complete in every cell; \emph{Headroom} and \emph{Complement} split them by fitted headroom at $T=128$, $B=4$. Slope rows give the average OLS slope per doubling of $B$ or $T$. Definitions are in Appendix~\ref{app:extra}.}
 \label{tab:realscale}
@@ -586,7 +586,7 @@ per $2\times T$ & \multicolumn{3}{c}{$-0.04$ {\scriptsize[$-$0.09,$-$0.01]}} & \
 \end{tabular}
 \end{table*}
 
-\begin{table*}[!htbp]
+\begin{table*}[!htb]
 \centering
 \caption{Real-data scaling grid by tercile of fitted dependence $|1-\eta_{01}-\eta_{10}|$: RB-DP's held-out cost reduction (\%) as in Table~\ref{tab:realscale}, for the datasets in blocks (a) and (b), split at each block's own tercile quantiles.}
 \label{tab:realscale_terc}
@@ -637,7 +637,7 @@ per $2\times T$ & \multicolumn{3}{c}{$+0.55$ {\scriptsize[$-$0.06,1.26]}} & \mul
 \end{tabular}
 \end{table*}
 
-\begin{algorithm}[!htbp]
+\begin{algorithm}[!htb]
 \caption{RB-DP (delay 1)}
 \label{alg:rbdp}
 \begin{algorithmic}[1]
@@ -659,7 +659,7 @@ per $2\times T$ & \multicolumn{3}{c}{$+0.55$ {\scriptsize[$-$0.06,1.26]}} & \mul
 \end{algorithm}
 
 % Source: docs/paper4_continuation/rbdp/RESULTS.md and E2_E3_SCALING_PREMIUM.md section 1.
-\begin{table*}[!htbp]
+\begin{table*}[!htb]
 \centering
 \caption{Synthetic chains. Relative premium $\rhoG$ and absolute premium $\Gamma$ at the largest horizon run ($T=100$; $T=200$ for $\eta=3/4$, $B\le5$), $\alpha=1/10$, $e=1/10$, $c=k=0$, $d=1$, symmetric stationary chains. $\Gamma$ is in units of one round's loss (never promoting costs $C_0=T/2$); it changes by at most $1.3\times10^{-3}$ from $T=64$ on, and $\rhoG$ by at most $3\times10^{-3}$, so neither grows with $T$. $L$--$U$ brackets are at most $1.4\times10^{-3}$ wide in $\rhoG$. For $\eta=3/4$ we also ran $B=7$ ($\rhoG=0.3680$, $\Gamma=0.1329$ at $T=100$) and $B=8$ (0.4010, 0.1791).}
 \label{tab:e3}
@@ -680,7 +680,7 @@ $\Gamma$ & 2/3 & 0.0080 & 0.0080 & 0.0080 & 0.0080 & 0.0102 & 0.0157\\
 \end{table*}
 
 % Source: docs/paper4_continuation/rbdp/E1_E4_VALIDATION_BASELINES.md, E4 table (selected rows; full table in appendix).
-\begin{table*}[!htbp]
+\begin{table*}[!htb]
 \centering
 \caption{Synthetic chains. Share of RB-DP's value of information captured by safe baselines, and worst-case adaptive risk of the unrepaired i.i.d.-optimal policy ($\alpha=1/10$, $e=1/10$, $d=1$). ``anti $\eta$'': symmetric anti-persistent chain; ``pers $\eta$'': persistent; ``asym'': $(\eta_{01},\eta_{10})=(9/10,2/3)$. Full table: Appendix~\ref{app:e4}.}
 \label{tab:e4}
@@ -701,7 +701,7 @@ $T$ & chain & $B$ & $c,k$ & VOI RB-DP & repair & e-gate & i.i.d.-opt risk$/\alph
 \end{tabular}
 \end{table*}
 
-\begin{figure*}[!htbp]
+\begin{figure*}[!htb]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_screen.pdf}
 \caption{How a source becomes an evaluation stream. Each source becomes one binary stream built from levels (vowels, hydrophobic residues, gaps above the median, challenger wins on disagreement rounds); the icons and snippets are illustrative and the bit rules are the pipeline's. A stream is kept if it has enough rounds to fit, its two-state fit passes $G_1$ and $G_2$, and it passes the time-shuffle control. $G_1$ requires the fit to beat an i.i.d.\ model on held-out data or by BIC, and $G_2$ requires a valid chain ($e_0<1/2<e_1$, transitions in $[0.01,0.99]$). The 44 streams give 528 settings. The full rule is in Appendix~\ref{app:protocol}.}
@@ -709,7 +709,7 @@ $T$ & chain & $B$ & $c,k$ & VOI RB-DP & repair & e-gate & i.i.d.-opt risk$/\alph
 \end{figure*}
 
 % Source: docs/paper4_continuation/rbdp/E2_E3_SCALING_PREMIUM.md section 4 (shared machine; timings pessimistic).
-\begin{table}[!htbp]
+\begin{table}[!htb]
 \centering
 \caption{Synthetic chains. Run time of RB-DP (one CPU thread, shared machine; $\eta=3/4$, $e=1/10$, adaptive mode, $G=401$). $N_w$ is the size of the risk lattice. Left: growth in $T$ at $B=3$. Right: growth in $B$ at $T=32$.}
 \label{tab:scaling}
@@ -728,7 +728,7 @@ $T$ & $B$ & seconds & $T$ & $B$ ($N_w$) & seconds\\
 \end{table}
 
 % Source: REAL_CHAINS.md Phase 8 replay table and Phase 9 replay table.
-\begin{table}[!htbp]
+\begin{table}[!htb]
 \centering
 \caption{Held-out replay on 9{,}525 real windows from 100 promotion datasets ($T=32$, $B=4$, $\alpha=0.1$, $c=0.01$). Mean realised cost with 95\% window-bootstrap interval, paired difference to RB-DP (negative: RB-DP cheaper), and number of datasets on which the exact adaptive risk of the policy designed with the fitted model exceeds $\alpha$. Step-by-step executors matched their exact in-model costs on three datasets over 20{,}000 simulated windows each: P1--P7 with $|z|\le2.16$, P3c, P4c, P5r with $|z|\le1.42$, and P8c with $|z|\le1.91$. Table~\ref{tab:cluster} gives dataset-clustered intervals for the safe baselines.}
 \label{tab:replay}
@@ -755,7 +755,7 @@ P5 i.i.d.-optimal & 13.803 [13.672, 13.939] & & 5\\
 \end{tabular}
 \end{table}
 
-\FloatBarrier
+
 \paragraph{Delay two: summary.} At $d=2$ a label queried at $t-1$ is pending at the decision at $t$: the null has seen it and the learner has not. Lemma~\ref{lem:risk} then fails on learner histories, because the null's information is finer than the learner's. The natural extension carries one risk budget per pending value: a pair $(w^0,w^1)$ when a label is pending and a scalar otherwise, with the hull taken on $[0,1]^2$ (Appendix~\ref{app:delay2}). We built this solver; it matches the certified exact optimum on 166 small cells, but it gives an upper bound only and we have no lattice theorem for it. Its long-horizon study (81 cells: $B\le3$ to $T=100$ and $B=4$ to $T=16$, plus 24 further $B=4$ cells to $T=100$) finds an estimated premium at or below the $d=1$ premium in every cell: zero for $B=1$, zero at $T\ge32$ for $B=2,3$ except $\eta=9/10$, $B=3$ (level at 0.0399). For $B=4$ (24 cells) the premium levels at 0.0331 for $\eta=3/4$ and 0.1229 for $\eta=9/10$, and is zero for $\eta=2/3$. Values past $T=10$ are not certified. Delay $d\ge3$ is not built.
 
 \section{Extended related work}
@@ -771,7 +771,7 @@ P5 i.i.d.-optimal & 13.803 [13.672, 13.939] & & 5\\
 % other entries at citation level. RB-DP column: this paper.
 \paragraph{What RB-DP inherits and what is new.} A risk budget as a state comes from risk-constrained control~\citep{chow2013stochastic} and constrained POMDP planning. Table~\ref{tab:novelty} lists the ingredients of RB-DP, where each comes from, and which are new. The new parts all follow from one modelling choice: cost is taken under a single alternative HMM, while risk is taken over the rectangular class of adaptive nulls. That choice fixes how the budget splits after a label, the split fixes the lattice, and the lattice gives the exact programme and its certificate. Table~\ref{tab:formulations} (Appendix~\ref{app:assumptions}) compares the formulations themselves.
 
-\begin{table}[!h]
+\begin{table}[!t]
 \centering
 \caption{What RB-DP inherits from constrained and chance-constrained POMDP planning, what it changes, and what is new. ``Level'': the constraint value that remains to be spent.}
 \label{tab:novelty}
@@ -794,7 +794,7 @@ Evidence requirements & new & -- & finite automata of the released labels keep t
 \bottomrule
 \end{tabular}
 \end{table}
-\FloatBarrier
+
 
 \section{What the adaptive null covers}
 \label{app:nullscope}
@@ -830,7 +830,7 @@ $9/10$ & 0.0172; 100/0/0 & 0.0509; 0/37/63 & 0.1460; 24/28/49 & 0.2043; 3/37/61\
 \section{Proofs of Lemma~\ref{lem:risk} and Theorem~\ref{thm:reduction}}
 \label{app:proofs}
 
-\paragraph{Proof of Lemma~\ref{lem:risk}.} Backward induction on $t$. Given $h$ and no promotion at $t$, a query produces $Y_t\sim\mathrm{Bernoulli}(p)$ with $p$ chosen by the null as a function of the public history. The null's choices inside the subtrees of $h\cdot0$ and $h\cdot1$ and its choice of $p$ at $h$ are free of one another, because the class is a product over histories. So the supremum of $(1-p)\PP(\text{promote later}\mid h\cdot0)+p\,\PP(\text{promote later}\mid h\cdot1)$ is the supremum over $p\in[0,q]$ of $(1-p)R_\sigma(h\cdot0)+pR_\sigma(h\cdot1)$. This is linear in $p$, so the maximum is at $p=0$ or $p=q$, which is $m$. The learner's coins at $h$ are drawn independently of everything the null controls, so the outer expression is the stated mixture. For the i.i.d.\ null $p=q$ is forced. \hfill$\square$
+\paragraph{Proof of Lemma~\ref{lem:risk}.} Backward induction on $t$. Given $h$ and no promotion at $t$, a query produces $Y_t\sim\mathrm{Bernoulli}(p)$ with $p$ chosen by the null as a function of the public history. The null's choices inside the subtrees of $h\cdot0$ and $h\cdot1$ and its choice of $p$ at $h$ are free of one another, because the class is a product over histories. So the supremum of $(1-p)\PP(\text{promote later}\mid h\cdot0)+p\,\PP(\text{promote later}\mid h\cdot1)$ is the supremum over $p\in[0,q]$ of $(1-p)R_\sigma(h\cdot0)+pR_\sigma(h\cdot1)$. This is linear in $p$, so the maximum is at $p=0$ or $p=q$, which is $m$. The learner's coins at $h$ are drawn independently of everything the null controls, so the outer expression is the stated mixture. For the i.i.d.\ null $p=q$ is forced. \qed
 
 \emph{Assumptions used.} (i) Coins are drawn fresh at each step and are not visible to the null; coins already used are public through the realised actions. (ii) The label convention is $p=\PP(Y_t=1)\in[0,q]$. (iii) At $d=1$ the null knows nothing the learner does not. If the null could see a pre-drawn plan, the recursion of Lemma~\ref{lem:risk} would fail: with $T=2$ and promotion probability $1/2$ after either label, behavioural risk is $1/2$ while a null that sees the plan reaches $5/8$.
 
@@ -838,7 +838,7 @@ $9/10$ & 0.0172; 100/0/0 & 0.0509; 0/37/63 & 0.1460; 24/28/49 & 0.2043; 3/37/61\
 \[
 \E_\nu[M_{t+1}\mid\mathcal F_t]=\pi+(1-\pi)\big[(1-\kappa)R_\sigma(h\cdot\varnothing)+\kappa\big((1-p)R_\sigma(h\cdot0)+pR_\sigma(h\cdot1)\big)\big]\le R_\sigma(h)=M_t,
 \]
-because $(1-p)a+pb\le m(a,b)$ for $p\in[0,q]$ and by Lemma~\ref{lem:risk}. After promotion $M\equiv1$. (b) Let $\nu^\star$ play $p=q$ when $R_\sigma(h\cdot1)\ge R_\sigma(h\cdot0)$ and $p=0$ otherwise. Then the inequality is an equality at every step, and since $M_{T+1}$ is the indicator of promotion, $\PP_{\nu^\star,\sigma}(\text{promotion})=\E[M_{T+1}]=M_1$; with (a), no null does better. (c) Let $N\ge0$ be a supermartingale under every $\nu$ with $N=1$ from promotion on. Fix $\nu\in\Ncaus$ and $t$, and let $\bar\nu$ follow $\nu$ before $t$ and the maximiser $\nu^\star$ of (b) from $t$ on; $\bar\nu\in\Ncaus$ because the class is a product over histories. The laws $\PP_{\nu,\sigma}$ and $\PP_{\bar\nu,\sigma}$ agree on $\mathcal F_t$. Under $\bar\nu$, fresh decision coins, optional stopping on the finite horizon and (b) give $N_t\ge\E_{\bar\nu}[N_{T+1}\mid\mathcal F_t]\ge\E_{\bar\nu}[M_{T+1}\mid\mathcal F_t]=M_t$ almost surely, so $N_t\ge M_t$ holds $\PP_{\nu,\sigma}$-almost surely as well. A gate that promotes at time $\tau$ only when $E_\tau\ge1/\alpha$, with $E$ a nonnegative supermartingale under every $\nu\in\Ncaus$, gives such an $N_t=\min(1,\alpha E_{t\wedge\tau})$, so $\alpha E_t\ge M_t$ before promotion. \hfill$\square$
+because $(1-p)a+pb\le m(a,b)$ for $p\in[0,q]$ and by Lemma~\ref{lem:risk}. After promotion $M\equiv1$. (b) Let $\nu^\star$ play $p=q$ when $R_\sigma(h\cdot1)\ge R_\sigma(h\cdot0)$ and $p=0$ otherwise. Then the inequality is an equality at every step, and since $M_{T+1}$ is the indicator of promotion, $\PP_{\nu^\star,\sigma}(\text{promotion})=\E[M_{T+1}]=M_1$; with (a), no null does better. (c) Let $N\ge0$ be a supermartingale under every $\nu$ with $N=1$ from promotion on. Fix $\nu\in\Ncaus$ and $t$, and let $\bar\nu$ follow $\nu$ before $t$ and the maximiser $\nu^\star$ of (b) from $t$ on; $\bar\nu\in\Ncaus$ because the class is a product over histories. The laws $\PP_{\nu,\sigma}$ and $\PP_{\bar\nu,\sigma}$ agree on $\mathcal F_t$. Under $\bar\nu$, fresh decision coins, optional stopping on the finite horizon and (b) give $N_t\ge\E_{\bar\nu}[N_{T+1}\mid\mathcal F_t]\ge\E_{\bar\nu}[M_{T+1}\mid\mathcal F_t]=M_t$ almost surely, so $N_t\ge M_t$ holds $\PP_{\nu,\sigma}$-almost surely as well. A gate that promotes at time $\tau$ only when $E_\tau\ge1/\alpha$, with $E$ a nonnegative supermartingale under every $\nu\in\Ncaus$, gives such an $N_t=\min(1,\alpha E_{t\wedge\tau})$, so $\alpha E_t\ge M_t$ before promotion. \qed
 
 \paragraph{Proof of Theorem~\ref{thm:reduction}.}
 (a) \emph{Behavioural strategies suffice.} The learner has perfect recall and the null's strategy is a function of the public history only. By Kuhn's theorem~\citep{kuhn1953extensive} every mixed learner strategy has a behavioural strategy inducing the same distribution over public histories and promotion times against every null; cost and risk are functions of that distribution.
@@ -855,7 +855,7 @@ and its risk-to-go is $\pi+(1-\pi)[(1-\kappa)w_\varnothing+\kappa\,m(w_0,w_1)]$.
 
 (e) \emph{Concavity in $\beta$.} For a fixed continuation strategy the cost is linear in the initial state distribution and the feasible set does not depend on $\beta$; an infimum of linear functions is concave.
 
-The infimum in the definition of $W_X$ is attained (finite tree, compact control sets; the hull is the closed lower convex envelope), and the post-promotion cost $P$ is concave in $\beta$. Steps (b)--(c) carry the threshold-state recursion of~\citet{chow2013stochastic} to partial observability, a label budget, private randomisation and a one-round delay. \hfill$\square$
+The infimum in the definition of $W_X$ is attained (finite tree, compact control sets; the hull is the closed lower convex envelope), and the post-promotion cost $P$ is concave in $\beta$. Steps (b)--(c) carry the threshold-state recursion of~\citet{chow2013stochastic} to partial observability, a label budget, private randomisation and a one-round delay. \qed
 
 \section{Proof of Theorem~\ref{thm:lattice} and Corollary~\ref{cor:finite}}
 \label{app:lattice}
@@ -872,19 +872,54 @@ Induction backward on $t$, for all $\beta$ and $n$ at once, on the hypothesis th
 
 (v) \emph{Degenerate cases.} \emph{Equal slopes.} If $h_0$ and $h_1$ have pieces of equal slope, their order in the merge is arbitrary and they form one piece of $F$ whose length is the sum, so the breakpoints of $F$ are a subset of the corner values and (ii) is unchanged. Flat pieces of $g_y$ are pieces like any other, with endpoints in $L_{n-1}$. \emph{Non-unique minimisers.} For fixed $w'$ the minimisers of $\phi$ form an interval; its left end $w_0^*(w')$ is obtained by merging tied pieces of $h_1$ before those of $h_0$. Along the staircase one coordinate is fixed on each piece, at some $v\in L_{n-1}$; this includes $w_1$ pinned at 1. Step (iii) needs only this: by convexity of $\phi$ the constrained minimum is $F(w')$ if $w_0^*(w')\le w'$ and $\phi(w')$ otherwise, and an axis-parallel piece meets the diagonal at most once. \emph{Hull.} The only discontinuity of $f$ is at $w'=1\in L_n$, where $P$ may lower it; every other vertex of $\tilde g$ is the endpoint 0 or a convex kink of $C_N$ or $C_Q$, by the argument of (iv).
 
-(vi) \emph{The lattice.} $L_n\subseteq[0,1]$, and $L_{n-1}\subseteq L_n$ by taking $x=y$. If $L_{n-1}\subseteq b^{-(n-1)}\mathbb{Z}$, then $(1-q)x+qy=((b-a)x+ay)/b\in b^{-n}\mathbb{Z}$. For $q=1/2$, $(x+y)/2$ with $x=i/2^{n-1}$, $y=j/2^{n-1}$ takes every value $k/2^n$, so $L_n=D_n$. \hfill$\square$
+(vi) \emph{The lattice.} $L_n\subseteq[0,1]$, and $L_{n-1}\subseteq L_n$ by taking $x=y$. If $L_{n-1}\subseteq b^{-(n-1)}\mathbb{Z}$, then $(1-q)x+qy=((b-a)x+ay)/b\in b^{-n}\mathbb{Z}$. For $q=1/2$, $(x+y)/2$ with $x=i/2^{n-1}$, $y=j/2^{n-1}$ takes every value $k/2^n$, so $L_n=D_n$. \qed
 
 \paragraph{Number of hidden regimes.}
 \label{app:kstate}
 With $K$ regimes, $\beta$ is a point of the simplex and $\pos(\beta)=\sum_s\beta_se_s$. Lemma~\ref{lem:risk} and the risk side of every step above involve only the null. Step (b) of the proof of Theorem~\ref{thm:reduction} uses that the forward filter is a sufficient statistic for the alternative law, step (e) that cost is linear in the initial distribution, and the lattice induction treats $\PP(y\mid\beta)\,W(t+1,\beta_y,n-1,\cdot)$ as a nonnegative multiple of a function of $w$. None of these depends on $K$. Corollary~\ref{cor:sandwich} also holds with piecewise-linear interpolation on a triangulation of the simplex, since a concave function lies above that interpolant. Table~\ref{tab:kstate} gives the relative premium for $K=3$ and $K=4$.
 
 % Source: docs/paper4_continuation/rbdp/results/review/check_kstate*_results.json, check_qcap_results.json (scripts/paper4_continuation/rbdp/review/check_kstate.py, check_qcap.py).
+\begin{table}[!t]
+\centering
+\caption{Synthetic chains. Relative premium $\rhoG(T)$ for alternatives with $K=3$ and $K=4$ hidden regimes (Section~\ref{sec:e3}): cyclic chains that advance one regime with probability $\eta$ and otherwise stay, challenger win probabilities $(0.1,0.5,0.9)$ for $K=3$ and $(0.1,0.35,0.65,0.9)$ for $K=4$, uniform prior, $\alpha=1/10$, $c=k=0$, $d=1$. Solved exactly on the reachable beliefs; -- means not run. The 21 cells at $T\in\{4,12\}$ are in the result files. $\Gamma$: absolute premium at the row's largest horizon, in units of one round's loss. Last column: largest worst-case adaptive risk of the i.i.d.-optimal policy over the row, in units of $\alpha$; RB-DP's is $\alpha$ in every cell.}
+\label{tab:kstate}
+\small
+\begin{tabular}{cccccccccccccc}
+\toprule
+$K$ & $\eta$ & $B$ & $T=8$ & 16 & 20 & 24 & 32 & 48 & 64 & 100 & $\Gamma$ & i.i.d.\ risk$/\alpha$\\
+\midrule
+3 & $2/3$ & 1 & 0.3500 & 0.3335 & -- & 0.3333 & 0.3333 & 0.3333 & 0.3333 & 0.3333 & 0.0053 & 2\\
+3 & $2/3$ & 2 & 0.1990 & 0.1628 & -- & 0.1624 & 0.1624 & 0.1624 & 0.1624 & -- & 0.0045 & 4\\
+3 & $2/3$ & 3 & 0.1416 & 0.1260 & -- & 0.1266 & 0.1266 & 0.1266 & -- & -- & 0.0050 & 4\\
+3 & $2/3$ & 4 & 0.1427 & 0.0912 & 0.0883 & -- & -- & -- & -- & -- & 0.0045 & 4\\
+3 & $3/4$ & 1 & 0.2394 & 0.2372 & -- & 0.2373 & 0.2373 & 0.2373 & 0.2373 & 0.2373 & 0.0071 & 2\\
+3 & $3/4$ & 2 & 0.1690 & 0.1392 & -- & 0.1348 & 0.1346 & 0.1346 & 0.1346 & -- & 0.0071 & 2\\
+3 & $3/4$ & 3 & 0.1318 & 0.0982 & -- & 0.0965 & 0.0951 & 0.0940 & -- & -- & 0.0071 & 4\\
+3 & $3/4$ & 4 & 0.1030 & 0.1023 & 0.0754 & -- & -- & -- & -- & -- & 0.0065 & 4\\
+3 & $9/10$ & 1 & 0.1212 & 0.1282 & -- & 0.1119 & 0.1111 & 0.1102 & 0.1102 & 0.1102 & 0.0095 & 2\\
+3 & $9/10$ & 2 & 0.1937 & 0.1791 & -- & 0.1176 & 0.0788 & 0.0593 & 0.0585 & 0.0583 & 0.0095 & 2\\
+3 & $9/10$ & 3 & 0.1954 & 0.3473 & -- & 0.2940 & 0.2563 & 0.1938 & 0.1615 & -- & 0.0430 & 4\\
+3 & $9/10$ & 4 & 0.3182 & 0.4372 & 0.4075 & -- & -- & -- & -- & -- & 0.1451 & 4\\
+\midrule
+4 & $2/3$ & 1 & 0.1254 & 0.1586 & -- & 0.1528 & 0.1529 & -- & -- & -- & 0.0046 & 2\\
+4 & $2/3$ & 2 & 0.0891 & 0.0961 & -- & 0.0863 & 0.0838 & -- & -- & -- & 0.0046 & 4\\
+4 & $2/3$ & 3 & 0.2096 & 0.0859 & -- & 0.0620 & 0.0611 & -- & -- & -- & 0.0047 & 4\\
+4 & $3/4$ & 1 & 0.1801 & 0.1585 & -- & 0.1582 & 0.1567 & -- & -- & -- & 0.0061 & 2\\
+4 & $3/4$ & 2 & 0.1664 & 0.0948 & -- & 0.0915 & 0.0868 & -- & -- & -- & 0.0060 & 4\\
+4 & $3/4$ & 3 & 0.2380 & 0.1376 & -- & 0.0861 & 0.0641 & -- & -- & -- & 0.0061 & 4\\
+4 & $9/10$ & 1 & 0.2452 & 0.1226 & -- & 0.0898 & 0.0836 & -- & -- & -- & 0.0077 & 2\\
+4 & $9/10$ & 2 & 0.3148 & 0.2243 & -- & 0.1950 & 0.1527 & -- & -- & -- & 0.0260 & 4\\
+4 & $9/10$ & 3 & 0.2783 & 0.3286 & -- & 0.2712 & 0.2332 & -- & -- & -- & 0.0576 & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \paragraph{Numerical checks.} We checked Theorems~\ref{thm:reduction} and~\ref{thm:lattice} on random cells against an LP over the learner's full sequence-form tree, which has no belief or risk-budget state; the adaptive null enters it as the sequence-form dual of a null that plays $p\in\{0,q\}$ at each query node. The risk-budget value is computed in exact rationals at exact beliefs, and every hull vertex and every cell between consecutive lattice points is tested. With $q=1/2$ and three or four regimes (70 cells, $T\le6$, $B\le3$, 17 with a positive premium) the two agree to $1.3\times10^{-15}$ under both nulls and none of 10{,}540 value rows has a breakpoint off $D_n$. With two to four regimes and $q\in\{1/3,2/5,1/2,3/5,2/3,3/4\}$ (200 cells, $T\le5$, $B\le3$, 42 with a positive premium) they agree to $1.8\times10^{-15}$; none of 13{,}020 value rows has a breakpoint outside $L_n$ and all 151{,}590 chord tests pass.
 
 \paragraph{Tightness.} % Source: results/lattice_vertex_census_v1.json (scripts/.../review/lattice_vertex_census.py).
 On 80 random exact cells ($T\le7$, $B\le3$, adaptive null) the hull vertices of $W_{\mathrm{causal}}(t,\beta,n,\cdot)$ sit at every dyadic level up to $n$: for $n=1,2,3$ there are 57, 7 and 2 vertices whose denominator is exactly $2^n$, so the lattice $L_n=D_n$ cannot be replaced by $D_{n-1}$ for the whole class.
 
-\paragraph{Deterministic strategies.} A deterministic strategy has adaptive risk in $L_B$. At $\alpha=1/10$ the best one loses all of RB-DP's value of information for $B\le3$, and 7--90\% of it for $B=4,5,6$ (Table~\ref{tab:derand}). Let $\sigma$ be deterministic, so $\pi,\kappa\in\{0,1\}$ at every history. By Lemma~\ref{lem:risk}, $R_\sigma(h)$ is 1 if $\sigma$ promotes at $h$, $R_\sigma(h\cdot\varnothing)$ if it neither promotes nor queries, and $m(R_\sigma(h\cdot0),R_\sigma(h\cdot1))$ if it queries; after $T$ it is 0. By backward induction $R_\sigma(h)\in L_{n(h)}$: the first two cases stay in $L_n$, and in the third the two successors lie in $L_{n-1}$, so $m$ returns either $R_\sigma(h\cdot0)\in L_{n-1}\subseteq L_n$ or $(1-q)R_\sigma(h\cdot0)+qR_\sigma(h\cdot1)\in L_n$. The same holds for the i.i.d.\ null. For $q=1/2$ the smallest positive point of $D_B$ is $2^{-B}$, so a deterministic strategy with risk at most $\alpha<2^{-B}$ has risk 0. Every pre-promotion history has positive probability under the null that plays $p=q$, so such a strategy never promotes. \hfill$\square$
+\paragraph{Deterministic strategies.} A deterministic strategy has adaptive risk in $L_B$. At $\alpha=1/10$ the best one loses all of RB-DP's value of information for $B\le3$, and 7--90\% of it for $B=4,5,6$ (Table~\ref{tab:derand}). Let $\sigma$ be deterministic, so $\pi,\kappa\in\{0,1\}$ at every history. By Lemma~\ref{lem:risk}, $R_\sigma(h)$ is 1 if $\sigma$ promotes at $h$, $R_\sigma(h\cdot\varnothing)$ if it neither promotes nor queries, and $m(R_\sigma(h\cdot0),R_\sigma(h\cdot1))$ if it queries; after $T$ it is 0. By backward induction $R_\sigma(h)\in L_{n(h)}$: the first two cases stay in $L_n$, and in the third the two successors lie in $L_{n-1}$, so $m$ returns either $R_\sigma(h\cdot0)\in L_{n-1}\subseteq L_n$ or $(1-q)R_\sigma(h\cdot0)+qR_\sigma(h\cdot1)\in L_n$. The same holds for the i.i.d.\ null. For $q=1/2$ the smallest positive point of $D_B$ is $2^{-B}$, so a deterministic strategy with risk at most $\alpha<2^{-B}$ has risk 0. Every pre-promotion history has positive probability under the null that plays $p=q$, so such a strategy never promotes. \qed
 
 % Source: docs/paper4_continuation/rbdp/results/derandomise_v1.jsonl (scripts/paper4_continuation/rbdp/kstate/run_derandomise.py; rbdp_kstate.solve_det).
 Table~\ref{tab:derand} measures the cost of derandomising. Both values are solved on the exact reachable beliefs; the deterministic programme is that of Theorem~\ref{thm:reduction} without the hull, so that no budget is split by a coin, on the grid $\{j/N\}$, which contains $D_B$.
@@ -905,11 +940,11 @@ $\eta$ & $B=1$ & $B=2$ & $B=3$ & $B=4$ & $B=5$ & $B=6$ & $B=4$ & $B=4$\\
 \end{tabular}
 \end{table}
 
-\paragraph{Proof of Corollary~\ref{cor:finite}.} Here $q=1/2$. By Theorem~\ref{thm:lattice} it suffices that optimal controls can be taken on the grid when $w'$ is on it. Hull vertices are in $D_n$, which is contained in the grid because $2^B$ divides $N$. For $w'=j/N$ the sum $s=2w'$ is a multiple of $1/N$. A staircase minimiser for $s$ has one coordinate at a corner value in $D_{n-1}$, which is on the grid, so the other coordinate, $s$ minus it, is on the grid too. In the capped case $w_0=w_1=w'$ is on the grid. \hfill$\square$
+\paragraph{Proof of Corollary~\ref{cor:finite}.} Here $q=1/2$. By Theorem~\ref{thm:lattice} it suffices that optimal controls can be taken on the grid when $w'$ is on it. Hull vertices are in $D_n$, which is contained in the grid because $2^B$ divides $N$. For $w'=j/N$ the sum $s=2w'$ is a multiple of $1/N$. A staircase minimiser for $s$ has one coordinate at a corner value in $D_{n-1}$, which is on the grid, so the other coordinate, $s$ minus it, is on the grid too. In the capped case $w_0=w_1=w'$ is on the grid. \qed
 
 \paragraph{Rational cap.} For $q=a/b$ the same holds for the values of $W_X$ when $b^B$ divides $N$: the restricted $C_Q$ is no smaller than the true one and equals it at its breakpoints, which lie in $L_n$, so the hull is unchanged (as in part (d) of the detailed statement of Theorem~\ref{thm:evmain}, Appendix~\ref{app:evlattice}).
 
-\paragraph{Proof of Corollary~\ref{cor:sandwich} (lower bound).} Interpolated rows are convex combinations, at the same $n$, of convex nonincreasing functions of $w$ with breakpoints in $L_n$, so Theorem~\ref{thm:lattice} and Corollary~\ref{cor:finite} apply to the interpolated programme, which the $w$ grid therefore solves exactly. $W$ is concave in $\beta$ and the belief grid contains the vertices of the simplex, so each interpolated row lies below the true one and, by monotonicity of the Bellman operator, $L\le V^\star_X$. The post-promotion value $P$ is itself computed on the belief grid; let $I$ denote barycentric belief interpolation. For any concave exact continuation row $J$, grid values $\widehat J\le J$ give $I\widehat J\le IJ\le J$. Applying this by backward induction in the post-promotion belief programme (exact terminal value; continuation values concave as infima of fixed-policy linear costs; monotone Bellman operator) gives $\widehat P\le P$, and the same induction for $W_X$, started at zero with $\widehat P$ in the promotion branch, gives $L\le V^\star_X$. The upper bound holds because $U$ is the exact cost of a policy whose exact risk is at most $\alpha$. Both are evaluated in double precision; in the checks of Appendix~\ref{app:stress} the computed risk exceeds $\alpha$ by at most $3\times10^{-17}$, and mixing at the root with never promoting removes any such excess at a cost change of the same order. The evaluation is memoised on $(t,n,w,\beta)$ with exact $\beta$, which is a function of the query times and labels, so it visits at most $(B+1)(N+1)\sum_{t\le T}\sum_{k\le\min(B,t-1)}\binom{t-1}{k}2^k$ nodes: polynomial in $T$ for fixed $B$. \hfill$\square$
+\paragraph{Proof of Corollary~\ref{cor:sandwich} (lower bound).} Interpolated rows are convex combinations, at the same $n$, of convex nonincreasing functions of $w$ with breakpoints in $L_n$, so Theorem~\ref{thm:lattice} and Corollary~\ref{cor:finite} apply to the interpolated programme, which the $w$ grid therefore solves exactly. $W$ is concave in $\beta$ and the belief grid contains the vertices of the simplex, so each interpolated row lies below the true one and, by monotonicity of the Bellman operator, $L\le V^\star_X$. The post-promotion value $P$ is itself computed on the belief grid; let $I$ denote barycentric belief interpolation. For any concave exact continuation row $J$, grid values $\widehat J\le J$ give $I\widehat J\le IJ\le J$. Applying this by backward induction in the post-promotion belief programme (exact terminal value; continuation values concave as infima of fixed-policy linear costs; monotone Bellman operator) gives $\widehat P\le P$, and the same induction for $W_X$, started at zero with $\widehat P$ in the promotion branch, gives $L\le V^\star_X$. The upper bound holds because $U$ is the exact cost of a policy whose exact risk is at most $\alpha$. Both are evaluated in double precision; in the checks of Appendix~\ref{app:stress} the computed risk exceeds $\alpha$ by at most $3\times10^{-17}$, and mixing at the root with never promoting removes any such excess at a cost change of the same order. The evaluation is memoised on $(t,n,w,\beta)$ with exact $\beta$, which is a function of the query times and labels, so it visits at most $(B+1)(N+1)\sum_{t\le T}\sum_{k\le\min(B,t-1)}\binom{t-1}{k}2^k$ nodes: polynomial in $T$ for fixed $B$. \qed
 
 \paragraph{Lattice size for a general cap.} For $q=a/b$ in lowest terms, $L_n\subseteq\{k/b^n\}$ and $q^n=a^n/b^n\in L_n$ (take $y=q^{n-1}\in L_{n-1}$ and $x=0$), so the coarsest uniform grid that contains $L_B$ has step $b^{-B}$. Since $W_X(t,\beta,n,\cdot)$ is piecewise linear with breakpoints in $L_n$, its values on $L_n$ determine it exactly, so the finite representation has $|L_n|\le\min(b^n+1,|L_{n-1}|^2)$ points. For $q\in\{1/3,2/3\}$, $L_n=\{k/3^n\}$; for other caps $L_n$ is a proper subset, e.g.\ $|L_4|=308$ against $626$ grid points for $q\in\{2/5,3/5\}$ and $|L_4|=172$ against $257$ for $q=3/4$. Corollary~\ref{cor:finite} restricts controls to a uniform grid and is stated for $q=1/2$, where $L_n=D_n$ is itself uniform; all our experiments use $q=1/2$.
 
@@ -1060,40 +1095,7 @@ $B$ & $T=6$ & 8 & 12 & 16 & 24 & 32 & 64 & 100\\
 \FloatBarrier
 
 % Source: docs/paper4_continuation/rbdp/results/kstate_premium_v{1,2,3}.jsonl; rows from scripts/paper4_continuation/rbdp/kstate/make_kstate_table.py.
-\begin{table}[!htbp]
-\centering
-\caption{Synthetic chains. Relative premium $\rhoG(T)$ for alternatives with $K=3$ and $K=4$ hidden regimes (Section~\ref{sec:e3}): cyclic chains that advance one regime with probability $\eta$ and otherwise stay, challenger win probabilities $(0.1,0.5,0.9)$ for $K=3$ and $(0.1,0.35,0.65,0.9)$ for $K=4$, uniform prior, $\alpha=1/10$, $c=k=0$, $d=1$. Solved exactly on the reachable beliefs; -- means not run. The 21 cells at $T\in\{4,12\}$ are in the result files. $\Gamma$: absolute premium at the row's largest horizon, in units of one round's loss. Last column: largest worst-case adaptive risk of the i.i.d.-optimal policy over the row, in units of $\alpha$; RB-DP's is $\alpha$ in every cell.}
-\label{tab:kstate}
-\small
-\begin{tabular}{cccccccccccccc}
-\toprule
-$K$ & $\eta$ & $B$ & $T=8$ & 16 & 20 & 24 & 32 & 48 & 64 & 100 & $\Gamma$ & i.i.d.\ risk$/\alpha$\\
-\midrule
-3 & $2/3$ & 1 & 0.3500 & 0.3335 & -- & 0.3333 & 0.3333 & 0.3333 & 0.3333 & 0.3333 & 0.0053 & 2\\
-3 & $2/3$ & 2 & 0.1990 & 0.1628 & -- & 0.1624 & 0.1624 & 0.1624 & 0.1624 & -- & 0.0045 & 4\\
-3 & $2/3$ & 3 & 0.1416 & 0.1260 & -- & 0.1266 & 0.1266 & 0.1266 & -- & -- & 0.0050 & 4\\
-3 & $2/3$ & 4 & 0.1427 & 0.0912 & 0.0883 & -- & -- & -- & -- & -- & 0.0045 & 4\\
-3 & $3/4$ & 1 & 0.2394 & 0.2372 & -- & 0.2373 & 0.2373 & 0.2373 & 0.2373 & 0.2373 & 0.0071 & 2\\
-3 & $3/4$ & 2 & 0.1690 & 0.1392 & -- & 0.1348 & 0.1346 & 0.1346 & 0.1346 & -- & 0.0071 & 2\\
-3 & $3/4$ & 3 & 0.1318 & 0.0982 & -- & 0.0965 & 0.0951 & 0.0940 & -- & -- & 0.0071 & 4\\
-3 & $3/4$ & 4 & 0.1030 & 0.1023 & 0.0754 & -- & -- & -- & -- & -- & 0.0065 & 4\\
-3 & $9/10$ & 1 & 0.1212 & 0.1282 & -- & 0.1119 & 0.1111 & 0.1102 & 0.1102 & 0.1102 & 0.0095 & 2\\
-3 & $9/10$ & 2 & 0.1937 & 0.1791 & -- & 0.1176 & 0.0788 & 0.0593 & 0.0585 & 0.0583 & 0.0095 & 2\\
-3 & $9/10$ & 3 & 0.1954 & 0.3473 & -- & 0.2940 & 0.2563 & 0.1938 & 0.1615 & -- & 0.0430 & 4\\
-3 & $9/10$ & 4 & 0.3182 & 0.4372 & 0.4075 & -- & -- & -- & -- & -- & 0.1451 & 4\\
-\midrule
-4 & $2/3$ & 1 & 0.1254 & 0.1586 & -- & 0.1528 & 0.1529 & -- & -- & -- & 0.0046 & 2\\
-4 & $2/3$ & 2 & 0.0891 & 0.0961 & -- & 0.0863 & 0.0838 & -- & -- & -- & 0.0046 & 4\\
-4 & $2/3$ & 3 & 0.2096 & 0.0859 & -- & 0.0620 & 0.0611 & -- & -- & -- & 0.0047 & 4\\
-4 & $3/4$ & 1 & 0.1801 & 0.1585 & -- & 0.1582 & 0.1567 & -- & -- & -- & 0.0061 & 2\\
-4 & $3/4$ & 2 & 0.1664 & 0.0948 & -- & 0.0915 & 0.0868 & -- & -- & -- & 0.0060 & 4\\
-4 & $3/4$ & 3 & 0.2380 & 0.1376 & -- & 0.0861 & 0.0641 & -- & -- & -- & 0.0061 & 4\\
-4 & $9/10$ & 1 & 0.2452 & 0.1226 & -- & 0.0898 & 0.0836 & -- & -- & -- & 0.0077 & 2\\
-4 & $9/10$ & 2 & 0.3148 & 0.2243 & -- & 0.1950 & 0.1527 & -- & -- & -- & 0.0260 & 4\\
-4 & $9/10$ & 3 & 0.2783 & 0.3286 & -- & 0.2712 & 0.2332 & -- & -- & -- & 0.0576 & 4\\
-\bottomrule
-\end{tabular}
-\end{table}
+
 \FloatBarrier
 
 \section{Full baseline table}
@@ -1102,6 +1104,7 @@ $K$ & $\eta$ & $B$ & $T=8$ & 16 & 20 & 24 & 32 & 48 & 64 & 100 & $\Gamma$ & i.i.
 \paragraph{How each baseline was run.} Table~\ref{tab:specs} lists the settings. Every policy is a rule for querying and for the first promotion, sees a label one round after querying it, and uses RB-DP's controller after promotion, so differences come from the gate and the query rule. All searches use the fitted model only; no held-out outcome enters.
 
 % Source: scripts/paper4_continuation/rbdp/{iid_failure/iidlib.py, iid_failure/runner.py, real_data/run_phase9.py, real_data/run_phase11_msprt.py, baselines/betting_gate.py, phase13/comparators.py}.
+\needspace{14\baselineskip}
 {\footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
@@ -1137,6 +1140,7 @@ RB-DP (P7) & belief, labels left, risk budget & optimised & adaptive-null progra
 On 40 cells (Table~\ref{tab:e4}) we compare RB-DP with two causal-safe alternatives at $\alpha=1/10$: the i.i.d.-optimal policy repaired by mixing with never-promote, and a stake-1 e-process gate with threshold $\theta\in\{2,4,8\}$, safe by Ville's inequality~\citep{ville1939etude,ramdas2023gametheoretic}. No safe baseline beats RB-DP. On anti-persistent chains the repair captures 0.47 to 0.68 of RB-DP's value of information and the e-process gate 0.74 to 0.96; with $c=1/100$, $k=1/20$ the order flips (0.89 to 0.92 and 0.72 to 0.80). The unrepaired i.i.d.\ policy has more value of information than RB-DP but is unsafe ($2\alpha$ to $4\alpha$ without costs, $1.33\alpha$ with them).
 
 % Source: docs/paper4_continuation/rbdp/E1_E4_VALIDATION_BASELINES.md E4 table. Rows with zero VOI (asym(1/4,3/4)) omitted.
+\needspace{14\baselineskip}
 \begin{longtable}{rlrcrrrrr}
 \caption{Synthetic chains. All E4 cells with nonzero value of information ($\alpha=1/10$, $e=1/10$, prior $1/2$, $d=1$). Shares are of RB-DP's VOI. The e-gate risk is the Ville bound; $T=8$ RB-DP values equal the certified exact causal VOI to five digits.}\\
 \toprule
@@ -1347,7 +1351,7 @@ Best & 134 / 394 & 1.000 & 13.828 & $-0.029$ [$-0.080$, 0.020]\\
 \end{tabular}
 \end{table}
 
-\paragraph{Longer horizons.} Table~\ref{tab:sota64} repeats the replay at $T\in\{64,128\}$ and $B\in\{6,8\}$ with the same protocol and the sparse solver. RB-DP's mean cost is lower in 36 of the 40 comparisons; the exceptions, all at $B=8$, $\alpha=0.05$ and with intervals covering zero, are against CR ($T=64$ and $128$), WSR and the best of all ($T=128$). RB-DP is significantly cheaper than HZ in all eight configurations, than CR and SMT in five each, and than WSR in three. Every policy has exact adaptive risk at most $\alpha$. The $B=8$ runs were capped by run time, so they cover the first datasets of a fixed list. For $T=128$, $B=8$ these are mostly exchange-rate series; the coverage of each cell is listed in Table~\ref{tab:sota64}, and the fitted-model analysis uses all complete datasets.
+\paragraph{Longer horizons.} Table~\ref{tab:sota64} repeats the replay at $T\in\{64,128\}$ and $B\in\{6,8\}$ with the same protocol and the sparse solver. RB-DP's mean cost is lower in 36 of the 40 comparisons; the exceptions, all at $B=8$, $\alpha=0.05$ and with intervals covering zero, are against CR ($T=64$ and $128$), WSR and the best ($T=128$). RB-DP is significantly cheaper than HZ in all eight configurations, than CR and SMT in five each, and than WSR in three. Every policy has exact adaptive risk at most $\alpha$. The $B=8$ runs were capped by run time, so they cover the first datasets of a fixed list. For $T=128$, $B=8$ these are mostly exchange-rate series; the coverage of each cell is listed in Table~\ref{tab:sota64}, and the fitted-model analysis uses all complete datasets.
 
 \begin{table*}[!htbp]
 \centering
@@ -1380,7 +1384,7 @@ $T$ & $B$ & $\alpha$ & datasets & RB-DP cost & HZ & CR & WSR & SMT & Best\\
 \end{table*}
 
 % Source: docs/paper4_continuation/rbdp/results/phase13/primary_stats.json (scripts/paper4_continuation/rbdp/phase13/primary_stats.py).
-\paragraph{Primary and pooled comparison.} The headline configuration of the horizon sweep is $T=128$, $B=6$, $\alpha=0.1$, where RB-DP is compared with the best fit-selected comparator; the pooled test over all eight longer-horizon configurations below involves no choice of configuration. With 10{,}000 dataset-clustered paired bootstrap draws, the difference is $-0.587$ $[-1.191,-0.066]$, a relative difference of $-1.09\%$ $[-2.20\%,-0.13\%]$ ($p=0.026$). Tables~\ref{tab:main_contemporary} and~\ref{tab:sota64} print $[-1.195,-0.098]$ for the same difference, from the 2{,}000-draw bootstrap used for every table cell. Over the eight configurations of Table~\ref{tab:sota64}, the point estimate against the best of all favours RB-DP in seven. A single test that pools them, resampling datasets so that a dataset's windows in every configuration move together, gives a relative difference of $-0.44\%$ $[-0.82\%,-0.13\%]$ ($p=0.004$). Measured against the value of information, as the premium is: never promoting costs 71.341 per window at $T=128$, $B=6$, $\alpha=0.1$, so RB-DP saves 18.260, which is 3.3\% more than the best fit-selected comparator and 7.5\%, 14.0\%, 2.1\% and 3.9\% more than HZ, CR, WSR and SMT. On the same windows the held-out contrast $\hGam$, RB-DP minus the unrepaired i.i.d.-optimal gate, is 0.023 per window (95\% interval $-0.15$ to $0.20$), against $\hDel=0.587$, the gain over the best comparator.
+\paragraph{Primary and pooled comparison.} The headline configuration of the horizon sweep is $T=128$, $B=6$, $\alpha=0.1$, where RB-DP is compared with the best fit-selected comparator; the pooled test over all eight longer-horizon configurations below involves no choice of configuration. With 10{,}000 dataset-clustered paired bootstrap draws, the difference is $-0.587$ $[-1.191,-0.066]$, a relative difference of $-1.09\%$ $[-2.20\%,-0.13\%]$ ($p=0.026$). Tables~\ref{tab:main_contemporary} and~\ref{tab:sota64} print $[-1.195,-0.098]$ for the same difference, from the 2{,}000-draw bootstrap used for every table cell. Over the eight configurations of Table~\ref{tab:sota64}, the point estimate against the best favours RB-DP in seven. A single test that pools them, resampling datasets so that a dataset's windows in every configuration move together, gives a relative difference of $-0.44\%$ $[-0.82\%,-0.13\%]$ ($p=0.004$). Measured against the value of information, as the premium is: never promoting costs 71.341 per window at $T=128$, $B=6$, $\alpha=0.1$, so RB-DP saves 18.260, which is 3.3\% more than the best fit-selected comparator and 7.5\%, 14.0\%, 2.1\% and 3.9\% more than HZ, CR, WSR and SMT. On the same windows the held-out contrast $\hGam$, RB-DP minus the unrepaired i.i.d.-optimal gate, is 0.023 per window (95\% interval $-0.15$ to $0.20$), against $\hDel=0.587$, the gain over the best comparator.
 
 \paragraph{Clustering by source family.} Datasets from one source family (for example the FOREX or the screening series) can share structure. Resampling the 17 families, with all of a family's datasets and windows moving together, leaves the headline difference at $-1.09\%$ $[-5.59\%,-0.32\%]$ ($T=128$, $B=6$, $\alpha=0.1$) and $-0.71\%$ $[-3.59\%,-0.21\%]$ at $\alpha=0.05$, and gives $-0.48\%$ $[-2.10\%,-0.07\%]$ at $(T,B,\alpha)=(64,8,0.1)$. The pooled difference over the eight configurations is $-0.44\%$ $[-2.50\%,-0.11\%]$ ($p=0.0002$).
 
@@ -1399,7 +1403,7 @@ HZ & 31.0\% & 83.0\% & 17.89 & 0.91\\
 CR & 29.1\% & 82.4\% & 16.96 & 0.95\\
 WSR & 32.2\% & 85.1\% & 18.83 & 0.94\\
 SMT & 32.1\% & 83.8\% & 18.49 & 0.91\\
-Best of all & 32.3\% & 83.7\% & 18.72 & 1.05\\
+Best & 32.3\% & 83.7\% & 18.72 & 1.05\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1531,7 +1535,7 @@ HZ & 2.18 & 0.300 & 8.4\\
 CR & 1.96 & 0.290 & 7.3\\
 WSR & 2.18 & 0.313 & 8.9\\
 SMT & 2.01 & 0.307 & 9.1\\
-Best fit-selected & 2.00 & 0.316 & 9.4\\
+Best & 2.00 & 0.316 & 9.4\\
 RB-DP & 2.35 & 0.330 & 11.3\\
 \bottomrule
 \end{tabular}
