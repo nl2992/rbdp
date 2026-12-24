@@ -249,10 +249,11 @@ Let $q=1/2$, $e<1/2$ and $\alpha>0$.
 \item ($B=2$, $\alpha\le 1/2$, $c=k=0$.) For $d=1$, $\lim_T\rhoG(T)=(1-r)/(3+r)$; for odd $d$, $\liminf_T\rhoG(T)\ge(1-r)/(2(3+r))$.
 \item ($B\le 6$, $c=k=0$, $\alpha=1/10$, $r\in(1/200,1/100)$, $g\in(2/5,1/2)$.) $\rhoG(T)\ge 0.10$ for every $T\ge 20$; the bounds for $B=3,4,5,6$ are $19/101$, $13/84$, $40/303$ and $13/118$ (computer-assisted: exact rational arithmetic).
 \item (Any fixed $B\ge 1$, $c=k=0$, $\alpha=1/10$, $2/5<g<1/2$, $0<r<1/[16(B+2)(6B^3+3B+2)]$.) $\rhoG(T)\ge 3/[8(B+2)]$ for every $T\ge 3B$.
+\item ($B=3$, $\alpha\le1/2$, $c=k=0$.) Let $r^\ast(g)$ be the positive root of $gr^2+(1+g)r=1$. For $0<r\le r^\ast(g)$, $\lim_T\rhoG(T)=(1-r)/(2(2+r))$, which does not depend on $\alpha$ or $e$. For $r^\ast(g)\le r\le r_A(g)$ and $\alpha\le1/4$, with $r_A(g)$ the positive root of $(2+g)r^2+(1+g)r=3$, $\lim_T\rhoG(T)=gr/(3+gr)$.
 \end{enumerate}
 \end{theorem}
 
-Part 4's region shrinks as $B^{-4}$. Outside these regions RB-DP traces the premium numerically (Section~\ref{sec:e3}). Appendix~\ref{app:evidence} bounds the cost of waiting for a challenger win (Theorem~\ref{thm:evidence}). The price in part 1 is the cost of covering every constant win probability $p\le q$ when the one label arrives; the history-dependent component takes over as labels are added, and from $B=3$ on it accounts for 76 to 100\% of $\Gamma$ in all six cells of the composite split (Table~\ref{tab:composite}).
+Part 4's region shrinks as $B^{-4}$; part 5 covers fixed, moderate dependence at $B=3$: at $e=1/10$, $r^\ast=0.509$ and $r_A=0.800$, so $\eta=2/3$ ($r=1/3$) and $\eta=3/4$ ($r=1/2$) fall in the first range, with limits $1/7$ and $1/10$ (proof in Appendix~\ref{app:structure}). Outside these regions RB-DP traces the premium numerically (Section~\ref{sec:e3}). Appendix~\ref{app:evidence} bounds the cost of waiting for a challenger win (Theorem~\ref{thm:evidence}). The price in part 1 is the cost of covering every constant win probability $p\le q$ when the one label arrives; the history-dependent component takes over as labels are added, and from $B=3$ on it accounts for 76 to 100\% of $\Gamma$ in all six cells of the composite split (Table~\ref{tab:composite}).
 
 %=====================================================================
 \subsection{Computational validation and the premium at scale}
