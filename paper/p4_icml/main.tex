@@ -379,26 +379,28 @@ We compare RB-DP with contemporary methods for sequential inference: the forecas
 
 \begin{table}[t]
 \centering
-\caption{Held-out cost at $T=128$, $B=6$, $\alpha=0.1$ (2{,}090 windows, 98 datasets). Difference: RB-DP minus method, with dataset-clustered 95\% interval; negative favours RB-DP, and the held-out contrast $\hDel$ against the best fit-selected comparator is the negated entry. Methods are fit-selected and every policy meets the adaptive-risk constraint; intervals are not adjusted for multiplicity.}
+\caption{Held-out headline at $T=128$, $B=6$, $\alpha=0.1$ (2{,}090 windows, 98 datasets). Savings are relative to never promoting (71.341 per window); the extra-savings column is RB-DP's saving relative to the method's own. Difference: RB-DP minus method in cost, with dataset-clustered 95\% interval (negative favours RB-DP); the entry for the best fit-selected comparator is the held-out contrast $\hDel$ negated. Methods are fit-selected, every policy meets the adaptive-risk constraint, and intervals are not adjusted for multiplicity.}
 \label{tab:main_contemporary}
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrc}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrc@{}}
 \toprule
-Method & Cost & Difference & 95\% interval\\
+Method & Cost & Savings & RB-DP extra & Difference & 95\% interval\\
 \midrule
-HZ & 54.362 & $-1.281$ & [$-2.283$, $-0.444$]\\
-CR & 55.321 & $-2.241$ & [$-3.459$, $-1.275$]\\
-WSR & 53.448 & $-0.368$ & [$-0.956$, $0.146$]\\
-SMT & 53.759 & $-0.678$ & [$-1.374$, $-0.090$]\\
-Best fit-selected & 53.667 & $-0.587$ & [$-1.195$, $-0.098$]\\
-\textbf{RB-DP} & \textbf{53.080} & -- & --\\
+CR & 55.321 & 22.5\% & $+14.0\%$ & $-2.241$ & [$-3.459$, $-1.275$]\\
+HZ & 54.362 & 23.8\% & $+7.5\%$ & $-1.281$ & [$-2.283$, $-0.444$]\\
+SMT & 53.759 & 24.6\% & $+3.9\%$ & $-0.678$ & [$-1.374$, $-0.090$]\\
+WSR & 53.448 & 25.1\% & $+2.1\%$ & $-0.368$ & [$-0.956$, $0.146$]\\
+Best fit-selected & 53.667 & 24.8\% & -- & $-0.587$ & [$-1.195$, $-0.098$]\\
+\textbf{RB-DP} & \textbf{53.080} & \textbf{25.6\%} & -- & -- & --\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 % Source: docs/paper4_continuation/rbdp/results/phase13/primary_stats.json.
-\paragraph{Savings over never promoting.} At $T=128$, $B=6$, $\alpha=0.1$ RB-DP saves 25.6\% of the cost of never promoting (71.341 to 53.080 per window). \emph{Against the four current sequential tests, RB-DP saves 6.7\% more than their average, and more than each of them: $+14.0\%$ over CR, $+7.5\%$ over HZ, $+3.9\%$ over SMT and $+2.1\%$ over WSR.} The average test costs 54.222 per window and saves 17.12 against RB-DP's 18.26; each percentage is relative to that test's own savings over never promoting, using its fit-selected variant (Table~\ref{tab:main_contemporary}). RB-DP has the lowest mean cost of the five. Pooled over the eight longer-horizon configurations, a dataset-clustered test gives a $0.44\%$ lower cost than the best fit-selected comparator ($[0.13\%,0.82\%]$, $p=0.004$; Appendix~\ref{app:sota}).
+% Source: docs/paper4_continuation/rbdp/results/phase13/primary_stats.json.
+\paragraph{Savings over never promoting.} At $T=128$, $B=6$, $\alpha=0.1$ RB-DP saves 25.6\% of the cost of never promoting (71.341 to 53.080 per window). \emph{It saves more than each of the four current sequential tests, and 6.7\% more than their average} (Table~\ref{tab:main_contemporary}). The average test costs 54.222 per window and saves 17.12 against RB-DP's 18.26. Pooled over the eight longer-horizon configurations, a dataset-clustered test gives a $0.44\%$ lower cost than the best fit-selected comparator ($[0.13\%,0.82\%]$, $p=0.004$; Appendix~\ref{app:sota}).
 
 \paragraph{Consistency.} In fitted-model cost RB-DP matches or beats the best calibrated comparator in all 528 cross-domain settings, and its advantage grows with $B$ (Figure~\ref{fig:gap}a). The same direction holds on held-out data, where the alternative is fitted and misspecified: RB-DP's mean cost is below the best fit-selected comparator's in seven of eight longer-horizon configurations ($+0.01$ per window in the eighth; Appendix~\ref{app:sota}).
 
