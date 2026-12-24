@@ -14,3 +14,16 @@
 {"id": "screen100/FOREX_eurnzd-hour-Close", "nsim": 4000, "P3": {"exact": 0.325, "mc": 0.324}, "P4": {"exact": 0.2, "mc": 0.194}, "P7": {"exact": 0.1, "mc": 0.0975}, "secs": 85.80838875001064}
 {"id": "screen100/FOREX_eursgd-hour-Close", "nsim": 4000, "P3": {"exact": 0.325, "mc": 0.324}, "P4": {"exact": 0.09999999999999998, "mc": 0.10675}, "P7": {"exact": 0.0, "mc": 0.0}, "secs": 79.20586983300745}
 {"id": "screen100/FOREX_audnzd-hour-Close", "nsim": 4000, "P3": {"exact": 0.325, "mc": 0.324}, "P4": {"exact": 0.09999999999999998, "mc": 0.10675}, "P7": {"exact": 0.1, "mc": 0.10125}, "secs": 140.35833770799218}
+{"id": "screen100/FOREX_usdchf-hour-Close", "nsim": 4000, "P3": {"exact": 0.325, "mc": 0.324}, "P4": {"exact": 0.09999999999999998, "mc": 0.10675}, "P7": {"exact": 0.0, "mc": 0.0}, "secs": 202.13426283299486}
+{"id": "screen100/elec_MT_015", "nsim": 4000, "P3": {"exact": 0.1, "mc": 0.1}, "P4": {"exact": 0.2, "mc": 0.206}, "P7": {"exact": 0.1, "mc": 0.10575}, "secs": 279.26547154199943}
+{"id": "screen100/Homesite_Quote_Conversion", "nsim": 4000, "P3": {"exact": 0.325, "mc": 0.324}, "P4": {"exact": 0.09999999999999998, "mc": 0.10675}, "P7": {"exact": 0.1, "mc": 0.10375}, "secs": 318.674155875}
+{"id": "screen100/elec_MT_011", "nsim": 4000, "P3": {"exact": 0.1, "mc": 0.1}, "P4": {"exact": 0.125, "mc": 0.13175}, "P7": {"exact": 0.1, "mc": 0.09925}, "secs": 334.9849016659937}
+{"id": "screen100/elec_MT_029", "nsim": 4000, "P3": {"exact": 0.1, "mc": 0.1}, "P4": {"exact": 0.125, "mc": 0.131}, "P7": {"exact": 0.1, "mc": 0.097}, "secs": 348.9862441660007}
+{"id": "screen100/elec_MT_030", "nsim": 4000, "P3": {"exact": 0.1, "mc": 0.1}, "P4": {"exact": 0.125, "mc": 0.13175}, "P7": {"exact": 0.1, "mc": 0.10125}, "secs": 382.7258769170003}
+{"id": "screen100/FOREX_eurdkk-hour-Close", "nsim": 4000, "P3": {"exact": 0.325, "mc": 0.324}, "P4": {"exact": 0.09999999999999998, "mc": 0.10675}, "P7": {"exact": 0.0, "mc": 0.0}, "secs": 401.39551166700403}
+{"id": "screen100/FOREX_eurpln-hour-Close", "nsim": 4000, "P3": {"exact": 0.325, "mc": 0.324}, "P4": {"exact": 0.09999999999999998, "mc": 0.10675}, "P7": {"exact": 0.0, "mc": 0.0}, "secs": 402.71652449999965}
+{"id": "screen100/FOREX_usddkk-hour-Close", "nsim": 4000, "P3": {"exact": 0.325, "mc": 0.3245}, "P4": {"exact": 0.09999999999999998, "mc": 0.1065}, "P7": {"exact": 0.0, "mc": 0.0}, "secs": 403.71669891599595}
+{"id": "screen100/elec_MT_035", "nsim": 4000, "P3": {"exact": 0.1, "mc": 0.1}, "P4": {"exact": 0.2, "mc": 0.21025}, "P7": {"exact": 0.1, "mc": 0.102}, "secs": 313.0307195829955}
+{"id": "screen100/elec_MT_037", "nsim": 4000, "P3": {"exact": 0.1, "mc": 0.1}, "P4": {"exact": 0.125, "mc": 0.13175}, "P7": {"exact": 0.1, "mc": 0.10025}, "secs": 298.8856039579987}
+{"id": "screen100/elec_MT_038", "nsim": 4000, "P3": {"exact": 0.1, "mc": 0.1}, "P4": {"exact": 0.2, "mc": 0.21025}, "P7": {"exact": 0.1, "mc": 0.102}, "secs": 275.81593375000375}
+{"id": "screen100/elec_MT_043", "nsim": 4000, "P3": {"exact": 0.1, "mc": 0.1}, "P4": {"exact": 0.1625, "mc": 0.171}, "P7": {"exact": 0.1, "mc": 0.0985}, "secs": 281.7088595419991}

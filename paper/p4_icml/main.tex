@@ -375,7 +375,7 @@ The replay runs calibrated policies on real label sequences from model promotion
 
 \paragraph{Cost against safe baselines.} RB-DP's pooled realised cost is 13.799 per window. That is within $0.0005$ ($[-0.009,0.009]$) of the best safe baseline, the repaired planner P5r (Table~\ref{tab:replay}), and below the fixed-sample test (P1), the e-process gate (P6), the myopic gate (P4c) and the mSPRT, with paired intervals that exclude zero.
 
-\paragraph{RQ1: the i.i.d.\ null breaks the adaptive budget.} Policies calibrated to the i.i.d.\ null, which are close to RB-DP in cost, break the adaptive budget in the base cell ($T=32$, $B=4$; Table~\ref{tab:replay}): P3 on 21 and P5 on 5 of the 100 replay datasets, with the base-cell maximum for P5 at $2\alpha$. In the longer-horizon setting $B=6$, $\alpha=0.05$ the unrepaired i.i.d.-optimal planner breaks it on 11 datasets (Appendix~\ref{app:sota}). 
+\paragraph{RQ1: the i.i.d.\ null breaks the adaptive budget.} Policies calibrated to the i.i.d.\ null, which are close to RB-DP in cost, break the adaptive budget in the base cell ($T=32$, $B=4$; Table~\ref{tab:replay}): P3 on 21 and P5 on 5 of the 100 replay datasets, with the base-cell maximum for P5 at $2\alpha$. At $B=6$, $\alpha=0.05$ the unrepaired i.i.d.-optimal planner breaks it on 11 datasets (Appendix~\ref{app:sota}), and simulated worst-case nulls reproduce these risks (Appendix~\ref{app:supp}).
 
 \paragraph{Held-out price of safety.} At $T=128$, $B=6$, $\alpha=0.1$ the held-out contrast $\hGam$ is 0.023 per window with a dataset-clustered 95\% interval of $-0.15$ to $0.20$: the adaptive guarantee costs nothing measurable on held-out data, while $\hDel=0.587$ (Figure~\ref{fig:prices}b).
 % Source: docs/paper4_continuation/rbdp/real_data/results/phase12a_cluster.md and phase12b_summary.md.
@@ -457,7 +457,7 @@ Anytime-valid tests control risk against adaptive nulls with test supermartingal
 
 A statistical guarantee and an optimal decision can be planned together. With one-round delay, one extra scalar and a finite risk lattice turn the adaptive-null problem into an exact dynamic programme, and every policy it produces carries its own supermartingale certificate. That makes the two prices of sequential safety measurable: on model-promotion data the guarantee costs at most 0.013 of one round's loss per window, while on synthetic anti-persistent chains the cost of safety persists. Optimising directly recovers value beyond calibrated tests, growing with the horizon on held-out data.
 
-\emph{Limitations.} Exact results cover one-round delay, $d=1$, and a rational cap; $d=2$ has an upper-bound solver (Appendix~\ref{app:delay2}), and extending the lattice theorem to $d=2$ or to a belief-dependent cap is the natural next step for the theory. The 44 streams are the sources with temporal dependence, a valid two-state fit and enough data. The guarantee covers conditional no-better challengers (Appendix~\ref{app:nullscope}); cost optimality assumes the fitted alternative.
+\emph{Limitations.} Exact results cover one-round delay, $d=1$, and a rational cap; $d=2$ has an upper-bound solver (Appendix~\ref{app:delay2}), and extending the lattice theorem to $d=2$ or to a belief-dependent cap is the next step. The 44 streams have temporal dependence, a valid two-state fit and enough data. The guarantee covers conditional no-better challengers (Appendix~\ref{app:nullscope}); cost optimality is for the fitted alternative.
 
 \clearpage
 \section*{Impact Statement}
@@ -1416,6 +1416,72 @@ Emit widen & 32 & 4 & 0 & 100 & 14.593 & 14.598 & $-0.004$ $[-0.013,+0.001]$ & 1
 \bottomrule
 \end{tabular}
 \end{table*}
+
+\section{Supplementary runs: adaptive-null rates, certificate use, labels and timing}
+\label{app:supp}
+
+% Sources: scripts/paper4_continuation/rbdp/phase13/supp_adversarial_null.py, supp_ville_trace.py, supp_label_timing.py, supp_summary.py (results/phase13/supp_*.json*).
+Three further runs check the main results from other directions. They use the held-out fitted chains of the replay setting, and every run is exact or comes with its Monte Carlo error.
+
+\paragraph{Promotion rates under the worst-case adaptive null.} Proposition~\ref{prop:supermart}(b) gives the worst-case risk of a policy as a number. Here the same null is played out. At the base cell ($T=32$, $B=4$, $\alpha=0.1$) we take the 29 datasets on which the filter gate P3 or the myopic gate P4 exceeds $\alpha$. In each run the null answers a queried label with probability $\tfrac12$ of a challenger win when the policy's continuation risk is larger after a win, and with probability $0$ otherwise, and we count first promotions in 4{,}000 simulated windows per dataset and policy. Table~\ref{tab:supp_null} shows that the observed rate equals the exact worst-case risk on all 29 datasets, within three standard errors for every policy (largest gap 0.010). The i.i.d.-calibrated gate P3 promotes in up to $3.2\alpha$ of the windows and exceeds $\alpha$ on 21 datasets. P4 reaches $3.3\alpha$ and exceeds $\alpha$ on 12. RB-DP promotes in at most $1.00\alpha$ of the windows, and in no dataset above $\alpha$ beyond sampling error.
+
+\begin{table}[!htbp]
+\centering
+\caption{Promotion rate under the worst-case adaptive null over 29 datasets (base cell, $\alpha=0.1$), in units of $\alpha$: exact worst-case risk and observed rate (4{,}000 windows each).}
+\label{tab:supp_null}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Policy & Exact mean & Exact max & Observed mean & Observed max\\
+\midrule
+P3 & 2.62 & 3.25 & 2.61 & 3.25\\
+P4 & 1.43 & 3.25 & 1.49 & 3.32\\
+RB-DP & 0.72 & 1.00 & 0.72 & 1.06\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{How much of the certificate a textbook gate uses.} Proposition~\ref{prop:supermart}(c) says that any e-process gate satisfies $\alpha E_t\ge M_t$, where $M_t$ is the risk-to-go. We evaluate both sides exactly on every reachable state of the five e-process gates (HZ, SMT, WSR-aG, WSR-PE, CR-E) at their textbook thresholds, under the front and HMM query schedules, on the 98 datasets at $T=128$, $B=6$, $\alpha=0.1$. The inequality holds on every state, as (c) requires: the smallest value of $\alpha E_t-M_t$ is positive in all ten gate and schedule combinations. The root risk $M_1$ is, on average over datasets, $0.12\alpha$ for HZ, between $0.12\alpha$ and $0.16\alpha$ for WSR-PE, and $0$ for SMT, WSR-aG and CR-E, whose thresholds a budget of six labels cannot reach. A textbook gate therefore leaves 84--100\% of the budget unspent, while RB-DP carries $M_t$ itself and spends $0.90\alpha$ on average (Table~\ref{tab:supp_use}). Calibrating the threshold to the adaptive null moves the four tests to $0.86$--$0.89\alpha$, and recovers most of the cost saving over never promoting.
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact worst-case adaptive risk in units of $\alpha$ and mean fitted cost, 98 datasets, $T=128$, $B=6$, $\alpha=0.1$. Textbook: the published threshold. Calibrated: threshold fitted to the adaptive null.}
+\label{tab:supp_use}
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Textbook} & \multicolumn{2}{c}{Calibrated}\\
+Method & Risk$/\alpha$ & Cost & Risk$/\alpha$ & Cost\\
+\midrule
+HZ & 0.12 & 64.1 & 0.88 & 60.3\\
+CR & 0.00 & 73.6 & 0.89 & 60.5\\
+WSR & 0.13 & 64.5 & 0.87 & 59.6\\
+SMT & 0.00 & 73.6 & 0.86 & 59.9\\
+RB-DP & \multicolumn{2}{c}{--} & 0.90 & 58.9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Labels and promotion timing.} Table~\ref{tab:supp_time} gives the expected number of labels used, the probability of promoting, and the mean promotion round, as expectations under the fitted chains, weighted by window count. The published tests are their fit-selected variants, evaluated exactly; RB-DP is simulated on 5{,}000 windows per dataset. RB-DP queries 2.35 labels per window against 1.96--2.18 for the four tests, waits until round 11.3 against 7.3--9.1, and promotes in 33.0\% of windows against 29.0--31.3\%. Only 5.1\% of its promotions come before any label. The plan buys a little more information and spends it on a later, better-informed decision, which promotes more often under the same budget.
+
+\begin{table}[!htbp]
+\centering
+\caption{Labels used, promotion probability and mean promotion round per window under the fitted chains, $T=128$, $B=6$, $\alpha=0.1$, 98 datasets, window-weighted.}
+\label{tab:supp_time}
+\small
+\begin{tabular}{lccc}
+\toprule
+Method & Labels & Promote & Mean round\\
+\midrule
+HZ & 2.18 & 0.300 & 8.4\\
+CR & 1.96 & 0.290 & 7.3\\
+WSR & 2.18 & 0.313 & 8.9\\
+SMT & 2.01 & 0.307 & 9.1\\
+Best fit-selected & 2.00 & 0.316 & 9.4\\
+RB-DP & 2.35 & 0.330 & 11.3\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Dataset selection and experimental provenance}
 \label{app:protocol}

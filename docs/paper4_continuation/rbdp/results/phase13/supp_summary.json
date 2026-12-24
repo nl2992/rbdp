@@ -1,28 +1,28 @@
 {
  "adversarial_null": {
-  "datasets": 16,
+  "datasets": 29,
   "nsim": 4000,
   "P3": {
-   "exact_over_alpha_mean": 3.2343750000000004,
+   "exact_over_alpha_mean": 2.6206896551724133,
    "exact_over_alpha_max": 3.25,
-   "mc_over_alpha_mean": 3.22078125,
-   "mc_over_alpha_max": 3.2399999999999998,
+   "mc_over_alpha_mean": 2.611637931034482,
+   "mc_over_alpha_max": 3.245,
    "max_abs_gap": 0.004500000000000004,
-   "above_alpha_3se": 16
+   "above_alpha_3se": 21
   },
   "P4": {
-   "exact_over_alpha_mean": 1.484375,
+   "exact_over_alpha_mean": 1.4267241379310343,
    "exact_over_alpha_max": 3.25,
-   "mc_over_alpha_mean": 1.5434375,
+   "mc_over_alpha_mean": 1.4919827586206895,
    "mc_over_alpha_max": 3.3175,
-   "max_abs_gap": 0.00675000000000002,
-   "above_alpha_3se": 4
+   "max_abs_gap": 0.010249999999999981,
+   "above_alpha_3se": 12
   },
   "P7": {
-   "exact_over_alpha_mean": 0.7500000000000001,
+   "exact_over_alpha_mean": 0.7241379310344828,
    "exact_over_alpha_max": 1.0,
-   "mc_over_alpha_mean": 0.7357812499999999,
-   "mc_over_alpha_max": 1.0125,
+   "mc_over_alpha_mean": 0.7196551724137931,
+   "mc_over_alpha_max": 1.0574999999999999,
    "max_abs_gap": 0.009750000000000009,
    "above_alpha_3se": 0
   }
@@ -72,7 +72,7 @@
  },
  "labels_and_timing": {
   "datasets": 98,
-  "note": "fitted-model expectations; RB-DP from 500 simulated windows per dataset",
+  "note": "fitted-model expectations; RB-DP from 5000 simulated windows per dataset",
   "HZ": {
    "labels": 2.184877828057702,
    "promote": 0.30006259806823515,
@@ -99,10 +99,74 @@
    "mean_round": 9.44145375152115
   },
   "RB-DP": {
-   "labels": 2.3464392344497607,
-   "promote": 0.3281301435406699,
-   "mean_round": 11.303433110914096,
-   "share_of_promotions_before_any_label": 0.05646026783631188
+   "labels": 2.3534791387559806,
+   "promote": 0.3304880382775119,
+   "mean_round": 11.27057302524902,
+   "share_of_promotions_before_any_label": 0.05075747046560113
+  }
+ },
+ "certificate_trace": {
+  "datasets": 98,
+  "cell": "T=128, B=6, alpha=0.1",
+  "HZ/front": {
+   "min_slack_over_alpha": 0.0005329165377841607,
+   "datasets_with_risk": 43,
+   "root_risk_over_alpha_mean": 0.12276785714285714,
+   "root_risk_over_alpha_active": 0.279796511627907
+  },
+  "HZ/hmm": {
+   "min_slack_over_alpha": 0.0005329165377841607,
+   "datasets_with_risk": 39,
+   "root_risk_over_alpha_mean": 0.11639030612244898,
+   "root_risk_over_alpha_active": 0.29246794871794873
+  },
+  "SMT/front": {
+   "min_slack_over_alpha": 0.022555880539435445,
+   "datasets_with_risk": 0,
+   "root_risk_over_alpha_mean": 0.0,
+   "root_risk_over_alpha_active": 0.0
+  },
+  "SMT/hmm": {
+   "min_slack_over_alpha": 0.022555880539435445,
+   "datasets_with_risk": 0,
+   "root_risk_over_alpha_mean": 0.0,
+   "root_risk_over_alpha_active": 0.0
+  },
+  "WSR-aG/front": {
+   "min_slack_over_alpha": 1.0,
+   "datasets_with_risk": 0,
+   "root_risk_over_alpha_mean": 0.0,
+   "root_risk_over_alpha_active": 0.0
+  },
+  "WSR-aG/hmm": {
+   "min_slack_over_alpha": 1.0,
+   "datasets_with_risk": 0,
+   "root_risk_over_alpha_mean": 0.0,
+   "root_risk_over_alpha_active": 0.0
+  },
+  "WSR-PE/front": {
+   "min_slack_over_alpha": 0.015625000000000007,
+   "datasets_with_risk": 98,
+   "root_risk_over_alpha_mean": 0.15625,
+   "root_risk_over_alpha_active": 0.15625
+  },
+  "WSR-PE/hmm": {
+   "min_slack_over_alpha": 0.015625000000000007,
+   "datasets_with_risk": 72,
+   "root_risk_over_alpha_mean": 0.11479591836734694,
+   "root_risk_over_alpha_active": 0.15625
+  },
+  "CR-E/front": {
+   "min_slack_over_alpha": 0.45845262618033045,
+   "datasets_with_risk": 0,
+   "root_risk_over_alpha_mean": 0.0,
+   "root_risk_over_alpha_active": 0.0
+  },
+  "CR-E/hmm": {
+   "min_slack_over_alpha": 0.45845262618033045,
+   "datasets_with_risk": 0,
+   "root_risk_over_alpha_mean": 0.0,
+   "root_risk_over_alpha_active": 0.0
   }
  }
 }

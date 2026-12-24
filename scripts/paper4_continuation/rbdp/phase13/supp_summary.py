@@ -43,6 +43,15 @@ L = np.array([p7[r["id"]]["p7_labels"] for r in rows]); P = np.array([p7[r["id"]
 B0 = np.array([p7[r["id"]]["p7_prom_before_label"] for r in rows])
 lt["RB-DP"] = dict(labels=float((L * W).sum() / W.sum()), promote=float((P * W).sum() / W.sum()), mean_round=float((D * P * W).sum() / (P * W).sum()),
                    share_of_promotions_before_any_label=float((B0 * W).sum() / (P * W).sum()))
-out["labels_and_timing"] = {"datasets": len(rows), "note": "fitted-model expectations; RB-DP from 500 simulated windows per dataset", **lt}
+out["labels_and_timing"] = {"datasets": len(rows), "note": "fitted-model expectations; RB-DP from 5000 simulated windows per dataset", **lt}
+ids = {r["id"] for r in rows}
+vt = [x for x in map(json.loads, open(RES / "supp_ville_trace_T128_B6.jsonl")) if x["id"] in ids]
+ville = {}
+for k in [k for k in vt[0] if "/" in k]:
+    act = [x[k] for x in vt if x[k]["root_over_alpha"] > 1e-9]
+    ville[k] = dict(min_slack_over_alpha=float(min(x[k]["min_slack"] for x in vt) / A), datasets_with_risk=len(act),
+                    root_risk_over_alpha_mean=float(np.mean([x[k]["root_over_alpha"] for x in vt])),
+                    root_risk_over_alpha_active=float(np.mean([a["root_over_alpha"] for a in act])) if act else 0.0)
+out["certificate_trace"] = {"datasets": len(vt), "cell": "T=128, B=6, alpha=0.1", **ville}
 json.dump(out, open(RES / "supp_summary.json", "w"), indent=1)
 print(json.dumps(out, indent=1))
