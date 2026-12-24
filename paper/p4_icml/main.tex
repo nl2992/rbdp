@@ -809,7 +809,7 @@ Evidence requirements & new & -- & finite automata of the released labels keep t
 \centering
 \caption{Splitting $\Gamma$ on symmetric anti-persistent chains ($e_0=1/10$, $e_1=9/10$, $\alpha=1/10$, $c=k=0$; $T=8$, $T=7$ at $B=4$). Cells: $\Gamma$; shares of $\Gamma$ owed to a constant bias / a precommitted schedule / reaction to observed labels (per cent).}
 \label{tab:composite}
-\scriptsize
+\small
 \begin{tabular}{lcccc}
 \toprule
 $\eta$ & $B=1$ & $B=2$ & $B=3$ & $B=4$\\
@@ -1141,6 +1141,7 @@ On 40 cells (Table~\ref{tab:e4}) we compare RB-DP with two causal-safe alternati
 
 % Source: docs/paper4_continuation/rbdp/E1_E4_VALIDATION_BASELINES.md E4 table. Rows with zero VOI (asym(1/4,3/4)) omitted.
 \needspace{14\baselineskip}
+{\small
 \begin{longtable}{rlrcrrrrr}
 \caption{Synthetic chains. All E4 cells with nonzero value of information ($\alpha=1/10$, $e=1/10$, prior $1/2$, $d=1$). Shares are of RB-DP's VOI. The e-gate risk is the Ville bound; $T=8$ RB-DP values equal the certified exact causal VOI to five digits.}\\
 \toprule
@@ -1185,7 +1186,7 @@ $T$ & chain & $B$ & $c,k$ & VOI RB-DP & repair & e-gate & i.i.d.-opt VOI & risk$
 32 & asym & 2 & 0, 0 & 0.53567 & 0.537 & 1.000 & 0.57574 & 2.00\\
 32 & asym & 3 & 0, 0 & 0.65517 & 0.602 & 1.000 & 0.78824 & 2.00\\
 \bottomrule
-\end{longtable}
+\end{longtable}}
 
 % Source: docs/paper4_continuation/rbdp/results/betting_baseline_v1.jsonl (scripts/paper4_continuation/rbdp/baselines/betting_gate.py, run_betting.py).
 \paragraph{An HMM-informed betting gate.} The e-process gate above bets its whole stake on every label. The stronger gate P9 starts with wealth $E=1$ and, on a queried label $y$, updates $E\leftarrow E\,(1+\lambda(y-q))$ with the predictable stake $\lambda=\min\{f\max(\hat p-q,0)/(q(1-q)),1/q\}$, where $\hat p=\pos(\beta)$ is the fitted HMM's predicted win probability and $f\in\{1/2,1,2\}$ is a Kelly multiple, or the stake-1 bet $\lambda=1/q$. $E$ is a nonnegative supermartingale under every adaptive null. A cost-optimal controller on $(t,n,\beta,E)$ decides when to query and may promote only when $E\ge\theta$. Instead of Ville's bound, P9 is mixed with never-promote so that its exact worst-case adaptive risk is $\alpha$, and $f$ and $\theta\in[1.25,32]$ (14 values) are chosen to minimise cost. P6x is the stake-1 gate with the same exact calibration. The settings are $\eta\in\{1/4,2/3,3/4,9/10\}$ (symmetric chains, $e=1/10$, prior $1/2$), $(T,B)\in\{(16,2),(16,3),(16,4),(32,2),(32,3)\}$, $c\in\{0,1/100\}$, $k=0$ and $\alpha=1/10$. All three policies have adaptive risk exactly $\alpha$, and no betting gate is cheaper than RB-DP in any of the 40 settings (Table~\ref{tab:betting}). P9 ties RB-DP in 16 settings. It is cheaper than P6x only on $\eta=9/10$ with $B\ge3$, where Kelly stakes reach RB-DP's cost; elsewhere the stake-1 bet does as well as any Kelly stake. The gate's wealth grows only with challenger wins, so it cannot promote on an incumbent win, which on $\eta\in\{2/3,3/4\}$ predicts a challenger lead; RB-DP can spend part of its budget there.
